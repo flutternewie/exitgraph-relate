@@ -34,7 +34,7 @@ export const PROOFS = `MATCH (:Snapshot {uid:$snap})-[:SCOPES]->(u:Person)-[:MUS
 RETURN u.name AS user, p.app AS app, e.phase AS phase, e.configHash AS configHash, e.record AS record ORDER BY user, app, phase`;
 export const SOURCES = `MATCH (:Snapshot {uid:$snap})-[:READ_FROM]->(f:Source)
 RETURN f.label AS label, f.path AS path, f.target AS target, f.at AS at, f.status AS status, f.dataHash AS dataHash, f.value AS value ORDER BY target, path`;
-const TRACE = `MATCH (:Snapshot {uid:$snap})-[:SCOPES]->(u:Person {name:$user})-[:CAN_ATTEMPT]->(r:Route {kind:$route})-[e]->(f:Entry)
+export const TRACE = `MATCH (:Snapshot {uid:$snap})-[:SCOPES]->(u:Person {name:$user})-[:CAN_ATTEMPT]->(r:Route {kind:$route})-[e]->(f:Entry)
 WHERE type(e) IN ['USES_PROVIDER','USES_CREDENTIAL']
 RETURN u.uid AS person, u.name AS username, r.uid AS routeid, r.name AS route, type(e) AS dependency,
 f.uid AS factorid, f.title AS factor`;

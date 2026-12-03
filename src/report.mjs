@@ -1,4 +1,4 @@
-import { IMPACT,PROOFS } from './graph.mjs';
+import { IMPACT,PROOFS,TRACE } from './graph.mjs';
 import { keyOf, iso } from './config.mjs';
 export function makeStage(graph,snap,snapshot,{id,title,status,reason,nextAction,phase,rows,records=[],focus,progress=0,proofs=false}) {
   const points=rows.map(p=>{
@@ -23,6 +23,6 @@ export function makeStage(graph,snap,snapshot,{id,title,status,reason,nextAction
   src.sort((a,b)=>Number(b.target===target?.user)-Number(a.target===target?.user));
   const steps=graph.steps(snap).map((s,i)=>({label:s.label,detail:s.detail,status:i<progress?'PASS':'VERIFY'}));
   return {id,title,status,reason,nextAction,phase,configHash:snapshot.configHash,at:snapshot.at,snapshot:snap,rows:points,nodes,edges,
-    query:proofs?PROOFS:IMPACT,parameters:proofs?{snap}:{snap,provider:snapshot.provider},sources:src,steps};
+    query:TRACE,traceQuery:TRACE,impactQuery:IMPACT,proofQuery:PROOFS,parameters:{snap,user:target?.user,route},sources:src,steps};
 }
 export const reportRoot=(lab,id,stages)=>({schemaVersion:1,title:'Legacy provider cutover',realm:lab.realm,idp:lab.idp,generatedAt:iso(),runId:id,stages});
