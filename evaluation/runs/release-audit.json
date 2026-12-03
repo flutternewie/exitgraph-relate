@@ -1,0 +1,132 @@
+{
+  "ok": true,
+  "findings": [],
+  "graphs": [
+    {
+      "file": "evaluation/runs/demo/exitgraph.rl",
+      "sha256": "837202237400c86d5711067a2346dfe7e5d058d9477677a3704bdde64eaf7871",
+      "sources": 152,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-01/case.rl",
+      "sha256": "d06b5fd1c922ac76241a1c4898cccb50b0b5198ea5c828146dd3bd081b1c154e",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-02/case.rl",
+      "sha256": "26e7ad9662bb286fd57db3e226885f667c85330c3974775e60b6cc7933df9201",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-03/case.rl",
+      "sha256": "976371ef5f118de9809879e53cdde015aa9a785b06a96a32f55d004879ac48aa",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-04/case.rl",
+      "sha256": "293183ec264ef1169abe60a826c14e027e6e6de11dc7508a11cc14adce322c7d",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-05/case.rl",
+      "sha256": "49ca431404c2a7245c21089c40a5683af10d7345217afea443daed1fe742b97c",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-01/case.rl",
+      "sha256": "13cb3f2b6011d4acdd0b62156b67794bbac07d364195e79a6036088ca166fc3e",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-02/case.rl",
+      "sha256": "24d5342d5c7ad578be492fdf451adc46bd9671e57c342d72cdd6d6708e735af8",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-03/case.rl",
+      "sha256": "7a9a07c60d0bd5cd999f4f60e26c0e08809ebbef810c437a8ea55bdd1d0a3094",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-04/case.rl",
+      "sha256": "863d76418ed98940a475c77f0c1acad2840ec1c3600057a045a2fd7e4a24560d",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-05/case.rl",
+      "sha256": "fcbbdea89b887e90b416f40b18ecb75b5270a1529e9bdf1f06fb0ebdec51e9fa",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-01/case.rl",
+      "sha256": "2b45bafa8494406bdce1a2a192f51d850614a5ea0b1f6699d42d384010c70acd",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-02/case.rl",
+      "sha256": "05556c239a8e551ae4b4c54314abf1dab42a89fe880eafcd7e3e75ea8ad4c3a0",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-03/case.rl",
+      "sha256": "12f652413bbbb71b36e7c8d64c47ca404e722fa6b94ffd5c408bd37fbe6b637f",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-04/case.rl",
+      "sha256": "b7cc65274bfc985734e7fd9abbd9f415b7c025b4af1f21ef4086d6f69d862477",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-05/case.rl",
+      "sha256": "2d52c05bfd16e9267a3e12d2aa9a5414c14f517e92ec1ab7a096c960fd4d045b",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/pre-review-demo/exitgraph.rl",
+      "sha256": "0e9133bbe72b152cb83dfaf899ae3d6e637e4f93028fb9be114a67b1c68ca291",
+      "sources": 120,
+      "mismatches": 8,
+      "status": "development archive"
+    },
+    {
+      "file": "evidence/exitgraph.rl",
+      "sha256": "837202237400c86d5711067a2346dfe7e5d058d9477677a3704bdde64eaf7871",
+      "sources": 152,
+      "mismatches": 0,
+      "status": "reviewed"
+    }
+  ]
+}

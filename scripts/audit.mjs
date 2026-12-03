@@ -27,6 +27,7 @@ function walk(path){
 const ledger=[];
 for(const path of walk(join(root,'evaluation/runs')).concat(walk(join(root,'evidence')))){
   const file=relative(root,path);
+  if(file==='evaluation/runs/release-audit.json')continue;
   if(file.endsWith('.json'))scan(JSON.parse(readFileSync(path,'utf8')),file);
   if(!file.endsWith('.rl'))continue;
   const graph=new Graph(path,true);
