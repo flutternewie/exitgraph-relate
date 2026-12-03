@@ -1,0 +1,8 @@
+{
+  "name": "exitgraph-local-identity-lab",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {"node": ">=22.13.0"},
+  "dependencies": {"jose": "6.2.19", "playwright-core": "1.65.2"}
+}

@@ -1,0 +1,11 @@
+{
+  "activeScopes": [
+    "acr",
+    "basic",
+    "email",
+    "profile",
+    "roles",
+    "web-origins"
+  ],
+  "definitionsHash": "2613a48e1be45c3a59b45f5d95d08a8fe48a85f63aacdb80dfa4b9b6ab3368f6"
+}

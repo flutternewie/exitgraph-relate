@@ -1,0 +1,43 @@
+[
+  {
+    "id": "h17",
+    "passwords": {"ada": false, "ben": true},
+    "changes": [
+      {"kind": "account-remap", "user": "ada", "app": "reports"},
+      {"kind": "role-gain", "user": "ben", "app": "projects"}
+    ]
+  },
+  {
+    "id": "h29",
+    "passwords": {"ada": true, "ben": true},
+    "changes": [
+      {"kind": "role-loss", "user": "ada", "app": "reports"},
+      {"kind": "role-gain", "user": "ben", "app": "reports"},
+      {"kind": "account-remap", "user": "ben", "app": "projects"}
+    ]
+  },
+  {
+    "id": "h41",
+    "passwords": {"ada": true, "ben": false},
+    "changes": [
+      {"kind": "account-remap", "user": "ada", "app": "projects"},
+      {"kind": "role-loss", "user": "ben", "app": "projects"}
+    ]
+  },
+  {
+    "id": "h53",
+    "passwords": {"ada": false, "ben": false},
+    "changes": [
+      {"kind": "role-gain", "user": "ada", "app": "projects"}
+    ]
+  },
+  {
+    "id": "h67",
+    "passwords": {"ada": true, "ben": true},
+    "changes": [
+      {"kind": "role-loss", "user": "ada", "app": "projects"},
+      {"kind": "account-remap", "user": "ada", "app": "projects"},
+      {"kind": "role-gain", "user": "ada", "app": "reports"}
+    ]
+  }
+]

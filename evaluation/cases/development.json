@@ -1,0 +1,7 @@
+[
+  {"id":"broker-only","passwords":{"ada":false,"ben":true},"changes":[]},
+  {"id":"ready","passwords":{"ada":true,"ben":true},"changes":[]},
+  {"id":"account-change","passwords":{"ada":true,"ben":true},"changes":[{"kind":"account-remap","user":"ben","app":"projects"}]},
+  {"id":"grant-removed","passwords":{"ada":true,"ben":true},"changes":[{"kind":"role-loss","user":"ada","app":"projects"}]},
+  {"id":"grant-added","passwords":{"ada":true,"ben":true},"changes":[{"kind":"role-gain","user":"ben","app":"reports"}]}
+]

@@ -1,0 +1,16 @@
+{
+  "name": "exitgraph",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Preflight an identity-provider cutover with Keycloak, two applications and Relate.",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "inspect": "node src/inspect.mjs",
+    "lab": "node src/run.mjs",
+    "replay": "node src/serve.mjs"
+  },
+  "dependencies": {"@relate/relate": "1.5.0"},
+  "license": "MIT"
+}
