@@ -1,0 +1,5 @@
+[
+  {"id":"dev-credential-renewal","changes":[{"kind":"rotate","user":"ada","holder":"updated"}]},
+  {"id":"dev-stale-holder","changes":[{"kind":"rotate","user":"ben","holder":"previous"}]},
+  {"id":"dev-client-refresh","changes":[{"kind":"client-policy","app":"reports"}]}
+]

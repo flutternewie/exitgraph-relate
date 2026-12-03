@@ -1,0 +1,114 @@
+[
+  {
+    "id": "h01",
+    "changes": [
+      {
+        "kind": "client-policy",
+        "app": "reports"
+      }
+    ]
+  },
+  {
+    "id": "h02",
+    "changes": [
+      {
+        "kind": "realm-policy"
+      },
+      {
+        "kind": "rotate",
+        "user": "ada",
+        "holder": "previous"
+      },
+      {
+        "kind": "client-policy",
+        "app": "projects"
+      }
+    ]
+  },
+  {
+    "id": "h03",
+    "changes": [
+      {
+        "kind": "rotate",
+        "user": "ben",
+        "holder": "previous"
+      },
+      {
+        "kind": "rotate",
+        "user": "ada",
+        "holder": "updated"
+      }
+    ]
+  },
+  {
+    "id": "h04",
+    "changes": [
+      {
+        "kind": "rotate",
+        "user": "ada",
+        "holder": "updated"
+      }
+    ]
+  },
+  {
+    "id": "h05",
+    "changes": [
+      {
+        "kind": "rotate",
+        "user": "ben",
+        "holder": "updated"
+      },
+      {
+        "kind": "client-policy",
+        "app": "reports"
+      },
+      {
+        "kind": "rotate",
+        "user": "ada",
+        "holder": "previous"
+      }
+    ]
+  },
+  {
+    "id": "h06",
+    "changes": [
+      {
+        "kind": "client-policy",
+        "app": "projects"
+      },
+      {
+        "kind": "rotate",
+        "user": "ben",
+        "holder": "updated"
+      }
+    ]
+  },
+  {
+    "id": "h07",
+    "changes": [
+      {
+        "kind": "rotate",
+        "user": "ada",
+        "holder": "updated"
+      },
+      {
+        "kind": "realm-policy"
+      },
+      {
+        "kind": "rotate",
+        "user": "ben",
+        "holder": "updated"
+      }
+    ]
+  },
+  {
+    "id": "h08",
+    "changes": [
+      {
+        "kind": "rotate",
+        "user": "ben",
+        "holder": "previous"
+      }
+    ]
+  }
+]

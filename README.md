@@ -6,6 +6,8 @@ The recorded rehearsal starts with Ada approving a project through the existing 
 
 [Open the public replay](https://flutternewie.github.io/exitgraph-relate/) · [Watch the 95-second film](https://flutternewie.github.io/exitgraph-relate/film/) · [Read the evidence](evaluation/results.md)
 
+**Something changed after the rehearsal. Who needs to sign in again?** The maintenance viewer lets you follow a changed credential, OIDC client, or realm setting to the affected person and app. Open a retained receipt to see its original observation time. Select the post-change column to see what actually happened after disabling the provider. [Explore the maintenance cases](https://flutternewie.github.io/exitgraph-relate/recheck.html) · [Reproduce the comparison](evaluation/recheck/README.md)
+
 ## Try the saved run
 
 With Node 22.13 or later installed, run the following in this repository. The viewer is prebuilt and includes its fonts.
