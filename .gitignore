@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+.runtime/
+.cache/
+.env
+.env.*
+*.log
+*.rl.wal
+*.rl.lock
+*.rl-shm
+*.rl-wal
+local-runs/
