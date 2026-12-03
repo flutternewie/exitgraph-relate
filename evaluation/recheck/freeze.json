@@ -1,0 +1,19 @@
+{
+  "sealedAt": "2026-12-03T09:18:00.521Z",
+  "sourceCommit": "95445104aeab655550f6f6a349ae0042750c0a7a",
+  "protocolCommit": "626bf4ae935257273669c1dfd4bd89ce3e7c6a1a",
+  "inputSHA256": "21dab5038b9ee06fbe11901c9c46561fa1e837370a151615f1b89be202db0c56",
+  "implementationSHA256": "49f443dc98b92ab927d84dce17c34fc527e9fc684e25975b0c2ae499baee46c6",
+  "v1ImplementationSHA256": "4ce27bf13ab37e8d45ae0bc4be004c753e8bae2afd98639df49408182e8ffb85",
+  "files": {
+    "recheck/scope.mjs": "530a9d89660db92dbbee7f4b1652fff1abcc7775e529ed8f28b9be6d9d296e76",
+    "recheck/relations.mjs": "6245300cf85e7120fd9b08b0de899355e513722a33b69e4f468676f337adc808",
+    "recheck/methods.mjs": "aebab0750d1ff51572ab5404a35e5d61a2c5d2bcbe0d9c5df39bc8781144b265",
+    "recheck/fixture.mjs": "07a653b067166c96e2c80c37b4301cd4a3f4148cb5475bd041e13feaf274f64e",
+    "recheck/run.mjs": "811deeec8c6cccd57e60ebe801345f04aa11bb726e8344af78a01c5241a37588",
+    "recheck/seal.mjs": "7676795063ca4db9f1b3750aecf84e3b6a556190e6ad0984625ded788ce00de2",
+    "recheck/checks.test.mjs": "5c10ac975666f0a8276ebbc601fed9392403343033feffe831feb7134be1143a",
+    "evaluation/recheck/protocol.md": "55ca27ad079e0d847fb501fa1b177783fd5f6217eb8fe3307125b1151981a244"
+  },
+  "cohort": 8
+}
