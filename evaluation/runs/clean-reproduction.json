@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-03",
+  "result": "PASS",
+  "scope": "Clean README reproduction and independent receipt verification of the two-person, two-application demo",
+  "checkout": "48763e3f3cab0795cdb717894f3f2011f7ade7b8",
+  "frozenImplementationCommit": "b65259f777fb92d417b3b38bb0cd522d98139813",
+  "implementationSHA256": "4ce27bf13ab37e8d45ae0bc4be004c753e8bae2afd98639df49408182e8ffb85",
+  "host": {
+    "shared": true,
+    "os": "macOS arm64",
+    "node": "25.9.0",
+    "npm": "11.12.1",
+    "java": "21.0.9",
+    "chromium": "158.0.8127.107",
+    "relate": "1.5.0",
+    "keycloak": "26.8.2"
+  },
+  "install": {
+    "checkoutWasNew": true,
+    "npmCacheInitiallyEmpty": true,
+    "reusedModules": false,
+    "labDistributionCacheInitiallyEmpty": true,
+    "keycloakArchiveSource": "Official Keycloak release downloaded by node lab/install.mjs",
+    "keycloakArchiveBytes": 173780410,
+    "keycloakArchiveSHA256": "321ffee62ec28fab18fe885d8cd62cc814edce72a35cd062dc81b504c1a406b3",
+    "developerSuppliedArchive": false,
+    "preinstalled": [
+      "Node",
+      "npm",
+      "JDK",
+      "Chrome",
+      "unzip",
+      "Git"
+    ],
+    "environmentNotes": [
+      "The system Git shim required an unaccepted Xcode license. GitHub Desktop's bundled Git and its helper path completed a fresh non-local clone.",
+      "The restricted shell denied registry DNS. The unchanged npm install command succeeded with normal network access, and Keycloak was downloaded into the new lab cache."
+    ]
+  },
+  "unitTests": {
+    "passed": 14,
+    "failed": 0
+  },
+  "demo": {
+    "elapsedSeconds": 28.656,
+    "timingBasis": "zsh time on the entire npm run lab command, including fresh runtime startup and shutdown. Dependency downloads are outside this interval.",
+    "rehearsal": "UNSAFE",
+    "configurationGuard": true,
+    "afterPreparing": "SAFE",
+    "scope": {
+      "people": [
+        "ada",
+        "ben"
+      ],
+      "apps": [
+        "projects",
+        "reports"
+      ],
+      "retiringProvider": "legacy"
+    },
+    "switchStates": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "federatedLinksPreserved": true,
+    "distinctUserRealms": true
+  },
+  "shipped": {
+    "runId": "demo-96fb4bb5-eba",
+    "realm": "exitgraph-8c297dc9-d16",
+    "relateFileSHA256": "837202237400c86d5711067a2346dfe7e5d058d9477677a3704bdde64eaf7871",
+    "relateFileBytes": 598016,
+    "nodes": 491,
+    "relationships": 735,
+    "snapshots": 4,
+    "sourceRows": 152,
+    "verifiedSourceHashes": 152,
+    "storedObservationReferences": 21,
+    "storedObservationPhases": {
+      "reference": 8,
+      "oracle": 8,
+      "retained-session": 1,
+      "preflight": 4
+    },
+    "configHashes": [
+      "e43b2c0c950b58047cdb655dba97eb8eeccf0983e6f051a748ab9c52a0ad6468",
+      "d83c007e41436fc78029ad5454ac4a89a0493c9efd03dea737e43a9baf381ee0",
+      "8800367365510583b1b1cffcbdc61ee4e136b3a938b4313c1a8d2a6d9147ee35",
+      "9580e8110977a7c99e893c26413202deb9398578c47c70e9b238044aa56c6068"
+    ],
+    "freshContexts": {
+      "brokerBaseline": 4,
+      "initialPreflight": 0,
+      "unsafePostChange": 4,
+      "preparedPreflight": 4,
+      "safePostChange": 4,
+      "total": 16
+    },
+    "retainedSessionProbes": 1,
+    "freshRehearsalDenials": 2,
+    "verifiedFinalAllowed": 4,
+    "verifiedFinalDenied": 4,
+    "confirmedWriteIncrements": 2,
+    "suspiciousCredentialFieldsOrPatterns": 0
+  },
+  "newRun": {
+    "runId": "demo-f8eb0852-913",
+    "realm": "exitgraph-49d26645-5a4",
+    "relateFileSHA256": "e67725a21cc1bd86fa0617f554640c05a89b08cc2326aa35ee5035b5db75c6ce",
+    "relateFileBytes": 598016,
+    "nodes": 491,
+    "relationships": 735,
+    "snapshots": 4,
+    "sourceRows": 152,
+    "verifiedSourceHashes": 152,
+    "storedObservationReferences": 21,
+    "storedObservationPhases": {
+      "reference": 8,
+      "oracle": 8,
+      "retained-session": 1,
+      "preflight": 4
+    },
+    "configHashes": [
+      "e7603ae9d9433358c5f31f488d29ad8c0bd56671a45666244bca82fe7690dc6b",
+      "a9cbdf0e98775cbe8ce96a16e768533b95d7d40ab0425584bde779a148ef1132",
+      "9534cef48320a2ec36aac2ab15f38ca2012885453539c6d951a0074828f55fc5",
+      "e0e046c4541018e46bf058430f7e408e42fbdadcc12821d004c0cbdbf12773bd"
+    ],
+    "freshContexts": {
+      "brokerBaseline": 4,
+      "initialPreflight": 0,
+      "unsafePostChange": 4,
+      "preparedPreflight": 4,
+      "safePostChange": 4,
+      "total": 16
+    },
+    "retainedSessionProbes": 1,
+    "freshRehearsalDenials": 2,
+    "verifiedFinalAllowed": 4,
+    "verifiedFinalDenied": 4,
+    "confirmedWriteIncrements": 2,
+    "suspiciousCredentialFieldsOrPatterns": 0
+  },
+  "replay": {
+    "method": "Opened the saved new run in headless Chrome, selected the final stage, opened Ada's projects verification record, then inspected the Evidence tab.",
+    "sourceMode": "Local recorded run",
+    "rows": 4,
+    "allowHTTP": 200,
+    "denyHTTP": 403,
+    "denyReason": "role_denied",
+    "sources": 38,
+    "uncaughtPageErrors": 0,
+    "localServerStopped": true
+  },
+  "frozenHoldout": {
+    "freshBrokerBaselines": 20,
+    "freshPostChangePairs": 20,
+    "cases": 5,
+    "safeCases": 0,
+    "unsafeCases": 5,
+    "correctCaseHoldsEachArm": 5,
+    "affectedPairs": 15,
+    "preservedPairs": 5,
+    "rejectedLogins": 8,
+    "changedAccounts": 3,
+    "requiredActionsLost": 2,
+    "forbiddenActionsGained": 3,
+    "multipleFailuresOnOnePair": 1,
+    "graphPreflightContexts": 0,
+    "checklistPreflightContexts": 0,
+    "sourceRowsChecked": 570,
+    "matchingSourceHashes": 570,
+    "unexpectedCredentialFieldsOrPatterns": 0,
+    "gateB": "FAIL",
+    "gateC": "FAIL",
+    "coverage": "No safe control in the held-out split. Successful baseline, repaired demo and development evidence are reported separately."
+  }
+}

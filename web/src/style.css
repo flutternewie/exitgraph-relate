@@ -208,3 +208,4 @@ footer span span{margin:0 5px}
 .lab-status{display:flex;gap:12px;align-items:center;padding:8px var(--gutter);background:#e6e7f5;border-bottom:1px solid #c8cbdf;color:#36365f;font-size:.88rem}
 @media(max-width:680px){.with-launcher{flex-wrap:wrap}.with-launcher .mast-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.with-launcher .mast-actions #source-mode{display:none}.lab-status{font-size:.8rem}}
 @media(max-width:390px){.with-launcher .brand span{font-size:1rem}.with-launcher .open-run{padding:5px 6px;font-size:.72rem}}
+@media(max-width:680px){.mast-inner.with-launcher{display:grid;grid-template-columns:1fr auto;gap:6px 10px}.with-launcher .mast-actions{display:contents}.with-launcher .mast-actions #source-mode{display:inline-flex;justify-self:end}.with-launcher #run-lab{justify-self:start}.with-launcher #open-file{justify-self:end}}

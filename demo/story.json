@@ -1,0 +1,62 @@
+[
+  {
+    "scene": "baseline",
+    "seconds": 8,
+    "caption": "Ada and Ben can reach both work apps through their old login provider. What happens when their team switches it off?"
+  },
+  {
+    "scene": "retained",
+    "seconds": 8,
+    "caption": "In this isolated rehearsal, Ada's open Project Desk session still approves work after the switch."
+  },
+  {
+    "scene": "denied",
+    "seconds": 7.7,
+    "caption": "With an empty browser context, Keycloak rejects Ada’s local sign-in. She cannot reach the Atlas project."
+  },
+  {
+    "scene": "path",
+    "seconds": 8.1,
+    "caption": "ExitGraph predicted this before the change. Relate links Ada to the broker login and the provider named legacy."
+  },
+  {
+    "scene": "credential",
+    "seconds": 7.3,
+    "caption": "The read-only collector found no local credential for Ada. The graph points to the missing replacement."
+  },
+  {
+    "scene": "plan",
+    "seconds": 9.5,
+    "caption": "The lab restores the provider, enrolls Ada's password, and checks both people in both apps. It reads the configuration again before disabling the broker."
+  },
+  {
+    "scene": "approve",
+    "seconds": 6.9,
+    "caption": "In this separate app capture, Ada signs in locally to her original account and approves the Atlas migration."
+  },
+  {
+    "scene": "archive",
+    "seconds": 5.8,
+    "caption": "The same account tries to archive the project. The server returns forbidden."
+  },
+  {
+    "scene": "after",
+    "seconds": 8.1,
+    "caption": "After cutover, all four user and app pairs retain their required actions. Each forbidden action returns HTTP 403."
+  },
+  {
+    "scene": "proof",
+    "seconds": 8.8,
+    "caption": "The saved record identifies the app account, resource, sign-in route, and server replies. The pass covers these two users and these two apps."
+  },
+  {
+    "scene": "local-start",
+    "seconds": 5.8,
+    "caption": "Run isolated test starts the same experiment in a new local Keycloak realm."
+  },
+  {
+    "scene": "local-result",
+    "seconds": 7.3,
+    "caption": "The wait is shortened here. A new local report confirms all four post-change checks."
+  }
+]

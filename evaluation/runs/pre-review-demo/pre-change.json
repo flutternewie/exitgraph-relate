@@ -1,0 +1,270 @@
+{
+  "at": "2026-12-03T07:50:23.047Z",
+  "snapshot": "before-579bb902-515",
+  "configHash": "378361ae25b9804e5ba7d83ebb4255b9ecc400391869592843aae6bf32b5da23",
+  "baseline": [
+    {
+      "user": "ada",
+      "app": "projects",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+        "subject": "401565fb-31db-4e2d-911f-6219f835c53c",
+        "account": "projects-ada"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 200,
+        "archive": 403
+      },
+      "strength": 1,
+      "authTime": 1796284222,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "open",
+          "revision": 0,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "approved",
+          "revision": 1,
+          "serverAction": "approve",
+          "error": null
+        },
+        {
+          "action": "archive",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "archive",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T07:50:22.055Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    },
+    {
+      "user": "ada",
+      "app": "reports",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+        "subject": "401565fb-31db-4e2d-911f-6219f835c53c",
+        "account": "reports-ada"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 403
+      },
+      "strength": 1,
+      "authTime": 1796284222,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ada",
+          "state": "open",
+          "revision": 0,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "publish",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T07:50:22.362Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    },
+    {
+      "user": "ben",
+      "app": "projects",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+        "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+        "account": "projects-ben"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 403
+      },
+      "strength": 1,
+      "authTime": 1796284222,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ben",
+          "state": "approved",
+          "revision": 1,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "approve",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T07:50:22.664Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    },
+    {
+      "user": "ben",
+      "app": "reports",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+        "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+        "account": "reports-ben"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 200,
+        "admin": 403
+      },
+      "strength": 1,
+      "authTime": 1796284222,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "open",
+          "revision": 0,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "published",
+          "revision": 1,
+          "serverAction": "publish",
+          "error": null
+        },
+        {
+          "action": "admin",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "admin",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T07:50:22.951Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    }
+  ],
+  "decision": {
+    "strategy": "graph",
+    "disposition": "BLOCK",
+    "contexts": 0,
+    "interactions": 0,
+    "observations": [],
+    "checks": [
+      {
+        "user": "ada",
+        "app": "projects",
+        "status": "BLOCK",
+        "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+        "configOK": false
+      },
+      {
+        "user": "ada",
+        "app": "reports",
+        "status": "BLOCK",
+        "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+        "configOK": false
+      },
+      {
+        "user": "ben",
+        "app": "projects",
+        "status": "VERIFY",
+        "reason": "A local password is registered. Verify it in this application.",
+        "configOK": true
+      },
+      {
+        "user": "ben",
+        "app": "reports",
+        "status": "VERIFY",
+        "reason": "A local password is registered. Verify it in this application.",
+        "configOK": true
+      }
+    ]
+  }
+}

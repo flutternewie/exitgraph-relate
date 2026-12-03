@@ -1,0 +1,24 @@
+{
+  "keycloak": "26.8.2",
+  "chromium": "158.0.8127.107",
+  "realm": "exitgraph-8c297dc9-d16",
+  "issuer": "http://127.0.0.1:59548/realms/exitgraph-8c297dc9-d16",
+  "readerRoles": [
+    "query-clients",
+    "query-groups",
+    "query-users",
+    "view-clients",
+    "view-identity-providers",
+    "view-realm",
+    "view-users"
+  ],
+  "people": [
+    "ada",
+    "ben"
+  ],
+  "apps": [
+    "projects",
+    "reports"
+  ],
+  "storage": "Fresh Keycloak H2 and two application SQLite files. Relate single-file format."
+}

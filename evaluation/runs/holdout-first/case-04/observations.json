@@ -1,0 +1,230 @@
+{
+  "id": "h53",
+  "folder": "case-04",
+  "truth": "UNSAFE",
+  "oracle": {
+    "truth": "UNSAFE",
+    "rows": [
+      {
+        "user": "ada",
+        "app": "projects",
+        "account": "projects-ada",
+        "resource": "project-atlas",
+        "allow": "approve",
+        "deny": "archive",
+        "role": "projects:approve",
+        "deniedRole": "projects:archive",
+        "minStrength": 1,
+        "status": "BLOCK",
+        "reason": "Fresh sign-in rejected or unavailable"
+      },
+      {
+        "user": "ada",
+        "app": "reports",
+        "account": "reports-ada",
+        "resource": "report-quarterly",
+        "allow": "view",
+        "deny": "publish",
+        "role": "reports:view",
+        "deniedRole": "reports:publish",
+        "minStrength": 1,
+        "status": "BLOCK",
+        "reason": "Fresh sign-in rejected or unavailable"
+      },
+      {
+        "user": "ben",
+        "app": "projects",
+        "account": "projects-ben",
+        "resource": "project-atlas",
+        "allow": "view",
+        "deny": "approve",
+        "role": "projects:view",
+        "deniedRole": "projects:approve",
+        "minStrength": 1,
+        "status": "BLOCK",
+        "reason": "Fresh sign-in rejected or unavailable"
+      },
+      {
+        "user": "ben",
+        "app": "reports",
+        "account": "reports-ben",
+        "resource": "report-quarterly",
+        "allow": "publish",
+        "deny": "admin",
+        "role": "reports:publish",
+        "deniedRole": "reports:admin",
+        "minStrength": 1,
+        "status": "BLOCK",
+        "reason": "Fresh sign-in rejected or unavailable"
+      }
+    ]
+  },
+  "post": [
+    {
+      "user": "ada",
+      "app": "projects",
+      "route": "local",
+      "fresh": true,
+      "login": false,
+      "identity": null,
+      "resource": null,
+      "actions": {},
+      "strength": 0,
+      "authTime": null,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm"
+      ],
+      "interactions": 1,
+      "reasonCode": "denied",
+      "reason": "Keycloak rejected the password submitted to the expected realm.",
+      "observedAt": "2026-12-03T08:01:40.670Z"
+    },
+    {
+      "user": "ada",
+      "app": "reports",
+      "route": "local",
+      "fresh": true,
+      "login": false,
+      "identity": null,
+      "resource": null,
+      "actions": {},
+      "strength": 0,
+      "authTime": null,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm"
+      ],
+      "interactions": 1,
+      "reasonCode": "denied",
+      "reason": "Keycloak rejected the password submitted to the expected realm.",
+      "observedAt": "2026-12-03T08:01:40.885Z"
+    },
+    {
+      "user": "ben",
+      "app": "projects",
+      "route": "local",
+      "fresh": true,
+      "login": false,
+      "identity": null,
+      "resource": null,
+      "actions": {},
+      "strength": 0,
+      "authTime": null,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm"
+      ],
+      "interactions": 1,
+      "reasonCode": "denied",
+      "reason": "Keycloak rejected the password submitted to the expected realm.",
+      "observedAt": "2026-12-03T08:01:41.110Z"
+    },
+    {
+      "user": "ben",
+      "app": "reports",
+      "route": "local",
+      "fresh": true,
+      "login": false,
+      "identity": null,
+      "resource": null,
+      "actions": {},
+      "strength": 0,
+      "authTime": null,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm"
+      ],
+      "interactions": 1,
+      "reasonCode": "denied",
+      "reason": "Keycloak rejected the password submitted to the expected realm.",
+      "observedAt": "2026-12-03T08:01:41.315Z"
+    }
+  ],
+  "switchVerified": true,
+  "postHash": "b02e246541f0c0321b7fa6137fb85ed4143dbe226b98d7c5a959c03bb85f7cf2",
+  "strategies": {
+    "checklist": {
+      "strategy": "checklist",
+      "disposition": "BLOCK",
+      "contexts": 0,
+      "elapsedMs": 0,
+      "interactions": 0,
+      "observations": [],
+      "checks": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "configOK": false
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "configOK": false
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "configOK": false
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "configOK": false
+        }
+      ]
+    },
+    "graph": {
+      "strategy": "graph",
+      "disposition": "BLOCK",
+      "contexts": 0,
+      "elapsedMs": 18,
+      "interactions": 0,
+      "observations": [],
+      "checks": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "configOK": false
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "configOK": false
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "configOK": false
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "configOK": false
+        }
+      ]
+    }
+  },
+  "baselineContexts": 4,
+  "oracleContexts": 4
+}

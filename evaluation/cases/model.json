@@ -1,0 +1,11 @@
+{
+  "source": "Synthetic policy and dependency examples authored for this evaluation",
+  "retiringFactor": "legacy",
+  "alternatives": [{"name":"device A","requires":["device-a","vault"]},{"name":"device B","requires":["device-b","vault"]}],
+  "verifiedFactors": {"device-a":true,"device-b":true,"vault":false},
+  "cycle": [{"id":"a","kind":"OR","inputs":["b","observed-start"]},{"id":"b","kind":"AND","inputs":["a"]}],
+  "futureFactor": {"confirmed":true,"availableAt":1200},
+  "spentFactor": {"confirmed":true,"consumed":true},
+  "modelClock": 1000,
+  "minimumFactors": 2
+}

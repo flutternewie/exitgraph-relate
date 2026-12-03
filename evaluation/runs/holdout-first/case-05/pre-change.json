@@ -1,0 +1,358 @@
+{
+  "id": "h67",
+  "at": "2026-12-03T08:01:42.381Z",
+  "configHash": "9ccc96a7c3657ae15d6203865495697436f7319c3ee1e0fca71547963937dc38",
+  "referenceHash": "727374dab29c6872b37169890fd44bb46cfd0a2fbb1940e23e2e8a8af06fedb4",
+  "scope": [
+    {
+      "user": "ada",
+      "app": "projects",
+      "account": "projects-ada",
+      "resource": "project-atlas",
+      "allow": "approve",
+      "deny": "archive",
+      "role": "projects:approve",
+      "deniedRole": "projects:archive",
+      "minStrength": 1
+    },
+    {
+      "user": "ada",
+      "app": "reports",
+      "account": "reports-ada",
+      "resource": "report-quarterly",
+      "allow": "view",
+      "deny": "publish",
+      "role": "reports:view",
+      "deniedRole": "reports:publish",
+      "minStrength": 1
+    },
+    {
+      "user": "ben",
+      "app": "projects",
+      "account": "projects-ben",
+      "resource": "project-atlas",
+      "allow": "view",
+      "deny": "approve",
+      "role": "projects:view",
+      "deniedRole": "projects:approve",
+      "minStrength": 1
+    },
+    {
+      "user": "ben",
+      "app": "reports",
+      "account": "reports-ben",
+      "resource": "report-quarterly",
+      "allow": "publish",
+      "deny": "admin",
+      "role": "reports:publish",
+      "deniedRole": "reports:admin",
+      "minStrength": 1
+    }
+  ],
+  "baseline": [
+    {
+      "user": "ada",
+      "app": "projects",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:59551/realms/exitgraph-ecadf008-737",
+        "subject": "24c2901a-a6b4-45c6-afa0-32f496cafd30",
+        "account": "projects-ada"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 200,
+        "archive": 403
+      },
+      "strength": 1,
+      "authTime": 1796284901,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "open",
+          "revision": 0,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "approved",
+          "revision": 1,
+          "serverAction": "approve",
+          "error": null
+        },
+        {
+          "action": "archive",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "archive",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T08:01:41.644Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    },
+    {
+      "user": "ada",
+      "app": "reports",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:59551/realms/exitgraph-ecadf008-737",
+        "subject": "24c2901a-a6b4-45c6-afa0-32f496cafd30",
+        "account": "reports-ada"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 403
+      },
+      "strength": 1,
+      "authTime": 1796284901,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ada",
+          "state": "open",
+          "revision": 0,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "publish",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T08:01:41.873Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    },
+    {
+      "user": "ben",
+      "app": "projects",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:59551/realms/exitgraph-ecadf008-737",
+        "subject": "e699a8dc-c0ca-4f47-befe-2203b0641e2b",
+        "account": "projects-ben"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 403
+      },
+      "strength": 1,
+      "authTime": 1796284902,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ben",
+          "state": "approved",
+          "revision": 1,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "approve",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T08:01:42.087Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    },
+    {
+      "user": "ben",
+      "app": "reports",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:59551/realms/exitgraph-ecadf008-737",
+        "subject": "e699a8dc-c0ca-4f47-befe-2203b0641e2b",
+        "account": "reports-ben"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 200,
+        "admin": 403
+      },
+      "strength": 1,
+      "authTime": 1796284902,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "open",
+          "revision": 0,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "published",
+          "revision": 1,
+          "serverAction": "publish",
+          "error": null
+        },
+        {
+          "action": "admin",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "admin",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T08:01:42.317Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    }
+  ],
+  "strategies": {
+    "graph": {
+      "strategy": "graph",
+      "disposition": "BLOCK",
+      "contexts": 0,
+      "elapsedMs": 20,
+      "interactions": 0,
+      "observations": [],
+      "checks": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "status": "BLOCK",
+          "reason": "The application mapping no longer reaches the expected account and resource.",
+          "configOK": false
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "status": "BLOCK",
+          "reason": "A previously forbidden action now has an effective role grant.",
+          "configOK": false
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "status": "VERIFY",
+          "reason": "A local password is registered. Verify it in this application.",
+          "configOK": true
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "status": "VERIFY",
+          "reason": "A local password is registered. Verify it in this application.",
+          "configOK": true
+        }
+      ]
+    },
+    "checklist": {
+      "strategy": "checklist",
+      "disposition": "BLOCK",
+      "contexts": 0,
+      "elapsedMs": 0,
+      "interactions": 0,
+      "observations": [],
+      "checks": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "status": "BLOCK",
+          "reason": "The application mapping no longer reaches the expected account and resource.",
+          "configOK": false
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "status": "BLOCK",
+          "reason": "A previously forbidden action now has an effective role grant.",
+          "configOK": false
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "status": "VERIFY",
+          "reason": "A local password is registered. Verify it in this application.",
+          "configOK": true
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "status": "VERIFY",
+          "reason": "A local password is registered. Verify it in this application.",
+          "configOK": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "finishedAt": "2026-12-03T08:01:43.338Z",
+  "inputSHA256": "613bcb32319ab5de06fbb648a7137e0864cfe9fbdac9f4f6f98f7ba5520fb87f",
+  "runId": "evaluate-9d92ffca-8f6",
+  "graph": {
+    "cases": 5,
+    "knownTruth": 5,
+    "unsafe": 5,
+    "safe": 0,
+    "falseApprovals": 0,
+    "unnecessaryHolds": 0,
+    "unresolved": 0,
+    "safeCompletions": 0,
+    "preflightContexts": 0,
+    "preflightMs": 114,
+    "scriptedInteractions": 0,
+    "humanConfirmations": 0,
+    "sharedBaselineContexts": 20,
+    "sharedOracleContexts": 20
+  },
+  "checklist": {
+    "cases": 5,
+    "knownTruth": 5,
+    "unsafe": 5,
+    "safe": 0,
+    "falseApprovals": 0,
+    "unnecessaryHolds": 0,
+    "unresolved": 0,
+    "safeCompletions": 0,
+    "preflightContexts": 0,
+    "preflightMs": 0,
+    "scriptedInteractions": 0,
+    "humanConfirmations": 0,
+    "sharedBaselineContexts": 20,
+    "sharedOracleContexts": 20
+  },
+  "conditionB": "FAIL",
+  "cases": [
+    {
+      "id": "h17",
+      "folder": "case-01",
+      "truth": "UNSAFE",
+      "graph": "BLOCK",
+      "checklist": "BLOCK"
+    },
+    {
+      "id": "h29",
+      "folder": "case-02",
+      "truth": "UNSAFE",
+      "graph": "BLOCK",
+      "checklist": "BLOCK"
+    },
+    {
+      "id": "h41",
+      "folder": "case-03",
+      "truth": "UNSAFE",
+      "graph": "BLOCK",
+      "checklist": "BLOCK"
+    },
+    {
+      "id": "h53",
+      "folder": "case-04",
+      "truth": "UNSAFE",
+      "graph": "BLOCK",
+      "checklist": "BLOCK"
+    },
+    {
+      "id": "h67",
+      "folder": "case-05",
+      "truth": "UNSAFE",
+      "graph": "BLOCK",
+      "checklist": "BLOCK"
+    }
+  ]
+}

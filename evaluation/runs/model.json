@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-03T08:06:59.610Z",
+  "source": "Synthetic policy and dependency examples authored for this evaluation",
+  "recordedRun": "demo-96fb4bb5-eba",
+  "twoFactorRequirement": {
+    "declared": 2,
+    "observedFactors": 1,
+    "evidenceTime": "2026-12-03T08:01:36.271Z",
+    "status": "BLOCK",
+    "reason": "The observed authentication did not meet the required strength."
+  },
+  "alternatives": {
+    "access": false,
+    "shared": [
+      "vault"
+    ]
+  },
+  "unsupportedCycle": "unproven",
+  "cycleWithObservedStart": true,
+  "futureOnlyInModel": "WAIT",
+  "consumedOnlyInModel": "BLOCK",
+  "staleEvidence": false,
+  "changedConfig": false,
+  "unsafeStepOrder": {
+    "ready": false,
+    "reason": "Prepare and verify every replacement before disabling the provider."
+  }
+}

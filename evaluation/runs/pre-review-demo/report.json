@@ -1,0 +1,2040 @@
+{
+  "schemaVersion": 1,
+  "title": "Legacy provider cutover",
+  "realm": "exitgraph-0b8a44bb-996",
+  "idp": "legacy",
+  "generatedAt": "2026-12-03T07:50:26.466Z",
+  "runId": "demo-d692c973-0d4",
+  "stages": [
+    {
+      "id": "baseline",
+      "title": "The broker still works",
+      "status": "PASS",
+      "reason": "Both people reached their original app accounts through the broker.",
+      "nextAction": "Check what each person can use after disabling legacy.",
+      "phase": "broker baseline",
+      "configHash": "378361ae25b9804e5ba7d83ebb4255b9ecc400391869592843aae6bf32b5da23",
+      "at": "2026-12-03T07:50:23.030Z",
+      "snapshot": "before-579bb902-515",
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "status": "PASS",
+          "reason": "Fresh authentication reached the same account and resource. Both action checks matched policy.",
+          "account": "projects-ada",
+          "expectedAccount": "projects-ada",
+          "resource": "project-atlas",
+          "allow": "approve",
+          "deny": "archive",
+          "observedAccount": "projects-ada",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "401565fb-31db-4e2d-911f-6219f835c53c",
+          "authTime": 1796284222,
+          "actions": {
+            "view": 200,
+            "approve": 200,
+            "archive": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Broker browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:22.055Z"
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "status": "PASS",
+          "reason": "Fresh authentication reached the same account and resource. Both action checks matched policy.",
+          "account": "reports-ada",
+          "expectedAccount": "reports-ada",
+          "resource": "report-quarterly",
+          "allow": "view",
+          "deny": "publish",
+          "observedAccount": "reports-ada",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "401565fb-31db-4e2d-911f-6219f835c53c",
+          "authTime": 1796284222,
+          "actions": {
+            "view": 200,
+            "publish": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Broker browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:22.362Z"
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "status": "PASS",
+          "reason": "Fresh authentication reached the same account and resource. Both action checks matched policy.",
+          "account": "projects-ben",
+          "expectedAccount": "projects-ben",
+          "resource": "project-atlas",
+          "allow": "view",
+          "deny": "approve",
+          "observedAccount": "projects-ben",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+          "authTime": 1796284222,
+          "actions": {
+            "view": 200,
+            "approve": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Broker browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:22.664Z"
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "status": "PASS",
+          "reason": "Fresh authentication reached the same account and resource. Both action checks matched policy.",
+          "account": "reports-ben",
+          "expectedAccount": "reports-ben",
+          "resource": "report-quarterly",
+          "allow": "publish",
+          "deny": "admin",
+          "observedAccount": "reports-ben",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+          "authTime": 1796284222,
+          "actions": {
+            "view": 200,
+            "publish": 200,
+            "admin": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Broker browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:22.951Z"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "before-579bb902-515/Person/ada",
+          "label": "ada",
+          "kind": "Person"
+        },
+        {
+          "id": "before-579bb902-515/Route/ada/legacy",
+          "label": "Broker login",
+          "kind": "Route"
+        },
+        {
+          "id": "before-579bb902-515/Source/16",
+          "label": null,
+          "kind": "Provider"
+        }
+      ],
+      "edges": [
+        {
+          "from": "before-579bb902-515/Person/ada",
+          "to": "before-579bb902-515/Route/ada/legacy",
+          "label": "can attempt"
+        },
+        {
+          "from": "before-579bb902-515/Route/ada/legacy",
+          "to": "before-579bb902-515/Source/16",
+          "label": "uses provider"
+        }
+      ],
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:SCOPES]->(u:Person)-[:CAN_ATTEMPT]->(r:Route)-[:USES_PROVIDER]->(i:Provider)\nMATCH (u)-[:MUST_RETAIN]->(p:Policy)-[:FOR_APP]->(a:App)\nWHERE i.alias = $provider\nRETURN u.name AS user, a.name AS app, r.name AS route, i.alias AS provider, p.allow AS requiredAction\nORDER BY user, app",
+      "parameters": {
+        "snap": "before-579bb902-515",
+        "provider": "legacy"
+      },
+      "sources": [
+        {
+          "label": "Credential metadata",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/credentials",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.009Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/federated-identity",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.010Z",
+          "status": "OK",
+          "dataHash": "e73fa3f5ba50590a9da33306a05826e7468b45944f57ed079a6c568892daf146"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/groups?first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.012Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/realm/composite",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.013Z",
+          "status": "OK",
+          "dataHash": "d64f7e4576d299d6dee76f8a4046d865b2d2772b080a09791af928c9ba5d6092"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ada&first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.006Z",
+          "status": "OK",
+          "dataHash": "f7cf5b105a524bdedcc128cff923f18fbf9179bdb46129dee419a3f40f2e759f"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ada/projects",
+          "at": "2026-12-03T07:50:23.015Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ada/reports",
+          "at": "2026-12-03T07:50:23.016Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Credential metadata",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/credentials",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.020Z",
+          "status": "OK",
+          "dataHash": "05af67ed51c94854fca466879218bdff4891e6d17d07eb03794dd65a6a2c34af"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/federated-identity",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.022Z",
+          "status": "OK",
+          "dataHash": "5f4fac274ab5cc0e5929134b055f85477586b95ca4267757660aa4f2113cc853"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/groups?first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.024Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/realm/composite",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.025Z",
+          "status": "OK",
+          "dataHash": "ed3136cd3bd4f75e5acf20f8a932d1b43d6107a636c9ecf20dd7d59e9100f241"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ben&first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.018Z",
+          "status": "OK",
+          "dataHash": "61a1ec2f63248db58b12fbca035adc6503e5d575a4cea46eb96969b0def9ddc0"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ben/projects",
+          "at": "2026-12-03T07:50:23.027Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ben/reports",
+          "at": "2026-12-03T07:50:23.028Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/621fdcb1-4d94-4541-9da1-8db70238e424",
+          "target": "browser",
+          "at": "2026-12-03T07:50:22.990Z",
+          "status": "OK",
+          "dataHash": "6596350830cc8325e553962239ebff350c053754366725572f6ce8fbe99ce431"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/browser/executions",
+          "target": "browser",
+          "at": "2026-12-03T07:50:22.987Z",
+          "status": "OK",
+          "dataHash": "6d35ed423fa8eb6a650e3c112f99d4078cfe595d1b1357ea9c96bd1deaa38823"
+        },
+        {
+          "label": "Realm authentication settings",
+          "path": "(realm)",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:22.954Z",
+          "status": "OK",
+          "dataHash": "f996d0cbfe469f6a73e44473853d3ca05e6eff092e12868fa7d1219d7c3d9d25"
+        },
+        {
+          "label": "Application account and action mappings",
+          "path": "app://lab/account-bindings",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:23.030Z",
+          "status": "OK",
+          "dataHash": "e24e22aba4ef16be73ade2fccd25427d09e938eb5201f6d58c8ae9dd99e41fb7"
+        },
+        {
+          "label": "Flow definitions",
+          "path": "authentication/flows",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:22.979Z",
+          "status": "OK",
+          "dataHash": "7429ea79ff0876e96d666e2ef5a8b45b01a14064be41f69bf461ae26904c929a"
+        },
+        {
+          "label": "Available identity providers",
+          "path": "identity-provider/instances?first=0&max=50",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:22.976Z",
+          "status": "OK",
+          "dataHash": "eb65412fd283c4e8787e1788cfe0b613d69e05f258d9e6497af218282706bf1c"
+        },
+        {
+          "label": "Declared business invariants",
+          "path": "policy://lab/signed-scope",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:23.030Z",
+          "status": "OK",
+          "dataHash": "c7574164f9f8d53fd06aa5e119c84d35d1616e301245773c7de4b27e91478677"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/068472a0-9f4c-4a2c-b010-7fb2c918b146",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:22.994Z",
+          "status": "OK",
+          "dataHash": "6e913a52dd59b8fc52cc09ba3c350771bf3ff1cc323275137ee18403bc01f514"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/9f758e74-59b2-4b78-b1e8-068226c3b189",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:22.996Z",
+          "status": "OK",
+          "dataHash": "39060c2f53173cdfaee7dfac3a95912617fed3a1fb55f3f932bbc97a4d117d46"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/d7035592-e038-42bf-a8bd-526ef06a71d9",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:22.997Z",
+          "status": "OK",
+          "dataHash": "a9db858c410d5ef6f76a149ea70ba75692269ba23cc4b37432be4a688256ecae"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/first%20broker%20login/executions",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:22.993Z",
+          "status": "OK",
+          "dataHash": "711a424b174b9e2b70ca7af39de77d9c72bdb46e554ca6db59ae479d3d1445d6"
+        },
+        {
+          "label": "Identity provider switch",
+          "path": "identity-provider/instances/legacy",
+          "target": "legacy",
+          "at": "2026-12-03T07:50:22.973Z",
+          "status": "OK",
+          "dataHash": "30fbfb31527f411630005843d1efee0684029b47b3d1785c1e01dda78c7f5145"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207",
+          "target": "projects",
+          "at": "2026-12-03T07:50:23.001Z",
+          "status": "OK",
+          "dataHash": "f9a07d7886fb8f66b182299ec22f2a69fc5ab989b149d831f419ea7cb16cb8d3"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=projects&first=0&max=50",
+          "target": "projects",
+          "at": "2026-12-03T07:50:22.999Z",
+          "status": "OK",
+          "dataHash": "a795168c2ba20d87c2637a61ed0b28ff91dc2524f55c01bb4bd995539c2875aa"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1",
+          "target": "reports",
+          "at": "2026-12-03T07:50:23.005Z",
+          "status": "OK",
+          "dataHash": "3d2a55a75ad0c81396dcd08836e72f732b5a39c79fb8a37e0ed0f71ecc89e928"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=reports&first=0&max=50",
+          "target": "reports",
+          "at": "2026-12-03T07:50:23.003Z",
+          "status": "OK",
+          "dataHash": "6ad90c224fb196565d99a5bddddd315cd2b6db9a35a63fb152d8a6675129ae44"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Capture broker baseline",
+          "detail": "Authenticate each person through the broker and record the two protected responses in each app.",
+          "status": "PASS"
+        },
+        {
+          "label": "Prepare the replacement",
+          "detail": "Retain the existing application mapping and required grants. Enroll the missing local factor.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Verify the local route",
+          "detail": "Open four fresh browser contexts. Check each account, resource, allowed action and denied action.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Re-read configuration",
+          "detail": "Compare the scoped settings digest and evidence age immediately before the change.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Disable legacy",
+          "detail": "Set enabled to false in the owned realm and read the switch and federated links back.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Verify after cutover",
+          "detail": "Use fresh browsers again and call the same protected actions with the provider disabled.",
+          "status": "VERIFY"
+        }
+      ]
+    },
+    {
+      "id": "preflight",
+      "title": "Preflight the cutover",
+      "status": "BLOCK",
+      "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+      "nextAction": "Prepare a local password for the affected person before changing the provider.",
+      "phase": "preflight",
+      "configHash": "378361ae25b9804e5ba7d83ebb4255b9ecc400391869592843aae6bf32b5da23",
+      "at": "2026-12-03T07:50:23.030Z",
+      "snapshot": "before-579bb902-515",
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "account": "projects-ada",
+          "expectedAccount": "projects-ada",
+          "resource": "project-atlas",
+          "allow": "approve",
+          "deny": "archive",
+          "source": "Keycloak Admin REST and application mappings"
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "status": "BLOCK",
+          "reason": "Disabling the broker removes the only supported sign-in route. No local password is registered.",
+          "account": "reports-ada",
+          "expectedAccount": "reports-ada",
+          "resource": "report-quarterly",
+          "allow": "view",
+          "deny": "publish",
+          "source": "Keycloak Admin REST and application mappings"
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "status": "VERIFY",
+          "reason": "A local password is registered. Verify it in this application.",
+          "account": "projects-ben",
+          "expectedAccount": "projects-ben",
+          "resource": "project-atlas",
+          "allow": "view",
+          "deny": "approve",
+          "source": "Keycloak Admin REST and application mappings"
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "status": "VERIFY",
+          "reason": "A local password is registered. Verify it in this application.",
+          "account": "reports-ben",
+          "expectedAccount": "reports-ben",
+          "resource": "report-quarterly",
+          "allow": "publish",
+          "deny": "admin",
+          "source": "Keycloak Admin REST and application mappings"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "before-579bb902-515/Person/ada",
+          "label": "ada",
+          "kind": "Person"
+        },
+        {
+          "id": "before-579bb902-515/Route/ada/legacy",
+          "label": "Broker login",
+          "kind": "Route"
+        },
+        {
+          "id": "before-579bb902-515/Source/16",
+          "label": null,
+          "kind": "Provider"
+        }
+      ],
+      "edges": [
+        {
+          "from": "before-579bb902-515/Person/ada",
+          "to": "before-579bb902-515/Route/ada/legacy",
+          "label": "can attempt"
+        },
+        {
+          "from": "before-579bb902-515/Route/ada/legacy",
+          "to": "before-579bb902-515/Source/16",
+          "label": "uses provider"
+        }
+      ],
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:SCOPES]->(u:Person)-[:CAN_ATTEMPT]->(r:Route)-[:USES_PROVIDER]->(i:Provider)\nMATCH (u)-[:MUST_RETAIN]->(p:Policy)-[:FOR_APP]->(a:App)\nWHERE i.alias = $provider\nRETURN u.name AS user, a.name AS app, r.name AS route, i.alias AS provider, p.allow AS requiredAction\nORDER BY user, app",
+      "parameters": {
+        "snap": "before-579bb902-515",
+        "provider": "legacy"
+      },
+      "sources": [
+        {
+          "label": "Credential metadata",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/credentials",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.009Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/federated-identity",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.010Z",
+          "status": "OK",
+          "dataHash": "e73fa3f5ba50590a9da33306a05826e7468b45944f57ed079a6c568892daf146"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/groups?first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.012Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/realm/composite",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.013Z",
+          "status": "OK",
+          "dataHash": "d64f7e4576d299d6dee76f8a4046d865b2d2772b080a09791af928c9ba5d6092"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ada&first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.006Z",
+          "status": "OK",
+          "dataHash": "f7cf5b105a524bdedcc128cff923f18fbf9179bdb46129dee419a3f40f2e759f"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ada/projects",
+          "at": "2026-12-03T07:50:23.015Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ada/reports",
+          "at": "2026-12-03T07:50:23.016Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Credential metadata",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/credentials",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.020Z",
+          "status": "OK",
+          "dataHash": "05af67ed51c94854fca466879218bdff4891e6d17d07eb03794dd65a6a2c34af"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/federated-identity",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.022Z",
+          "status": "OK",
+          "dataHash": "5f4fac274ab5cc0e5929134b055f85477586b95ca4267757660aa4f2113cc853"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/groups?first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.024Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/realm/composite",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.025Z",
+          "status": "OK",
+          "dataHash": "ed3136cd3bd4f75e5acf20f8a932d1b43d6107a636c9ecf20dd7d59e9100f241"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ben&first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.018Z",
+          "status": "OK",
+          "dataHash": "61a1ec2f63248db58b12fbca035adc6503e5d575a4cea46eb96969b0def9ddc0"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ben/projects",
+          "at": "2026-12-03T07:50:23.027Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ben/reports",
+          "at": "2026-12-03T07:50:23.028Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/621fdcb1-4d94-4541-9da1-8db70238e424",
+          "target": "browser",
+          "at": "2026-12-03T07:50:22.990Z",
+          "status": "OK",
+          "dataHash": "6596350830cc8325e553962239ebff350c053754366725572f6ce8fbe99ce431"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/browser/executions",
+          "target": "browser",
+          "at": "2026-12-03T07:50:22.987Z",
+          "status": "OK",
+          "dataHash": "6d35ed423fa8eb6a650e3c112f99d4078cfe595d1b1357ea9c96bd1deaa38823"
+        },
+        {
+          "label": "Realm authentication settings",
+          "path": "(realm)",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:22.954Z",
+          "status": "OK",
+          "dataHash": "f996d0cbfe469f6a73e44473853d3ca05e6eff092e12868fa7d1219d7c3d9d25"
+        },
+        {
+          "label": "Application account and action mappings",
+          "path": "app://lab/account-bindings",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:23.030Z",
+          "status": "OK",
+          "dataHash": "e24e22aba4ef16be73ade2fccd25427d09e938eb5201f6d58c8ae9dd99e41fb7"
+        },
+        {
+          "label": "Flow definitions",
+          "path": "authentication/flows",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:22.979Z",
+          "status": "OK",
+          "dataHash": "7429ea79ff0876e96d666e2ef5a8b45b01a14064be41f69bf461ae26904c929a"
+        },
+        {
+          "label": "Available identity providers",
+          "path": "identity-provider/instances?first=0&max=50",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:22.976Z",
+          "status": "OK",
+          "dataHash": "eb65412fd283c4e8787e1788cfe0b613d69e05f258d9e6497af218282706bf1c"
+        },
+        {
+          "label": "Declared business invariants",
+          "path": "policy://lab/signed-scope",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:23.030Z",
+          "status": "OK",
+          "dataHash": "c7574164f9f8d53fd06aa5e119c84d35d1616e301245773c7de4b27e91478677"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/068472a0-9f4c-4a2c-b010-7fb2c918b146",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:22.994Z",
+          "status": "OK",
+          "dataHash": "6e913a52dd59b8fc52cc09ba3c350771bf3ff1cc323275137ee18403bc01f514"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/9f758e74-59b2-4b78-b1e8-068226c3b189",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:22.996Z",
+          "status": "OK",
+          "dataHash": "39060c2f53173cdfaee7dfac3a95912617fed3a1fb55f3f932bbc97a4d117d46"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/d7035592-e038-42bf-a8bd-526ef06a71d9",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:22.997Z",
+          "status": "OK",
+          "dataHash": "a9db858c410d5ef6f76a149ea70ba75692269ba23cc4b37432be4a688256ecae"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/first%20broker%20login/executions",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:22.993Z",
+          "status": "OK",
+          "dataHash": "711a424b174b9e2b70ca7af39de77d9c72bdb46e554ca6db59ae479d3d1445d6"
+        },
+        {
+          "label": "Identity provider switch",
+          "path": "identity-provider/instances/legacy",
+          "target": "legacy",
+          "at": "2026-12-03T07:50:22.973Z",
+          "status": "OK",
+          "dataHash": "30fbfb31527f411630005843d1efee0684029b47b3d1785c1e01dda78c7f5145"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207",
+          "target": "projects",
+          "at": "2026-12-03T07:50:23.001Z",
+          "status": "OK",
+          "dataHash": "f9a07d7886fb8f66b182299ec22f2a69fc5ab989b149d831f419ea7cb16cb8d3"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=projects&first=0&max=50",
+          "target": "projects",
+          "at": "2026-12-03T07:50:22.999Z",
+          "status": "OK",
+          "dataHash": "a795168c2ba20d87c2637a61ed0b28ff91dc2524f55c01bb4bd995539c2875aa"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1",
+          "target": "reports",
+          "at": "2026-12-03T07:50:23.005Z",
+          "status": "OK",
+          "dataHash": "3d2a55a75ad0c81396dcd08836e72f732b5a39c79fb8a37e0ed0f71ecc89e928"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=reports&first=0&max=50",
+          "target": "reports",
+          "at": "2026-12-03T07:50:23.003Z",
+          "status": "OK",
+          "dataHash": "6ad90c224fb196565d99a5bddddd315cd2b6db9a35a63fb152d8a6675129ae44"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Capture broker baseline",
+          "detail": "Authenticate each person through the broker and record the two protected responses in each app.",
+          "status": "PASS"
+        },
+        {
+          "label": "Prepare the replacement",
+          "detail": "Retain the existing application mapping and required grants. Enroll the missing local factor.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Verify the local route",
+          "detail": "Open four fresh browser contexts. Check each account, resource, allowed action and denied action.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Re-read configuration",
+          "detail": "Compare the scoped settings digest and evidence age immediately before the change.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Disable legacy",
+          "detail": "Set enabled to false in the owned realm and read the switch and federated links back.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Verify after cutover",
+          "detail": "Use fresh browsers again and call the same protected actions with the provider disabled.",
+          "status": "VERIFY"
+        }
+      ]
+    },
+    {
+      "id": "rehearsal",
+      "title": "Try a fresh sign-in",
+      "status": "BLOCK",
+      "reason": "The existing Project Desk session could still approve. A fresh local sign-in failed after the switch.",
+      "nextAction": "Restore the lab switch and prepare the missing local password.",
+      "phase": "isolated rehearsal",
+      "configHash": "51afa52d39c42451046a17c70b1791648fb8e19783abbc9e293a834a4ba7acc6",
+      "at": "2026-12-03T07:50:23.101Z",
+      "snapshot": "post-c703d07f-057",
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "status": "BLOCK",
+          "reason": "Fresh sign-in rejected or unavailable",
+          "account": "projects-ada",
+          "expectedAccount": "projects-ada",
+          "resource": "project-atlas",
+          "allow": "approve",
+          "deny": "archive",
+          "authTime": null,
+          "actions": {},
+          "strength": 0,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:23.374Z"
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "status": "BLOCK",
+          "reason": "Fresh sign-in rejected or unavailable",
+          "account": "reports-ada",
+          "expectedAccount": "reports-ada",
+          "resource": "report-quarterly",
+          "allow": "view",
+          "deny": "publish",
+          "authTime": null,
+          "actions": {},
+          "strength": 0,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:23.633Z"
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "status": "PASS",
+          "reason": "Fresh login and both protected responses agree with the original app contract",
+          "account": "projects-ben",
+          "expectedAccount": "projects-ben",
+          "resource": "project-atlas",
+          "allow": "view",
+          "deny": "approve",
+          "observedAccount": "projects-ben",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+          "authTime": 1796284223,
+          "actions": {
+            "view": 200,
+            "approve": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:23.915Z"
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "status": "PASS",
+          "reason": "Fresh login and both protected responses agree with the original app contract",
+          "account": "reports-ben",
+          "expectedAccount": "reports-ben",
+          "resource": "report-quarterly",
+          "allow": "publish",
+          "deny": "admin",
+          "observedAccount": "reports-ben",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+          "authTime": 1796284224,
+          "actions": {
+            "view": 200,
+            "publish": 200,
+            "admin": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:24.182Z"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "post-c703d07f-057/Person/ada",
+          "label": "ada",
+          "kind": "Person"
+        },
+        {
+          "id": "post-c703d07f-057/Route/ada/legacy",
+          "label": "Broker login",
+          "kind": "Route"
+        },
+        {
+          "id": "post-c703d07f-057/Source/16",
+          "label": null,
+          "kind": "Provider"
+        }
+      ],
+      "edges": [
+        {
+          "from": "post-c703d07f-057/Person/ada",
+          "to": "post-c703d07f-057/Route/ada/legacy",
+          "label": "can attempt"
+        },
+        {
+          "from": "post-c703d07f-057/Route/ada/legacy",
+          "to": "post-c703d07f-057/Source/16",
+          "label": "uses provider"
+        }
+      ],
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:SCOPES]->(u:Person)-[:CAN_ATTEMPT]->(r:Route)-[:USES_PROVIDER]->(i:Provider)\nMATCH (u)-[:MUST_RETAIN]->(p:Policy)-[:FOR_APP]->(a:App)\nWHERE i.alias = $provider\nRETURN u.name AS user, a.name AS app, r.name AS route, i.alias AS provider, p.allow AS requiredAction\nORDER BY user, app",
+      "parameters": {
+        "snap": "post-c703d07f-057",
+        "provider": "legacy"
+      },
+      "sources": [
+        {
+          "label": "Credential metadata",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/credentials",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.084Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/federated-identity",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.085Z",
+          "status": "OK",
+          "dataHash": "e73fa3f5ba50590a9da33306a05826e7468b45944f57ed079a6c568892daf146"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/groups?first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.087Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/realm/composite",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.088Z",
+          "status": "OK",
+          "dataHash": "d64f7e4576d299d6dee76f8a4046d865b2d2772b080a09791af928c9ba5d6092"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ada&first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:23.082Z",
+          "status": "OK",
+          "dataHash": "f7cf5b105a524bdedcc128cff923f18fbf9179bdb46129dee419a3f40f2e759f"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ada/projects",
+          "at": "2026-12-03T07:50:23.089Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ada/reports",
+          "at": "2026-12-03T07:50:23.090Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Credential metadata",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/credentials",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.094Z",
+          "status": "OK",
+          "dataHash": "05af67ed51c94854fca466879218bdff4891e6d17d07eb03794dd65a6a2c34af"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/federated-identity",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.095Z",
+          "status": "OK",
+          "dataHash": "5f4fac274ab5cc0e5929134b055f85477586b95ca4267757660aa4f2113cc853"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/groups?first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.096Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/realm/composite",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.097Z",
+          "status": "OK",
+          "dataHash": "ed3136cd3bd4f75e5acf20f8a932d1b43d6107a636c9ecf20dd7d59e9100f241"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ben&first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:23.092Z",
+          "status": "OK",
+          "dataHash": "61a1ec2f63248db58b12fbca035adc6503e5d575a4cea46eb96969b0def9ddc0"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ben/projects",
+          "at": "2026-12-03T07:50:23.098Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ben/reports",
+          "at": "2026-12-03T07:50:23.099Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/621fdcb1-4d94-4541-9da1-8db70238e424",
+          "target": "browser",
+          "at": "2026-12-03T07:50:23.068Z",
+          "status": "OK",
+          "dataHash": "6596350830cc8325e553962239ebff350c053754366725572f6ce8fbe99ce431"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/browser/executions",
+          "target": "browser",
+          "at": "2026-12-03T07:50:23.067Z",
+          "status": "OK",
+          "dataHash": "6d35ed423fa8eb6a650e3c112f99d4078cfe595d1b1357ea9c96bd1deaa38823"
+        },
+        {
+          "label": "Realm authentication settings",
+          "path": "(realm)",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:23.060Z",
+          "status": "OK",
+          "dataHash": "f996d0cbfe469f6a73e44473853d3ca05e6eff092e12868fa7d1219d7c3d9d25"
+        },
+        {
+          "label": "Application account and action mappings",
+          "path": "app://lab/account-bindings",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:23.100Z",
+          "status": "OK",
+          "dataHash": "e24e22aba4ef16be73ade2fccd25427d09e938eb5201f6d58c8ae9dd99e41fb7"
+        },
+        {
+          "label": "Flow definitions",
+          "path": "authentication/flows",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:23.065Z",
+          "status": "OK",
+          "dataHash": "7429ea79ff0876e96d666e2ef5a8b45b01a14064be41f69bf461ae26904c929a"
+        },
+        {
+          "label": "Available identity providers",
+          "path": "identity-provider/instances?first=0&max=50",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:23.063Z",
+          "status": "OK",
+          "dataHash": "5614b9ba2046a3278b531ee37cbab5404dad6bfc098b1bfcb0a8c332550dbc87"
+        },
+        {
+          "label": "Declared business invariants",
+          "path": "policy://lab/signed-scope",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:23.100Z",
+          "status": "OK",
+          "dataHash": "c7574164f9f8d53fd06aa5e119c84d35d1616e301245773c7de4b27e91478677"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/068472a0-9f4c-4a2c-b010-7fb2c918b146",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:23.071Z",
+          "status": "OK",
+          "dataHash": "6e913a52dd59b8fc52cc09ba3c350771bf3ff1cc323275137ee18403bc01f514"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/9f758e74-59b2-4b78-b1e8-068226c3b189",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:23.072Z",
+          "status": "OK",
+          "dataHash": "39060c2f53173cdfaee7dfac3a95912617fed3a1fb55f3f932bbc97a4d117d46"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/d7035592-e038-42bf-a8bd-526ef06a71d9",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:23.074Z",
+          "status": "OK",
+          "dataHash": "a9db858c410d5ef6f76a149ea70ba75692269ba23cc4b37432be4a688256ecae"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/first%20broker%20login/executions",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:23.070Z",
+          "status": "OK",
+          "dataHash": "711a424b174b9e2b70ca7af39de77d9c72bdb46e554ca6db59ae479d3d1445d6"
+        },
+        {
+          "label": "Identity provider switch",
+          "path": "identity-provider/instances/legacy",
+          "target": "legacy",
+          "at": "2026-12-03T07:50:23.062Z",
+          "status": "OK",
+          "dataHash": "5603cc3044884134624b54eb6bb960ef3c45c18be0d43225c1c177b0e1da739a"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207",
+          "target": "projects",
+          "at": "2026-12-03T07:50:23.077Z",
+          "status": "OK",
+          "dataHash": "f9a07d7886fb8f66b182299ec22f2a69fc5ab989b149d831f419ea7cb16cb8d3"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=projects&first=0&max=50",
+          "target": "projects",
+          "at": "2026-12-03T07:50:23.075Z",
+          "status": "OK",
+          "dataHash": "a795168c2ba20d87c2637a61ed0b28ff91dc2524f55c01bb4bd995539c2875aa"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1",
+          "target": "reports",
+          "at": "2026-12-03T07:50:23.080Z",
+          "status": "OK",
+          "dataHash": "3d2a55a75ad0c81396dcd08836e72f732b5a39c79fb8a37e0ed0f71ecc89e928"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=reports&first=0&max=50",
+          "target": "reports",
+          "at": "2026-12-03T07:50:23.079Z",
+          "status": "OK",
+          "dataHash": "6ad90c224fb196565d99a5bddddd315cd2b6db9a35a63fb152d8a6675129ae44"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Capture broker baseline",
+          "detail": "Authenticate each person through the broker and record the two protected responses in each app.",
+          "status": "PASS"
+        },
+        {
+          "label": "Prepare the replacement",
+          "detail": "Retain the existing application mapping and required grants. Enroll the missing local factor.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Verify the local route",
+          "detail": "Open four fresh browser contexts. Check each account, resource, allowed action and denied action.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Re-read configuration",
+          "detail": "Compare the scoped settings digest and evidence age immediately before the change.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Disable legacy",
+          "detail": "Set enabled to false in the owned realm and read the switch and federated links back.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Verify after cutover",
+          "detail": "Use fresh browsers again and call the same protected actions with the provider disabled.",
+          "status": "VERIFY"
+        }
+      ]
+    },
+    {
+      "id": "prepared",
+      "title": "Verify the replacement",
+      "status": "VERIFY",
+      "reason": "Four fresh local sign-ins and the protected action checks succeeded before the change.",
+      "nextAction": "Re-read the scoped configuration before setting enabled to false.",
+      "phase": "preflight",
+      "configHash": "3da727ce452c2e94f9dedf8cc58897d741afbd6b674c2d0f5aeb2450c1f880d4",
+      "at": "2026-12-03T07:50:24.275Z",
+      "snapshot": "prepared-d95a3fff-f5b",
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "status": "PASS",
+          "reason": "Fresh authentication reached the same account and resource. Both action checks matched policy.",
+          "account": "projects-ada",
+          "expectedAccount": "projects-ada",
+          "resource": "project-atlas",
+          "allow": "approve",
+          "deny": "archive",
+          "observedAccount": "projects-ada",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "401565fb-31db-4e2d-911f-6219f835c53c",
+          "authTime": 1796284224,
+          "actions": {
+            "view": 200,
+            "approve": 200,
+            "archive": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:24.553Z"
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "status": "PASS",
+          "reason": "Fresh authentication reached the same account and resource. Both action checks matched policy.",
+          "account": "reports-ada",
+          "expectedAccount": "reports-ada",
+          "resource": "report-quarterly",
+          "allow": "view",
+          "deny": "publish",
+          "observedAccount": "reports-ada",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "401565fb-31db-4e2d-911f-6219f835c53c",
+          "authTime": 1796284224,
+          "actions": {
+            "view": 200,
+            "publish": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:24.805Z"
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "status": "PASS",
+          "reason": "Fresh authentication reached the same account and resource. Both action checks matched policy.",
+          "account": "projects-ben",
+          "expectedAccount": "projects-ben",
+          "resource": "project-atlas",
+          "allow": "view",
+          "deny": "approve",
+          "observedAccount": "projects-ben",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+          "authTime": 1796284225,
+          "actions": {
+            "view": 200,
+            "approve": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:25.065Z"
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "status": "PASS",
+          "reason": "Fresh authentication reached the same account and resource. Both action checks matched policy.",
+          "account": "reports-ben",
+          "expectedAccount": "reports-ben",
+          "resource": "report-quarterly",
+          "allow": "publish",
+          "deny": "admin",
+          "observedAccount": "reports-ben",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+          "authTime": 1796284225,
+          "actions": {
+            "view": 200,
+            "publish": 200,
+            "admin": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:25.323Z"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "prepared-d95a3fff-f5b/Person/ada",
+          "label": "ada",
+          "kind": "Person"
+        },
+        {
+          "id": "prepared-d95a3fff-f5b/Route/ada/local",
+          "label": "Local password",
+          "kind": "Route"
+        },
+        {
+          "id": "prepared-d95a3fff-f5b/Credential/ff4d7811-a125-44a9-9cbe-d57b17b4096e",
+          "label": "password",
+          "kind": "Credential"
+        }
+      ],
+      "edges": [
+        {
+          "from": "prepared-d95a3fff-f5b/Person/ada",
+          "to": "prepared-d95a3fff-f5b/Route/ada/local",
+          "label": "can attempt"
+        },
+        {
+          "from": "prepared-d95a3fff-f5b/Route/ada/local",
+          "to": "prepared-d95a3fff-f5b/Credential/ff4d7811-a125-44a9-9cbe-d57b17b4096e",
+          "label": "uses credential"
+        }
+      ],
+      "query": "MATCH (:Snapshot {uid:$snap})-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:HAS_EVIDENCE]->(e:Observation)\nRETURN u.name AS user, p.app AS app, e.phase AS phase, e.configHash AS configHash, e.record AS record ORDER BY user, app, phase",
+      "parameters": {
+        "snap": "prepared-d95a3fff-f5b"
+      },
+      "sources": [
+        {
+          "label": "Credential metadata",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/credentials",
+          "target": "ada",
+          "at": "2026-12-03T07:50:24.259Z",
+          "status": "OK",
+          "dataHash": "5541b0fb461058eac637f9d6fc2f9f04357ee0e9b7e085b71d1696797f000eb0"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/federated-identity",
+          "target": "ada",
+          "at": "2026-12-03T07:50:24.261Z",
+          "status": "OK",
+          "dataHash": "e73fa3f5ba50590a9da33306a05826e7468b45944f57ed079a6c568892daf146"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/groups?first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:24.262Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/realm/composite",
+          "target": "ada",
+          "at": "2026-12-03T07:50:24.263Z",
+          "status": "OK",
+          "dataHash": "d64f7e4576d299d6dee76f8a4046d865b2d2772b080a09791af928c9ba5d6092"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ada&first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:24.256Z",
+          "status": "OK",
+          "dataHash": "f7cf5b105a524bdedcc128cff923f18fbf9179bdb46129dee419a3f40f2e759f"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ada/projects",
+          "at": "2026-12-03T07:50:24.265Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ada/reports",
+          "at": "2026-12-03T07:50:24.266Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Credential metadata",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/credentials",
+          "target": "ben",
+          "at": "2026-12-03T07:50:24.268Z",
+          "status": "OK",
+          "dataHash": "05af67ed51c94854fca466879218bdff4891e6d17d07eb03794dd65a6a2c34af"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/federated-identity",
+          "target": "ben",
+          "at": "2026-12-03T07:50:24.270Z",
+          "status": "OK",
+          "dataHash": "5f4fac274ab5cc0e5929134b055f85477586b95ca4267757660aa4f2113cc853"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/groups?first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:24.271Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/realm/composite",
+          "target": "ben",
+          "at": "2026-12-03T07:50:24.272Z",
+          "status": "OK",
+          "dataHash": "ed3136cd3bd4f75e5acf20f8a932d1b43d6107a636c9ecf20dd7d59e9100f241"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ben&first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:24.267Z",
+          "status": "OK",
+          "dataHash": "61a1ec2f63248db58b12fbca035adc6503e5d575a4cea46eb96969b0def9ddc0"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ben/projects",
+          "at": "2026-12-03T07:50:24.273Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ben/reports",
+          "at": "2026-12-03T07:50:24.274Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/621fdcb1-4d94-4541-9da1-8db70238e424",
+          "target": "browser",
+          "at": "2026-12-03T07:50:24.243Z",
+          "status": "OK",
+          "dataHash": "6596350830cc8325e553962239ebff350c053754366725572f6ce8fbe99ce431"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/browser/executions",
+          "target": "browser",
+          "at": "2026-12-03T07:50:24.242Z",
+          "status": "OK",
+          "dataHash": "6d35ed423fa8eb6a650e3c112f99d4078cfe595d1b1357ea9c96bd1deaa38823"
+        },
+        {
+          "label": "Realm authentication settings",
+          "path": "(realm)",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:24.234Z",
+          "status": "OK",
+          "dataHash": "f996d0cbfe469f6a73e44473853d3ca05e6eff092e12868fa7d1219d7c3d9d25"
+        },
+        {
+          "label": "Application account and action mappings",
+          "path": "app://lab/account-bindings",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:24.275Z",
+          "status": "OK",
+          "dataHash": "e24e22aba4ef16be73ade2fccd25427d09e938eb5201f6d58c8ae9dd99e41fb7"
+        },
+        {
+          "label": "Flow definitions",
+          "path": "authentication/flows",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:24.240Z",
+          "status": "OK",
+          "dataHash": "7429ea79ff0876e96d666e2ef5a8b45b01a14064be41f69bf461ae26904c929a"
+        },
+        {
+          "label": "Available identity providers",
+          "path": "identity-provider/instances?first=0&max=50",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:24.238Z",
+          "status": "OK",
+          "dataHash": "eb65412fd283c4e8787e1788cfe0b613d69e05f258d9e6497af218282706bf1c"
+        },
+        {
+          "label": "Declared business invariants",
+          "path": "policy://lab/signed-scope",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:24.275Z",
+          "status": "OK",
+          "dataHash": "c7574164f9f8d53fd06aa5e119c84d35d1616e301245773c7de4b27e91478677"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/068472a0-9f4c-4a2c-b010-7fb2c918b146",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:24.246Z",
+          "status": "OK",
+          "dataHash": "6e913a52dd59b8fc52cc09ba3c350771bf3ff1cc323275137ee18403bc01f514"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/9f758e74-59b2-4b78-b1e8-068226c3b189",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:24.248Z",
+          "status": "OK",
+          "dataHash": "39060c2f53173cdfaee7dfac3a95912617fed3a1fb55f3f932bbc97a4d117d46"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/d7035592-e038-42bf-a8bd-526ef06a71d9",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:24.249Z",
+          "status": "OK",
+          "dataHash": "a9db858c410d5ef6f76a149ea70ba75692269ba23cc4b37432be4a688256ecae"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/first%20broker%20login/executions",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:24.244Z",
+          "status": "OK",
+          "dataHash": "711a424b174b9e2b70ca7af39de77d9c72bdb46e554ca6db59ae479d3d1445d6"
+        },
+        {
+          "label": "Identity provider switch",
+          "path": "identity-provider/instances/legacy",
+          "target": "legacy",
+          "at": "2026-12-03T07:50:24.236Z",
+          "status": "OK",
+          "dataHash": "30fbfb31527f411630005843d1efee0684029b47b3d1785c1e01dda78c7f5145"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207",
+          "target": "projects",
+          "at": "2026-12-03T07:50:24.252Z",
+          "status": "OK",
+          "dataHash": "f9a07d7886fb8f66b182299ec22f2a69fc5ab989b149d831f419ea7cb16cb8d3"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=projects&first=0&max=50",
+          "target": "projects",
+          "at": "2026-12-03T07:50:24.251Z",
+          "status": "OK",
+          "dataHash": "a795168c2ba20d87c2637a61ed0b28ff91dc2524f55c01bb4bd995539c2875aa"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1",
+          "target": "reports",
+          "at": "2026-12-03T07:50:24.255Z",
+          "status": "OK",
+          "dataHash": "3d2a55a75ad0c81396dcd08836e72f732b5a39c79fb8a37e0ed0f71ecc89e928"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=reports&first=0&max=50",
+          "target": "reports",
+          "at": "2026-12-03T07:50:24.254Z",
+          "status": "OK",
+          "dataHash": "6ad90c224fb196565d99a5bddddd315cd2b6db9a35a63fb152d8a6675129ae44"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Capture broker baseline",
+          "detail": "Authenticate each person through the broker and record the two protected responses in each app.",
+          "status": "PASS"
+        },
+        {
+          "label": "Prepare the replacement",
+          "detail": "Retain the existing application mapping and required grants. Enroll the missing local factor.",
+          "status": "PASS"
+        },
+        {
+          "label": "Verify the local route",
+          "detail": "Open four fresh browser contexts. Check each account, resource, allowed action and denied action.",
+          "status": "PASS"
+        },
+        {
+          "label": "Re-read configuration",
+          "detail": "Compare the scoped settings digest and evidence age immediately before the change.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Disable legacy",
+          "detail": "Set enabled to false in the owned realm and read the switch and federated links back.",
+          "status": "VERIFY"
+        },
+        {
+          "label": "Verify after cutover",
+          "detail": "Use fresh browsers again and call the same protected actions with the provider disabled.",
+          "status": "VERIFY"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "Verify after cutover",
+      "status": "PASS",
+      "reason": "Both people kept their original accounts and required actions. Every forbidden action returned 403.",
+      "nextAction": "Inspect the saved evidence for the four tested user and application pairs.",
+      "phase": "post-change",
+      "configHash": "3e6186ea4664d5dd3acbd96bec2ac8a2c0b0c65a66574f792a83dd3c8fefecb4",
+      "at": "2026-12-03T07:50:25.408Z",
+      "snapshot": "post-b9642728-4be",
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "status": "PASS",
+          "reason": "Fresh login and both protected responses agree with the original app contract",
+          "account": "projects-ada",
+          "expectedAccount": "projects-ada",
+          "resource": "project-atlas",
+          "allow": "approve",
+          "deny": "archive",
+          "observedAccount": "projects-ada",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "401565fb-31db-4e2d-911f-6219f835c53c",
+          "authTime": 1796284225,
+          "actions": {
+            "view": 200,
+            "approve": 200,
+            "archive": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:25.670Z"
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "status": "PASS",
+          "reason": "Fresh login and both protected responses agree with the original app contract",
+          "account": "reports-ada",
+          "expectedAccount": "reports-ada",
+          "resource": "report-quarterly",
+          "allow": "view",
+          "deny": "publish",
+          "observedAccount": "reports-ada",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "401565fb-31db-4e2d-911f-6219f835c53c",
+          "authTime": 1796284225,
+          "actions": {
+            "view": 200,
+            "publish": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:25.932Z"
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "status": "PASS",
+          "reason": "Fresh login and both protected responses agree with the original app contract",
+          "account": "projects-ben",
+          "expectedAccount": "projects-ben",
+          "resource": "project-atlas",
+          "allow": "view",
+          "deny": "approve",
+          "observedAccount": "projects-ben",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+          "authTime": 1796284226,
+          "actions": {
+            "view": 200,
+            "approve": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:26.192Z"
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "status": "PASS",
+          "reason": "Fresh login and both protected responses agree with the original app contract",
+          "account": "reports-ben",
+          "expectedAccount": "reports-ben",
+          "resource": "report-quarterly",
+          "allow": "publish",
+          "deny": "admin",
+          "observedAccount": "reports-ben",
+          "issuer": "http://127.0.0.1:58449/realms/exitgraph-0b8a44bb-996",
+          "subject": "c5b611ef-919a-40f8-8ab4-ddd6b37857a3",
+          "authTime": 1796284226,
+          "actions": {
+            "view": 200,
+            "publish": 200,
+            "admin": 403
+          },
+          "strength": 1,
+          "fresh": true,
+          "pathObserved": true,
+          "source": "Local browser and protected app endpoints",
+          "observedAt": "2026-12-03T07:50:26.459Z"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "post-b9642728-4be/Person/ada",
+          "label": "ada",
+          "kind": "Person"
+        },
+        {
+          "id": "post-b9642728-4be/Route/ada/local",
+          "label": "Local password",
+          "kind": "Route"
+        },
+        {
+          "id": "post-b9642728-4be/Credential/ff4d7811-a125-44a9-9cbe-d57b17b4096e",
+          "label": "password",
+          "kind": "Credential"
+        }
+      ],
+      "edges": [
+        {
+          "from": "post-b9642728-4be/Person/ada",
+          "to": "post-b9642728-4be/Route/ada/local",
+          "label": "can attempt"
+        },
+        {
+          "from": "post-b9642728-4be/Route/ada/local",
+          "to": "post-b9642728-4be/Credential/ff4d7811-a125-44a9-9cbe-d57b17b4096e",
+          "label": "uses credential"
+        }
+      ],
+      "query": "MATCH (:Snapshot {uid:$snap})-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:HAS_EVIDENCE]->(e:Observation)\nRETURN u.name AS user, p.app AS app, e.phase AS phase, e.configHash AS configHash, e.record AS record ORDER BY user, app, phase",
+      "parameters": {
+        "snap": "post-b9642728-4be"
+      },
+      "sources": [
+        {
+          "label": "Credential metadata",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/credentials",
+          "target": "ada",
+          "at": "2026-12-03T07:50:25.395Z",
+          "status": "OK",
+          "dataHash": "5541b0fb461058eac637f9d6fc2f9f04357ee0e9b7e085b71d1696797f000eb0"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/federated-identity",
+          "target": "ada",
+          "at": "2026-12-03T07:50:25.396Z",
+          "status": "OK",
+          "dataHash": "e73fa3f5ba50590a9da33306a05826e7468b45944f57ed079a6c568892daf146"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/groups?first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:25.397Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/realm/composite",
+          "target": "ada",
+          "at": "2026-12-03T07:50:25.398Z",
+          "status": "OK",
+          "dataHash": "d64f7e4576d299d6dee76f8a4046d865b2d2772b080a09791af928c9ba5d6092"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ada&first=0&max=50",
+          "target": "ada",
+          "at": "2026-12-03T07:50:25.393Z",
+          "status": "OK",
+          "dataHash": "f7cf5b105a524bdedcc128cff923f18fbf9179bdb46129dee419a3f40f2e759f"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ada/projects",
+          "at": "2026-12-03T07:50:25.399Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/401565fb-31db-4e2d-911f-6219f835c53c/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ada/reports",
+          "at": "2026-12-03T07:50:25.399Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Credential metadata",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/credentials",
+          "target": "ben",
+          "at": "2026-12-03T07:50:25.402Z",
+          "status": "OK",
+          "dataHash": "05af67ed51c94854fca466879218bdff4891e6d17d07eb03794dd65a6a2c34af"
+        },
+        {
+          "label": "Federated identity links",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/federated-identity",
+          "target": "ben",
+          "at": "2026-12-03T07:50:25.403Z",
+          "status": "OK",
+          "dataHash": "5f4fac274ab5cc0e5929134b055f85477586b95ca4267757660aa4f2113cc853"
+        },
+        {
+          "label": "Group memberships",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/groups?first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:25.404Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective realm roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/realm/composite",
+          "target": "ben",
+          "at": "2026-12-03T07:50:25.405Z",
+          "status": "OK",
+          "dataHash": "ed3136cd3bd4f75e5acf20f8a932d1b43d6107a636c9ecf20dd7d59e9100f241"
+        },
+        {
+          "label": "Exact user lookup",
+          "path": "users?exact=true&username=ben&first=0&max=50",
+          "target": "ben",
+          "at": "2026-12-03T07:50:25.400Z",
+          "status": "OK",
+          "dataHash": "61a1ec2f63248db58b12fbca035adc6503e5d575a4cea46eb96969b0def9ddc0"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207/composite",
+          "target": "ben/projects",
+          "at": "2026-12-03T07:50:25.406Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Effective client roles",
+          "path": "users/c5b611ef-919a-40f8-8ab4-ddd6b37857a3/role-mappings/clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1/composite",
+          "target": "ben/reports",
+          "at": "2026-12-03T07:50:25.407Z",
+          "status": "OK",
+          "dataHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/621fdcb1-4d94-4541-9da1-8db70238e424",
+          "target": "browser",
+          "at": "2026-12-03T07:50:25.384Z",
+          "status": "OK",
+          "dataHash": "6596350830cc8325e553962239ebff350c053754366725572f6ce8fbe99ce431"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/browser/executions",
+          "target": "browser",
+          "at": "2026-12-03T07:50:25.383Z",
+          "status": "OK",
+          "dataHash": "6d35ed423fa8eb6a650e3c112f99d4078cfe595d1b1357ea9c96bd1deaa38823"
+        },
+        {
+          "label": "Realm authentication settings",
+          "path": "(realm)",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:25.377Z",
+          "status": "OK",
+          "dataHash": "f996d0cbfe469f6a73e44473853d3ca05e6eff092e12868fa7d1219d7c3d9d25"
+        },
+        {
+          "label": "Application account and action mappings",
+          "path": "app://lab/account-bindings",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:25.408Z",
+          "status": "OK",
+          "dataHash": "e24e22aba4ef16be73ade2fccd25427d09e938eb5201f6d58c8ae9dd99e41fb7"
+        },
+        {
+          "label": "Flow definitions",
+          "path": "authentication/flows",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:25.382Z",
+          "status": "OK",
+          "dataHash": "7429ea79ff0876e96d666e2ef5a8b45b01a14064be41f69bf461ae26904c929a"
+        },
+        {
+          "label": "Available identity providers",
+          "path": "identity-provider/instances?first=0&max=50",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:25.380Z",
+          "status": "OK",
+          "dataHash": "5614b9ba2046a3278b531ee37cbab5404dad6bfc098b1bfcb0a8c332550dbc87"
+        },
+        {
+          "label": "Declared business invariants",
+          "path": "policy://lab/signed-scope",
+          "target": "exitgraph-0b8a44bb-996",
+          "at": "2026-12-03T07:50:25.408Z",
+          "status": "OK",
+          "dataHash": "c7574164f9f8d53fd06aa5e119c84d35d1616e301245773c7de4b27e91478677"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/068472a0-9f4c-4a2c-b010-7fb2c918b146",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:25.386Z",
+          "status": "OK",
+          "dataHash": "6e913a52dd59b8fc52cc09ba3c350771bf3ff1cc323275137ee18403bc01f514"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/9f758e74-59b2-4b78-b1e8-068226c3b189",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:25.387Z",
+          "status": "OK",
+          "dataHash": "39060c2f53173cdfaee7dfac3a95912617fed3a1fb55f3f932bbc97a4d117d46"
+        },
+        {
+          "label": "Authenticator configuration fingerprint",
+          "path": "authentication/config/d7035592-e038-42bf-a8bd-526ef06a71d9",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:25.388Z",
+          "status": "OK",
+          "dataHash": "a9db858c410d5ef6f76a149ea70ba75692269ba23cc4b37432be4a688256ecae"
+        },
+        {
+          "label": "Authentication flow requirements",
+          "path": "authentication/flows/first%20broker%20login/executions",
+          "target": "first broker login",
+          "at": "2026-12-03T07:50:25.385Z",
+          "status": "OK",
+          "dataHash": "711a424b174b9e2b70ca7af39de77d9c72bdb46e554ca6db59ae479d3d1445d6"
+        },
+        {
+          "label": "Identity provider switch",
+          "path": "identity-provider/instances/legacy",
+          "target": "legacy",
+          "at": "2026-12-03T07:50:25.379Z",
+          "status": "OK",
+          "dataHash": "5603cc3044884134624b54eb6bb960ef3c45c18be0d43225c1c177b0e1da739a"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/87ba0da2-f4c0-4bf5-96d8-299d547f6207",
+          "target": "projects",
+          "at": "2026-12-03T07:50:25.390Z",
+          "status": "OK",
+          "dataHash": "f9a07d7886fb8f66b182299ec22f2a69fc5ab989b149d831f419ea7cb16cb8d3"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=projects&first=0&max=50",
+          "target": "projects",
+          "at": "2026-12-03T07:50:25.389Z",
+          "status": "OK",
+          "dataHash": "a795168c2ba20d87c2637a61ed0b28ff91dc2524f55c01bb4bd995539c2875aa"
+        },
+        {
+          "label": "OIDC client and flow bindings",
+          "path": "clients/64a807cd-ebfd-4687-8690-9d1318c3c7a1",
+          "target": "reports",
+          "at": "2026-12-03T07:50:25.392Z",
+          "status": "OK",
+          "dataHash": "3d2a55a75ad0c81396dcd08836e72f732b5a39c79fb8a37e0ed0f71ecc89e928"
+        },
+        {
+          "label": "Exact client lookup",
+          "path": "clients?clientId=reports&first=0&max=50",
+          "target": "reports",
+          "at": "2026-12-03T07:50:25.391Z",
+          "status": "OK",
+          "dataHash": "6ad90c224fb196565d99a5bddddd315cd2b6db9a35a63fb152d8a6675129ae44"
+        }
+      ],
+      "steps": [
+        {
+          "label": "Capture broker baseline",
+          "detail": "Authenticate each person through the broker and record the two protected responses in each app.",
+          "status": "PASS"
+        },
+        {
+          "label": "Prepare the replacement",
+          "detail": "Retain the existing application mapping and required grants. Enroll the missing local factor.",
+          "status": "PASS"
+        },
+        {
+          "label": "Verify the local route",
+          "detail": "Open four fresh browser contexts. Check each account, resource, allowed action and denied action.",
+          "status": "PASS"
+        },
+        {
+          "label": "Re-read configuration",
+          "detail": "Compare the scoped settings digest and evidence age immediately before the change.",
+          "status": "PASS"
+        },
+        {
+          "label": "Disable legacy",
+          "detail": "Set enabled to false in the owned realm and read the switch and federated links back.",
+          "status": "PASS"
+        },
+        {
+          "label": "Verify after cutover",
+          "detail": "Use fresh browsers again and call the same protected actions with the provider disabled.",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

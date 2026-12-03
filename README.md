@@ -4,6 +4,8 @@ Before switching off a Keycloak login provider, find out whether the same people
 
 The recorded rehearsal starts with Ada approving a project through the existing broker. Her open session still approves after a test cutover. A fresh login fails. After enrolling a local password, both people keep their accounts and required actions in both apps, and the forbidden actions return 403. The public interface replays a synthetic run. Live changes target only a newly created local laboratory.
 
+[Open the public replay](https://flutternewie.github.io/exitgraph-relate/) · [Watch the 95-second film](https://flutternewie.github.io/exitgraph-relate/film/) · [Read the evidence](evaluation/results.md)
+
 ## Try the saved run
 
 With Node 22.13 or later installed, run the following in this repository. The viewer is prebuilt and includes its fonts.
@@ -41,6 +43,14 @@ npm run replay -- local-runs/first/report.json
 ```
 
 Use a new output directory on each run. Stop a previous viewer on port 4173 before starting another. The demo prints `Rehearsal: UNSAFE guard: true final: SAFE` in the supported reference environment. It boots two Keycloak realms and two HTTP applications, generates disposable credentials, calls the protected endpoints and saves a **new** graph, report and evidence ledger. Every launch uses a new Keycloak database and application databases. The distribution ZIP may be cached. Ports, identifiers, revision numbers and times vary. No external API key is needed.
+
+For the same operation from the interface, start the local launcher after installing the dependencies above.
+
+```sh
+node scripts/local.mjs
+```
+
+Open **http://127.0.0.1:4174** and select **Run isolated test**. The viewer opens the new report on completion. The launcher binds only to loopback, checks the browser origin and a process-local token, and accepts one fixed synthetic job at a time. The public site serves only static files.
 
 ## What the four checks protect
 

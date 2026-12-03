@@ -1,0 +1,58 @@
+{
+  "runId": "demo-96fb4bb5-eba",
+  "file": "evidence/exitgraph.rl",
+  "sha256": "837202237400c86d5711067a2346dfe7e5d058d9477677a3704bdde64eaf7871",
+  "recordedReport": "evaluation/runs/demo/report.json",
+  "reportSHA256": "e44a94119e0613cb93af30c86410650abb46feaa7be05ea1eb0d6b719186c6ec",
+  "scope": {
+    "realm": "exitgraph-8c297dc9-d16",
+    "idp": "legacy",
+    "people": [
+      "ada",
+      "ben"
+    ],
+    "applications": [
+      "projects",
+      "reports"
+    ]
+  },
+  "nodes": 491,
+  "relationships": 735,
+  "snapshots": [
+    {
+      "id": "before-2fcb8084-8ab",
+      "at": "2026-12-03T08:01:33.074Z",
+      "configHash": "e43b2c0c950b58047cdb655dba97eb8eeccf0983e6f051a748ab9c52a0ad6468",
+      "providerEnabled": true,
+      "sources": 38,
+      "observations": 4
+    },
+    {
+      "id": "post-68b12e30-a6d",
+      "at": "2026-12-03T08:01:33.196Z",
+      "configHash": "d83c007e41436fc78029ad5454ac4a89a0493c9efd03dea737e43a9baf381ee0",
+      "providerEnabled": false,
+      "sources": 38,
+      "observations": 5
+    },
+    {
+      "id": "prepared-25afaf89-596",
+      "at": "2026-12-03T08:01:34.559Z",
+      "configHash": "8800367365510583b1b1cffcbdc61ee4e136b3a938b4313c1a8d2a6d9147ee35",
+      "providerEnabled": true,
+      "sources": 38,
+      "observations": 8
+    },
+    {
+      "id": "post-132292d5-53c",
+      "at": "2026-12-03T08:01:35.948Z",
+      "configHash": "9580e8110977a7c99e893c26413202deb9398578c47c70e9b238044aa56c6068",
+      "providerEnabled": false,
+      "sources": 38,
+      "observations": 4
+    }
+  ],
+  "observationLedger": "evaluation/runs/demo/observations.json",
+  "originalPreflight": "evaluation/runs/demo/pre-change.json",
+  "movieSHA256": "697dd3d131ad664e9661281835bc3651cc28e55871f3f4f100a16c6ba99c315c"
+}

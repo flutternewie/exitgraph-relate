@@ -1,0 +1,35 @@
+{
+  "runId": "demo-96fb4bb5-eba",
+  "reportSHA256": "e44a94119e0613cb93af30c86410650abb46feaa7be05ea1eb0d6b719186c6ec",
+  "browser": "158.0.8127.107",
+  "capture": "Playwright Chromium browser recording of the saved evidence viewer",
+  "screenshots": {
+    "projects-approve.png": "f2a6bfebeae44ce3cf7a02a0da51e43408749a747f9fd60dd95f8c1bf767fb9a",
+    "projects-archive.png": "2c6c9758e49150b973c51271bd475760e39787ed4c29ca9e94588b2a12b571bb"
+  },
+  "narration": "Piper en_US-ljspeech-high",
+  "encoder": "libopenh264",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "durationSeconds": 95.36,
+  "createdAt": "2026-12-03T08:15:51.736Z",
+  "liveLauncher": {
+    "initial": "ExitGraph\nRecorded synthetic run / demo-96fb4bb5-eba",
+    "now": "ExitGraph\nNew local run / demo-6f6ee0f8-f9d",
+    "generatedAt": "2026-12-03T08:06:37.233Z",
+    "measuredUiSeconds": 30.059995209,
+    "checks": [
+      "private opt-in header",
+      "actual run button",
+      "running feedback",
+      "new run identifier",
+      "four post-change rows",
+      "forbidden HTTP 403",
+      "no browser errors"
+    ],
+    "sourceSHA256": "0b8aec7cc73a55f1c864ad475ba9b1e33be2f634939ccfc6df1843073a93ae3e",
+    "edit": "Opening and completion excerpts. The wait is shortened on screen."
+  }
+}

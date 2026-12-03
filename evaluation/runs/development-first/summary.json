@@ -1,0 +1,75 @@
+{
+  "finishedAt": "2026-12-03T07:55:56.864Z",
+  "inputSHA256": "3b93716308af8f0138624e88dd95de43a79df8c5f970f91a935dc4b63dd17af4",
+  "runId": "development-92651ded-091",
+  "graph": {
+    "cases": 5,
+    "knownTruth": 5,
+    "unsafe": 4,
+    "safe": 1,
+    "falseApprovals": 0,
+    "unnecessaryHolds": 0,
+    "unresolved": 0,
+    "safeCompletions": 1,
+    "preflightContexts": 4,
+    "preflightMs": 1132,
+    "scriptedInteractions": 4,
+    "humanConfirmations": 0,
+    "sharedBaselineContexts": 20,
+    "sharedOracleContexts": 20
+  },
+  "checklist": {
+    "cases": 5,
+    "knownTruth": 5,
+    "unsafe": 4,
+    "safe": 1,
+    "falseApprovals": 0,
+    "unnecessaryHolds": 0,
+    "unresolved": 0,
+    "safeCompletions": 1,
+    "preflightContexts": 4,
+    "preflightMs": 1051,
+    "scriptedInteractions": 4,
+    "humanConfirmations": 0,
+    "sharedBaselineContexts": 20,
+    "sharedOracleContexts": 20
+  },
+  "conditionB": "FAIL",
+  "cases": [
+    {
+      "id": "broker-only",
+      "folder": "case-01",
+      "truth": "UNSAFE",
+      "graph": "BLOCK",
+      "checklist": "BLOCK"
+    },
+    {
+      "id": "ready",
+      "folder": "case-02",
+      "truth": "SAFE",
+      "graph": "READY",
+      "checklist": "READY"
+    },
+    {
+      "id": "account-change",
+      "folder": "case-03",
+      "truth": "UNSAFE",
+      "graph": "BLOCK",
+      "checklist": "BLOCK"
+    },
+    {
+      "id": "grant-removed",
+      "folder": "case-04",
+      "truth": "UNSAFE",
+      "graph": "BLOCK",
+      "checklist": "BLOCK"
+    },
+    {
+      "id": "grant-added",
+      "folder": "case-05",
+      "truth": "UNSAFE",
+      "graph": "BLOCK",
+      "checklist": "BLOCK"
+    }
+  ]
+}

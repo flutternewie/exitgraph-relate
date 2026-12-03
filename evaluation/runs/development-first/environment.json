@@ -1,0 +1,14 @@
+{
+  "runId": "development-92651ded-091",
+  "mode": "development",
+  "startedAt": "2026-12-03T07:55:20.054Z",
+  "implementationCommit": "5a6c93ebaeb4e3a082d8f40aa86b8ff0ff3ffb8b",
+  "inputSHA256": "3b93716308af8f0138624e88dd95de43a79df8c5f970f91a935dc4b63dd17af4",
+  "node": "v25.9.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "release": "25.6.0",
+  "relate": "1.5.0",
+  "keycloak": "26.8.2",
+  "ttlMinutes": 15
+}

@@ -1,0 +1,17 @@
+{
+  "runId": "evaluate-9d92ffca-8f6",
+  "mode": "evaluate",
+  "startedAt": "2026-12-03T08:01:06.517Z",
+  "implementationCommit": "b65259f777fb92d417b3b38bb0cd522d98139813",
+  "implementationSHA256": "4ce27bf13ab37e8d45ae0bc4be004c753e8bae2afd98639df49408182e8ffb85",
+  "inputSHA256": "613bcb32319ab5de06fbb648a7137e0864cfe9fbdac9f4f6f98f7ba5520fb87f",
+  "node": "v25.9.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "release": "25.6.0",
+  "relate": "1.5.0",
+  "keycloak": "26.8.2",
+  "ttlMinutes": 15,
+  "frozenImplementation": "b65259f777fb92d417b3b38bb0cd522d98139813",
+  "matchesFrozenImplementation": true
+}

@@ -1,0 +1,18 @@
+import {copyFile,mkdir,readFile,writeFile} from 'node:fs/promises';
+import {join,resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const destination=resolve(process.argv[2] || join(root,'local-runs/site'));
+await mkdir(dirname(destination),{recursive:true});
+await mkdir(destination);
+await mkdir(join(destination,'fonts'));
+await mkdir(join(destination,'film'));
+const publicFiles=['index.html','viewer.js','style.css','report.json','mark.svg','fonts/Barlow-LICENSE.txt','fonts/DM-Sans-LICENSE.txt','fonts/barlow-semi-condensed-600.woff2','fonts/dm-sans.woff2'];
+for(const name of publicFiles)await copyFile(join(root,'web/dist',name),join(destination,name));
+await copyFile(join(root,'demo/exitgraph-demo.mp4'),join(destination,'film/exitgraph-demo.mp4'));
+await copyFile(join(root,'demo/english.srt'),join(destination,'film/english.srt'));
+const srt=await readFile(join(root,'demo/english.srt'),'utf8');
+await writeFile(join(destination,'film/english.vtt'),'WEBVTT\n\n'+srt.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g,'$1.$2'));
+await writeFile(join(destination,'.nojekyll'),'');
+await writeFile(join(destination,'film/index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExitGraph demonstration</title><style>@font-face{font-family:DM;src:url('../fonts/dm-sans.woff2')}*{box-sizing:border-box}body{font:1rem/1.5 DM,system-ui,sans-serif;color:#1d314b;background:#f8fafc;max-width:68rem;margin:auto;padding:clamp(1rem,4vw,3rem)}a{color:#274a86}h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:.8rem 0}video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16263b;border-radius:.5rem}p{max-width:60ch}a:focus-visible{outline:3px solid #3784d2;outline-offset:4px}</style><main><a href="../">Open the evidence viewer</a><h1>ExitGraph demonstration</h1><video controls playsinline preload="metadata" aria-label="English demonstration of a Keycloak provider cutover"><source src="exitgraph-demo.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="english.vtt"></video><p>A retained session still approves a project. Watch what happens when the same person signs in again after the provider changes.</p><p><a href="english.srt" download>Download English captions</a> · <a href="https://github.com/flutternewie/exitgraph-relate">Source and local setup</a></p></main></html>`);
+console.log(destination);
