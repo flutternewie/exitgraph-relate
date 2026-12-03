@@ -1,0 +1,47 @@
+1
+00:00:00,004 --> 00:00:08,120
+Ada and Ben can reach both work apps through their old login provider. What happens when their team switches it off?
+
+2
+00:00:08,120 --> 00:00:16,252
+In this isolated rehearsal, Ada's open Project Desk session still approves work after the switch.
+
+3
+00:00:16,252 --> 00:00:24,101
+With an empty browser context, Keycloak rejects Ada’s local sign-in. She cannot reach the Atlas project.
+
+4
+00:00:24,101 --> 00:00:32,318
+ExitGraph predicted this before the change. Relate links Ada to the broker login and the provider named legacy.
+
+5
+00:00:32,318 --> 00:00:39,701
+The read-only collector found no local credential for Ada. The graph points to the missing replacement.
+
+6
+00:00:39,701 --> 00:00:49,557
+The lab restores the provider, enrolls Ada's password, and checks both people in both apps. It reads the configuration again before disabling the broker.
+
+7
+00:00:49,557 --> 00:00:57,146
+In this separate app capture, Ada signs in locally to her original account and approves the Atlas migration.
+
+8
+00:00:57,146 --> 00:01:03,034
+The same account tries to archive the project. The server returns forbidden.
+
+9
+00:01:03,034 --> 00:01:12,449
+After cutover, all four user and app pairs retain their required actions. Each forbidden action returns HTTP 403.
+
+10
+00:01:12,449 --> 00:01:22,234
+The saved record identifies the app account, resource, sign-in route, and server replies. The pass covers these two users and these two apps.
+
+11
+00:01:22,240 --> 00:01:28,040
+Run isolated test starts the same experiment in a new local Keycloak realm.
+
+12
+00:01:28,040 --> 00:01:35,340
+The wait is shortened here. A new local report confirms all four post-change checks.
