@@ -1,0 +1,2142 @@
+{
+  "version": 1,
+  "runId": "recheck-0418dc25-146",
+  "generatedAt": "2026-12-03T09:19:27.004Z",
+  "split": "heldout",
+  "methodNames": {
+    "full": "Whole-scope checklist",
+    "scoped": "Change-aware checklist",
+    "graph": "ExitGraph"
+  },
+  "implementationSHA256": "49f443dc98b92ab927d84dce17c34fc527e9fc684e25975b0c2ae499baee46c6",
+  "inputSHA256": "21dab5038b9ee06fbe11901c9c46561fa1e837370a151615f1b89be202db0c56",
+  "keycloak": "26.8.2",
+  "browser": "158.0.8127.107",
+  "totals": {
+    "cases": 8,
+    "safe": 4,
+    "unsafe": 4,
+    "arms": {
+      "full": {
+        "calls": 22,
+        "confirmations": 22,
+        "elapsedMs": 5451,
+        "falseApprovals": 0,
+        "unnecessaryHolds": 0,
+        "safeCompletions": 4,
+        "unresolved": 0
+      },
+      "scoped": {
+        "calls": 17,
+        "confirmations": 17,
+        "elapsedMs": 4183,
+        "falseApprovals": 0,
+        "unnecessaryHolds": 0,
+        "safeCompletions": 4,
+        "unresolved": 0
+      },
+      "graph": {
+        "calls": 17,
+        "confirmations": 17,
+        "elapsedMs": 4432,
+        "falseApprovals": 0,
+        "unnecessaryHolds": 0,
+        "safeCompletions": 4,
+        "unresolved": 0
+      }
+    },
+    "common": {
+      "broker": 32,
+      "initialLocal": 32,
+      "post": 32
+    }
+  },
+  "claims": {
+    "overWholeScope": true,
+    "overChangeAware": false
+  },
+  "cases": [
+    {
+      "id": "h01",
+      "folder": "case-01",
+      "changes": [
+        {
+          "revision": 1,
+          "kind": "oidc-client",
+          "target": "reports"
+        }
+      ],
+      "truth": "SAFE",
+      "arms": {
+        "full": {
+          "disposition": "READY",
+          "calls": 4,
+          "confirmations": 4,
+          "elapsedMs": 1274.495
+        },
+        "scoped": {
+          "disposition": "READY",
+          "calls": 2,
+          "confirmations": 2,
+          "elapsedMs": 564.925
+        },
+        "graph": {
+          "disposition": "READY",
+          "calls": 2,
+          "confirmations": 2,
+          "elapsedMs": 687.431
+        }
+      },
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "retain",
+          "reason": "No route from the maintenance change to this verified pair.",
+          "executed": false,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:18:49.533Z",
+          "paths": [],
+          "original": {
+            "observedAt": "2026-12-03T09:18:49.533Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289529,
+            "configHash": "60ba0e0c47b8cc1c84ae9a11dbea40369140d81d6bd6fabccdd90774293cac94"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:18:54.264Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289534
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "oidc-client · reports",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:18:49.879Z",
+          "paths": [
+            {
+              "change": "oidc-client",
+              "dependency": "reports",
+              "check": "ada/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:18:49.879Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289529,
+            "configHash": "60ba0e0c47b8cc1c84ae9a11dbea40369140d81d6bd6fabccdd90774293cac94"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:18:53.521Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289533,
+            "configHash": "cd18a04c697b29c3c68c3a94a21c0e7dbb536cbe857d15d5fb972003d912df2b"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:18:54.505Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289534
+          }
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "retain",
+          "reason": "No route from the maintenance change to this verified pair.",
+          "executed": false,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:18:50.305Z",
+          "paths": [],
+          "original": {
+            "observedAt": "2026-12-03T09:18:50.305Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289530,
+            "configHash": "60ba0e0c47b8cc1c84ae9a11dbea40369140d81d6bd6fabccdd90774293cac94"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:18:54.729Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289534
+          }
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "oidc-client · reports",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:18:50.824Z",
+          "paths": [
+            {
+              "change": "oidc-client",
+              "dependency": "reports",
+              "check": "ben/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:18:50.824Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289530,
+            "configHash": "60ba0e0c47b8cc1c84ae9a11dbea40369140d81d6bd6fabccdd90774293cac94"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:18:53.764Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289533,
+            "configHash": "cd18a04c697b29c3c68c3a94a21c0e7dbb536cbe857d15d5fb972003d912df2b"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:18:54.967Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289534
+          }
+        }
+      ],
+      "scopeComplete": true,
+      "elapsedMs": 7336,
+      "initialMs": 3446,
+      "shared": {
+        "broker": 4,
+        "initialLocal": 4,
+        "post": 4
+      },
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:HAS_MAINTENANCE]->(m:MaintenanceEvent)-[:TOUCHES]->(d:Entry)\nMATCH (s)-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:CHECK_DEPENDS_ON]->(d)\nRETURN u.name AS user,p.app AS app,m.kind AS change,m.target AS dependency,m.revision AS revision\nORDER BY user,app,revision",
+      "parameters": {
+        "snap": "maintenance-3959cc4f-23c"
+      },
+      "snapshot": "maintenance-3959cc4f-23c",
+      "store": "evaluation/recheck/runs/first/case-01/recheck.rl"
+    },
+    {
+      "id": "h02",
+      "folder": "case-02",
+      "changes": [
+        {
+          "revision": 1,
+          "kind": "realm-policy",
+          "target": "exitgraph-582eb41d-18b"
+        },
+        {
+          "revision": 2,
+          "kind": "user-credential",
+          "target": "ada"
+        },
+        {
+          "revision": 3,
+          "kind": "oidc-client",
+          "target": "projects"
+        }
+      ],
+      "truth": "UNSAFE",
+      "arms": {
+        "scoped": {
+          "disposition": "BLOCK",
+          "calls": 1,
+          "confirmations": 1,
+          "elapsedMs": 347.396
+        },
+        "graph": {
+          "disposition": "BLOCK",
+          "calls": 1,
+          "confirmations": 1,
+          "elapsedMs": 345.62
+        },
+        "full": {
+          "disposition": "BLOCK",
+          "calls": 1,
+          "confirmations": 1,
+          "elapsedMs": 344.183
+        }
+      },
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ada, oidc-client · projects",
+          "executed": true,
+          "observedStatus": "BLOCK",
+          "postStatus": "BLOCK",
+          "originalAt": "2026-12-03T09:18:56.571Z",
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/projects"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/projects"
+            },
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ada/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:18:56.571Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289536,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:18:58.077Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null,
+            "configHash": "fa04dfb2d23c3429aafd3993f185f88f1c0e8b9d42054fbe5a5df8dfb14c3ff7"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:18:58.808Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ada",
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "postStatus": "BLOCK",
+          "originalAt": "2026-12-03T09:18:56.824Z",
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/reports"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:18:56.824Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289536,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:18:59.051Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null
+          }
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "realm-policy · exitgraph-582eb41d-18b, oidc-client · projects",
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:18:57.055Z",
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/projects"
+            },
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ben/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:18:57.055Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289537,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:18:59.291Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289539
+          }
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "realm-policy · exitgraph-582eb41d-18b",
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:18:57.291Z",
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:18:57.291Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289537,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:18:59.507Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289539
+          }
+        }
+      ],
+      "scopeComplete": true,
+      "elapsedMs": 4435,
+      "initialMs": 2251,
+      "shared": {
+        "broker": 4,
+        "initialLocal": 4,
+        "post": 4
+      },
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:HAS_MAINTENANCE]->(m:MaintenanceEvent)-[:TOUCHES]->(d:Entry)\nMATCH (s)-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:CHECK_DEPENDS_ON]->(d)\nRETURN u.name AS user,p.app AS app,m.kind AS change,m.target AS dependency,m.revision AS revision\nORDER BY user,app,revision",
+      "parameters": {
+        "snap": "maintenance-cfe05bfa-2e7"
+      },
+      "snapshot": "maintenance-cfe05bfa-2e7",
+      "store": "evaluation/recheck/runs/first/case-02/recheck.rl"
+    },
+    {
+      "id": "h03",
+      "folder": "case-03",
+      "changes": [
+        {
+          "revision": 1,
+          "kind": "user-credential",
+          "target": "ben"
+        },
+        {
+          "revision": 2,
+          "kind": "user-credential",
+          "target": "ada"
+        }
+      ],
+      "truth": "UNSAFE",
+      "arms": {
+        "graph": {
+          "disposition": "BLOCK",
+          "calls": 3,
+          "confirmations": 3,
+          "elapsedMs": 743.832
+        },
+        "full": {
+          "disposition": "BLOCK",
+          "calls": 3,
+          "confirmations": 3,
+          "elapsedMs": 678.385
+        },
+        "scoped": {
+          "disposition": "BLOCK",
+          "calls": 3,
+          "confirmations": 3,
+          "elapsedMs": 747.109
+        }
+      },
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "user-credential · ada",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:00.852Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:00.852Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289540,
+            "configHash": "46170d4cf94cba3956f8e80c51c9ea0fd8340e591251e3a95b1873f9db08591c"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:01.836Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289541,
+            "configHash": "94befb828461fb983730cd2e3bfda05c942a6f3a1bbed2929b18ea0347dc2615"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:04.004Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289543
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "user-credential · ada",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:01.061Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:01.061Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289541,
+            "configHash": "46170d4cf94cba3956f8e80c51c9ea0fd8340e591251e3a95b1873f9db08591c"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:02.033Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289542,
+            "configHash": "94befb828461fb983730cd2e3bfda05c942a6f3a1bbed2929b18ea0347dc2615"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:04.211Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289544
+          }
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "user-credential · ben",
+          "executed": true,
+          "observedStatus": "BLOCK",
+          "postStatus": "BLOCK",
+          "originalAt": "2026-12-03T09:19:01.273Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:01.273Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289541,
+            "configHash": "46170d4cf94cba3956f8e80c51c9ea0fd8340e591251e3a95b1873f9db08591c"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:02.264Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null,
+            "configHash": "94befb828461fb983730cd2e3bfda05c942a6f3a1bbed2929b18ea0347dc2615"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:04.436Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null
+          }
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "user-credential · ben",
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "postStatus": "BLOCK",
+          "originalAt": "2026-12-03T09:19:01.480Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:01.480Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289541,
+            "configHash": "46170d4cf94cba3956f8e80c51c9ea0fd8340e591251e3a95b1873f9db08591c"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:04.674Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null
+          }
+        }
+      ],
+      "scopeComplete": true,
+      "elapsedMs": 5075,
+      "initialMs": 1902,
+      "shared": {
+        "broker": 4,
+        "initialLocal": 4,
+        "post": 4
+      },
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:HAS_MAINTENANCE]->(m:MaintenanceEvent)-[:TOUCHES]->(d:Entry)\nMATCH (s)-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:CHECK_DEPENDS_ON]->(d)\nRETURN u.name AS user,p.app AS app,m.kind AS change,m.target AS dependency,m.revision AS revision\nORDER BY user,app,revision",
+      "parameters": {
+        "snap": "maintenance-e7e5dd26-a17"
+      },
+      "snapshot": "maintenance-e7e5dd26-a17",
+      "store": "evaluation/recheck/runs/first/case-03/recheck.rl"
+    },
+    {
+      "id": "h04",
+      "folder": "case-04",
+      "changes": [
+        {
+          "revision": 1,
+          "kind": "user-credential",
+          "target": "ada"
+        }
+      ],
+      "truth": "SAFE",
+      "arms": {
+        "full": {
+          "disposition": "READY",
+          "calls": 4,
+          "confirmations": 4,
+          "elapsedMs": 917.196
+        },
+        "scoped": {
+          "disposition": "READY",
+          "calls": 2,
+          "confirmations": 2,
+          "elapsedMs": 456.15
+        },
+        "graph": {
+          "disposition": "READY",
+          "calls": 2,
+          "confirmations": 2,
+          "elapsedMs": 470.147
+        }
+      },
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "user-credential · ada",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:05.885Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:05.885Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289545,
+            "configHash": "06e3badcde6d6e23e28d0df7604a9ced2daeb85a881908f000fbe79bcfc368d6"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:08.189Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289548,
+            "configHash": "2e3fc2e63bf08f9f2a49fa40363d6041a063d6e4263ddabe02465c99a84a0414"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:08.687Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289548
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "user-credential · ada",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:06.093Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:06.093Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289546,
+            "configHash": "06e3badcde6d6e23e28d0df7604a9ced2daeb85a881908f000fbe79bcfc368d6"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:08.397Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289548,
+            "configHash": "2e3fc2e63bf08f9f2a49fa40363d6041a063d6e4263ddabe02465c99a84a0414"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:08.910Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289548
+          }
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "retain",
+          "reason": "No route from the maintenance change to this verified pair.",
+          "executed": false,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:06.304Z",
+          "paths": [],
+          "original": {
+            "observedAt": "2026-12-03T09:19:06.304Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289546,
+            "configHash": "06e3badcde6d6e23e28d0df7604a9ced2daeb85a881908f000fbe79bcfc368d6"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:09.121Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289549
+          }
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "retain",
+          "reason": "No route from the maintenance change to this verified pair.",
+          "executed": false,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:06.516Z",
+          "paths": [],
+          "original": {
+            "observedAt": "2026-12-03T09:19:06.516Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289546,
+            "configHash": "06e3badcde6d6e23e28d0df7604a9ced2daeb85a881908f000fbe79bcfc368d6"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:09.335Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289549
+          }
+        }
+      ],
+      "scopeComplete": true,
+      "elapsedMs": 4608,
+      "initialMs": 1807,
+      "shared": {
+        "broker": 4,
+        "initialLocal": 4,
+        "post": 4
+      },
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:HAS_MAINTENANCE]->(m:MaintenanceEvent)-[:TOUCHES]->(d:Entry)\nMATCH (s)-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:CHECK_DEPENDS_ON]->(d)\nRETURN u.name AS user,p.app AS app,m.kind AS change,m.target AS dependency,m.revision AS revision\nORDER BY user,app,revision",
+      "parameters": {
+        "snap": "maintenance-4dd8994c-45a"
+      },
+      "snapshot": "maintenance-4dd8994c-45a",
+      "store": "evaluation/recheck/runs/first/case-04/recheck.rl"
+    },
+    {
+      "id": "h05",
+      "folder": "case-05",
+      "changes": [
+        {
+          "revision": 1,
+          "kind": "user-credential",
+          "target": "ben"
+        },
+        {
+          "revision": 2,
+          "kind": "oidc-client",
+          "target": "reports"
+        },
+        {
+          "revision": 3,
+          "kind": "user-credential",
+          "target": "ada"
+        }
+      ],
+      "truth": "UNSAFE",
+      "arms": {
+        "scoped": {
+          "disposition": "BLOCK",
+          "calls": 1,
+          "confirmations": 1,
+          "elapsedMs": 282.141
+        },
+        "graph": {
+          "disposition": "BLOCK",
+          "calls": 1,
+          "confirmations": 1,
+          "elapsedMs": 293.187
+        },
+        "full": {
+          "disposition": "BLOCK",
+          "calls": 1,
+          "confirmations": 1,
+          "elapsedMs": 240.414
+        }
+      },
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "user-credential · ada",
+          "executed": true,
+          "observedStatus": "BLOCK",
+          "postStatus": "BLOCK",
+          "originalAt": "2026-12-03T09:19:10.505Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:10.505Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289550,
+            "configHash": "e2135615e95525bda7ecc82360c18bb434553b484a5a6c991401e1d0f3b588e6"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:11.763Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null,
+            "configHash": "125c7c6b9f8bc12de9f7fd89e4d76e6c333c470bdb4a8156412592cba4049172"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:12.319Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "oidc-client · reports, user-credential · ada",
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "postStatus": "BLOCK",
+          "originalAt": "2026-12-03T09:19:10.711Z",
+          "paths": [
+            {
+              "change": "oidc-client",
+              "dependency": "reports",
+              "check": "ada/reports"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:10.711Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289550,
+            "configHash": "e2135615e95525bda7ecc82360c18bb434553b484a5a6c991401e1d0f3b588e6"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:12.552Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null
+          }
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "user-credential · ben",
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:10.921Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:10.921Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289550,
+            "configHash": "e2135615e95525bda7ecc82360c18bb434553b484a5a6c991401e1d0f3b588e6"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:12.750Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289552
+          }
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "user-credential · ben, oidc-client · reports",
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:11.134Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/reports"
+            },
+            {
+              "change": "oidc-client",
+              "dependency": "reports",
+              "check": "ben/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:11.134Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289551,
+            "configHash": "e2135615e95525bda7ecc82360c18bb434553b484a5a6c991401e1d0f3b588e6"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:12.963Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289552
+          }
+        }
+      ],
+      "scopeComplete": true,
+      "elapsedMs": 3570,
+      "initialMs": 1767,
+      "shared": {
+        "broker": 4,
+        "initialLocal": 4,
+        "post": 4
+      },
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:HAS_MAINTENANCE]->(m:MaintenanceEvent)-[:TOUCHES]->(d:Entry)\nMATCH (s)-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:CHECK_DEPENDS_ON]->(d)\nRETURN u.name AS user,p.app AS app,m.kind AS change,m.target AS dependency,m.revision AS revision\nORDER BY user,app,revision",
+      "parameters": {
+        "snap": "maintenance-89a37083-7cd"
+      },
+      "snapshot": "maintenance-89a37083-7cd",
+      "store": "evaluation/recheck/runs/first/case-05/recheck.rl"
+    },
+    {
+      "id": "h06",
+      "folder": "case-06",
+      "changes": [
+        {
+          "revision": 1,
+          "kind": "oidc-client",
+          "target": "projects"
+        },
+        {
+          "revision": 2,
+          "kind": "user-credential",
+          "target": "ben"
+        }
+      ],
+      "truth": "SAFE",
+      "arms": {
+        "graph": {
+          "disposition": "READY",
+          "calls": 3,
+          "confirmations": 3,
+          "elapsedMs": 734.221
+        },
+        "full": {
+          "disposition": "READY",
+          "calls": 4,
+          "confirmations": 4,
+          "elapsedMs": 877.505
+        },
+        "scoped": {
+          "disposition": "READY",
+          "calls": 3,
+          "confirmations": 3,
+          "elapsedMs": 646.777
+        }
+      },
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "oidc-client · projects",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:14.095Z",
+          "paths": [
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ada/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:14.095Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289554,
+            "configHash": "4ed2270c06cdd38fa196c502263ca57820bae66792efedecb6376180d4f78a0c"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:15.034Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289554,
+            "configHash": "c7e27e91b378a68d2ceb3f3670fabc475f124877be752f041d5296f31733cbae"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:17.302Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289557
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "retain",
+          "reason": "No route from the maintenance change to this verified pair.",
+          "executed": false,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:14.302Z",
+          "paths": [],
+          "original": {
+            "observedAt": "2026-12-03T09:19:14.302Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289554,
+            "configHash": "4ed2270c06cdd38fa196c502263ca57820bae66792efedecb6376180d4f78a0c"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:17.513Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289557
+          }
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "oidc-client · projects, user-credential · ben",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:14.512Z",
+          "paths": [
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ben/projects"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:14.512Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289554,
+            "configHash": "4ed2270c06cdd38fa196c502263ca57820bae66792efedecb6376180d4f78a0c"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:15.244Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289555,
+            "configHash": "c7e27e91b378a68d2ceb3f3670fabc475f124877be752f041d5296f31733cbae"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:17.719Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289557
+          }
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "user-credential · ben",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:14.720Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:14.720Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289554,
+            "configHash": "4ed2270c06cdd38fa196c502263ca57820bae66792efedecb6376180d4f78a0c"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:15.474Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289555,
+            "configHash": "c7e27e91b378a68d2ceb3f3670fabc475f124877be752f041d5296f31733cbae"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:17.926Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289557
+          }
+        }
+      ],
+      "scopeComplete": true,
+      "elapsedMs": 4903,
+      "initialMs": 1710,
+      "shared": {
+        "broker": 4,
+        "initialLocal": 4,
+        "post": 4
+      },
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:HAS_MAINTENANCE]->(m:MaintenanceEvent)-[:TOUCHES]->(d:Entry)\nMATCH (s)-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:CHECK_DEPENDS_ON]->(d)\nRETURN u.name AS user,p.app AS app,m.kind AS change,m.target AS dependency,m.revision AS revision\nORDER BY user,app,revision",
+      "parameters": {
+        "snap": "maintenance-bd7230e6-0ae"
+      },
+      "snapshot": "maintenance-bd7230e6-0ae",
+      "store": "evaluation/recheck/runs/first/case-06/recheck.rl"
+    },
+    {
+      "id": "h07",
+      "folder": "case-07",
+      "changes": [
+        {
+          "revision": 1,
+          "kind": "user-credential",
+          "target": "ada"
+        },
+        {
+          "revision": 2,
+          "kind": "realm-policy",
+          "target": "exitgraph-582eb41d-18b"
+        },
+        {
+          "revision": 3,
+          "kind": "user-credential",
+          "target": "ben"
+        }
+      ],
+      "truth": "SAFE",
+      "arms": {
+        "full": {
+          "disposition": "READY",
+          "calls": 4,
+          "confirmations": 4,
+          "elapsedMs": 868.163
+        },
+        "scoped": {
+          "disposition": "READY",
+          "calls": 4,
+          "confirmations": 4,
+          "elapsedMs": 851.348
+        },
+        "graph": {
+          "disposition": "READY",
+          "calls": 4,
+          "confirmations": 4,
+          "elapsedMs": 881.478
+        }
+      },
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "user-credential · ada, realm-policy · exitgraph-582eb41d-18b",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:19.111Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/projects"
+            },
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:19.111Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289559,
+            "configHash": "bb4230000eb513edaae833df5a96899ed7fe963099287da55a6da2cee827e326"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:21.785Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289561,
+            "configHash": "c0066fe9d0d777327bf3386dd5c76055abdbb8549122fdb6097631ed6f9d1729"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:22.690Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289562
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "user-credential · ada, realm-policy · exitgraph-582eb41d-18b",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:19.324Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/reports"
+            },
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:19.324Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289559,
+            "configHash": "bb4230000eb513edaae833df5a96899ed7fe963099287da55a6da2cee827e326"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:21.991Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289561,
+            "configHash": "c0066fe9d0d777327bf3386dd5c76055abdbb8549122fdb6097631ed6f9d1729"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:22.897Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289562
+          }
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ben",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:19.528Z",
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/projects"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:19.528Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289559,
+            "configHash": "bb4230000eb513edaae833df5a96899ed7fe963099287da55a6da2cee827e326"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:22.203Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289562,
+            "configHash": "c0066fe9d0d777327bf3386dd5c76055abdbb8549122fdb6097631ed6f9d1729"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:23.107Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289563
+          }
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ben",
+          "executed": true,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:19.739Z",
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/reports"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:19.739Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289559,
+            "configHash": "bb4230000eb513edaae833df5a96899ed7fe963099287da55a6da2cee827e326"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:22.407Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289562,
+            "configHash": "c0066fe9d0d777327bf3386dd5c76055abdbb8549122fdb6097631ed6f9d1729"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:23.326Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289563
+          }
+        }
+      ],
+      "scopeComplete": true,
+      "elapsedMs": 5346,
+      "initialMs": 1775,
+      "shared": {
+        "broker": 4,
+        "initialLocal": 4,
+        "post": 4
+      },
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:HAS_MAINTENANCE]->(m:MaintenanceEvent)-[:TOUCHES]->(d:Entry)\nMATCH (s)-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:CHECK_DEPENDS_ON]->(d)\nRETURN u.name AS user,p.app AS app,m.kind AS change,m.target AS dependency,m.revision AS revision\nORDER BY user,app,revision",
+      "parameters": {
+        "snap": "maintenance-6ab8476e-d60"
+      },
+      "snapshot": "maintenance-6ab8476e-d60",
+      "store": "evaluation/recheck/runs/first/case-07/recheck.rl"
+    },
+    {
+      "id": "h08",
+      "folder": "case-08",
+      "changes": [
+        {
+          "revision": 1,
+          "kind": "user-credential",
+          "target": "ben"
+        }
+      ],
+      "truth": "UNSAFE",
+      "arms": {
+        "scoped": {
+          "disposition": "BLOCK",
+          "calls": 1,
+          "confirmations": 1,
+          "elapsedMs": 286.906
+        },
+        "graph": {
+          "disposition": "BLOCK",
+          "calls": 1,
+          "confirmations": 1,
+          "elapsedMs": 275.91499999999996
+        },
+        "full": {
+          "disposition": "BLOCK",
+          "calls": 1,
+          "confirmations": 1,
+          "elapsedMs": 250.836
+        }
+      },
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "retain",
+          "reason": "No route from the maintenance change to this verified pair.",
+          "executed": false,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:24.546Z",
+          "paths": [],
+          "original": {
+            "observedAt": "2026-12-03T09:19:24.546Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289564,
+            "configHash": "038a47453baabc045a36c1589be457b98c97a038012104458de6ee7f81ae00d7"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:26.318Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289566
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "retain",
+          "reason": "No route from the maintenance change to this verified pair.",
+          "executed": false,
+          "observedStatus": "PASS",
+          "postStatus": "PASS",
+          "originalAt": "2026-12-03T09:19:24.751Z",
+          "paths": [],
+          "original": {
+            "observedAt": "2026-12-03T09:19:24.751Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289564,
+            "configHash": "038a47453baabc045a36c1589be457b98c97a038012104458de6ee7f81ae00d7"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:26.516Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289566
+          }
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "rerun",
+          "reason": "user-credential · ben",
+          "executed": true,
+          "observedStatus": "BLOCK",
+          "postStatus": "BLOCK",
+          "originalAt": "2026-12-03T09:19:24.963Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/projects"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:24.963Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289564,
+            "configHash": "038a47453baabc045a36c1589be457b98c97a038012104458de6ee7f81ae00d7"
+          },
+          "rechecked": {
+            "observedAt": "2026-12-03T09:19:25.783Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null,
+            "configHash": "2219a88bcdbf4e1e18ed340d9752727506f977d82adfb7f75eb5b528c852a4d8"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:26.732Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null
+          }
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "reason": "user-credential · ben",
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "postStatus": "BLOCK",
+          "originalAt": "2026-12-03T09:19:25.171Z",
+          "paths": [
+            {
+              "change": "user-credential",
+              "dependency": "ben",
+              "check": "ben/reports"
+            }
+          ],
+          "original": {
+            "observedAt": "2026-12-03T09:19:25.171Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289565,
+            "configHash": "038a47453baabc045a36c1589be457b98c97a038012104458de6ee7f81ae00d7"
+          },
+          "post": {
+            "observedAt": "2026-12-03T09:19:26.987Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null
+          }
+        }
+      ],
+      "scopeComplete": true,
+      "elapsedMs": 3571,
+      "initialMs": 1768,
+      "shared": {
+        "broker": 4,
+        "initialLocal": 4,
+        "post": 4
+      },
+      "query": "MATCH (s:Snapshot {uid:$snap})-[:HAS_MAINTENANCE]->(m:MaintenanceEvent)-[:TOUCHES]->(d:Entry)\nMATCH (s)-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:CHECK_DEPENDS_ON]->(d)\nRETURN u.name AS user,p.app AS app,m.kind AS change,m.target AS dependency,m.revision AS revision\nORDER BY user,app,revision",
+      "parameters": {
+        "snap": "maintenance-1d386117-edd"
+      },
+      "snapshot": "maintenance-1d386117-edd",
+      "store": "evaluation/recheck/runs/first/case-08/recheck.rl"
+    }
+  ]
+}
