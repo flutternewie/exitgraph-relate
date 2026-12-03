@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-03T08:21:50.639Z",
+  "url": "https://flutternewie.github.io/exitgraph-relate/",
+  "viewerStatus": 200,
+  "reportDigest": "e44a94119e0613cb93af30c86410650abb46feaa7be05ea1eb0d6b719186c6ec",
+  "runId": "demo-96fb4bb5-eba",
+  "filmUrl": "https://flutternewie.github.io/exitgraph-relate/film/",
+  "filmStatus": 200,
+  "film": {
+    "duration": 95.36,
+    "width": 1280,
+    "height": 720,
+    "captions": 1,
+    "codec": "maybe"
+  },
+  "publicLauncher": false,
+  "pageErrors": [],
+  "authenticated": false
+}

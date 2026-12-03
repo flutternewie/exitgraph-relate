@@ -12,7 +12,7 @@ When Planapple lost its Twitter sign-in method, customers who already had a loca
 
 ## What it does
 
-Pick the legacy provider in the recorded change. Follow Ada through Projects and Reports. In our first rehearsal her open session could approve the Atlas project, but fresh sign-ins failed in both apps. ExitGraph caught her missing replacement before the switch. Once her local password was enrolled, four fresh sign-ins verified the original accounts, resources and actions. The application servers still rejected every forbidden action. The local launcher runs this whole experiment in a new disposable environment.
+Open the recorded legacy-provider cutover and follow Ada through Projects and Reports. In our first rehearsal her open session could approve the Atlas project, but fresh sign-ins failed in both apps. ExitGraph caught her missing replacement before the switch. Once her local password was enrolled, four fresh sign-ins verified the original accounts, resources and actions. The application servers still rejected every forbidden action. The local launcher runs this whole experiment in a new disposable environment.
 
 ## How we built it
 
