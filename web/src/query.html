@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f5fa" />
+    <title>Query a case file · ExitGraph</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./query.css" />
+  </head>
+  <body>
+    <a class="skip" href="#query-main">Skip to query</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="brand"><img width="38" height="38" src="./mark.svg" alt="" /><span>ExitGraph</span></div>
+        <span class="product-area">Evidence inspection</span>
+      </div>
+    </header>
+    <main id="query-main">
+      <a id="back" href="./recheck.html">← Back to the case</a>
+      <h1>Query a case file</h1>
+      <p class="intro">
+        Run the planner’s Cypher in your browser. The graph contains the dependency and receipt links exported
+        from the case’s native Relate file.
+      </p>
+      <form id="controls">
+        <label>Case<select id="case" required></select></label>
+        <label
+          >Question<select id="kind">
+            <option value="paths">Which checks need a rerun?</option>
+            <option value="receipts">Which receipt backs each check?</option>
+          </select></label
+        >
+        <button id="run" type="submit" disabled>Run query</button>
+      </form>
+      <section aria-labelledby="statement-heading">
+        <h2 id="statement-heading">Cypher</h2>
+        <pre id="statement"></pre>
+      </section>
+      <section aria-labelledby="results-heading" id="result-panel">
+        <h2 id="results-heading">Query result</h2>
+        <p id="status" role="status" aria-live="polite">Opening the case archive…</p>
+        <p class="scroll-hint">Scroll the table sideways to see every column.</p>
+        <div id="rows" role="region" aria-label="Query results" tabindex="0"></div>
+      </section>
+      <details id="provenance">
+        <summary>Source and verification</summary>
+        <p>
+          Each run opens a new in-memory Relate database and joins the exported nodes and edges. The ordered
+          result must match the SHA-256 of the same query executed on the original file.
+        </p>
+        <p>
+          <a id="source" href="https://github.com/flutternewie/exitgraph-relate">Open the source .rl file</a>
+        </p>
+        <code id="digest"></code>
+        <p>
+          <a href="./licenses/Relate-LICENSE.txt">Relate license</a> ·
+          <a href="./licenses/Relate-THIRDPARTY.txt">Third-party notices</a>
+        </p>
+      </details>
+    </main>
+    <noscript><p>Enable JavaScript to run Relate in this browser.</p></noscript>
+    <script type="module" src="./query.js"></script>
+  </body>
+</html>

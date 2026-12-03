@@ -1,0 +1,325 @@
+{
+  "id": "dev-client-refresh",
+  "at": "2026-12-03T09:14:18.169Z",
+  "postHash": "f6e7433ced6f08f9be6f7df18429f51df8355d1a018adab584b64b262334119c",
+  "switchOK": true,
+  "oracle": {
+    "truth": "SAFE",
+    "rows": [
+      {
+        "user": "ada",
+        "app": "projects",
+        "account": "projects-ada",
+        "resource": "project-atlas",
+        "allow": "approve",
+        "deny": "archive",
+        "role": "projects:approve",
+        "deniedRole": "projects:archive",
+        "minStrength": 1,
+        "status": "PASS",
+        "reason": "Fresh login and both protected responses agree with the original app contract"
+      },
+      {
+        "user": "ada",
+        "app": "reports",
+        "account": "reports-ada",
+        "resource": "report-quarterly",
+        "allow": "view",
+        "deny": "publish",
+        "role": "reports:view",
+        "deniedRole": "reports:publish",
+        "minStrength": 1,
+        "status": "PASS",
+        "reason": "Fresh login and both protected responses agree with the original app contract"
+      },
+      {
+        "user": "ben",
+        "app": "projects",
+        "account": "projects-ben",
+        "resource": "project-atlas",
+        "allow": "view",
+        "deny": "approve",
+        "role": "projects:view",
+        "deniedRole": "projects:approve",
+        "minStrength": 1,
+        "status": "PASS",
+        "reason": "Fresh login and both protected responses agree with the original app contract"
+      },
+      {
+        "user": "ben",
+        "app": "reports",
+        "account": "reports-ben",
+        "resource": "report-quarterly",
+        "allow": "publish",
+        "deny": "admin",
+        "role": "reports:publish",
+        "deniedRole": "reports:admin",
+        "minStrength": 1,
+        "status": "PASS",
+        "reason": "Fresh login and both protected responses agree with the original app contract"
+      }
+    ]
+  },
+  "records": [
+    {
+      "user": "ada",
+      "app": "projects",
+      "route": "local",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:62380/realms/exitgraph-e2ab8284-536",
+        "subject": "fe4edcb4-0e40-4856-bdd5-8c815a912f2b",
+        "account": "projects-ada"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 200,
+        "archive": 403
+      },
+      "strength": 1,
+      "authTime": 1796289257,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "approved",
+          "revision": 3,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "approved",
+          "revision": 4,
+          "serverAction": "approve",
+          "error": null
+        },
+        {
+          "action": "archive",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "archive",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:14:17.521Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    },
+    {
+      "user": "ada",
+      "app": "reports",
+      "route": "local",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:62380/realms/exitgraph-e2ab8284-536",
+        "subject": "fe4edcb4-0e40-4856-bdd5-8c815a912f2b",
+        "account": "reports-ada"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 403
+      },
+      "strength": 1,
+      "authTime": 1796289257,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ada",
+          "state": "published",
+          "revision": 5,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "publish",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:14:17.718Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    },
+    {
+      "user": "ben",
+      "app": "projects",
+      "route": "local",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:62380/realms/exitgraph-e2ab8284-536",
+        "subject": "e29a80da-a5ac-454d-9209-b2246ced562b",
+        "account": "projects-ben"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 403
+      },
+      "strength": 1,
+      "authTime": 1796289257,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ben",
+          "state": "approved",
+          "revision": 4,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "approve",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:14:17.931Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    },
+    {
+      "user": "ben",
+      "app": "reports",
+      "route": "local",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:62380/realms/exitgraph-e2ab8284-536",
+        "subject": "e29a80da-a5ac-454d-9209-b2246ced562b",
+        "account": "reports-ben"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 200,
+        "admin": 403
+      },
+      "strength": 1,
+      "authTime": 1796289258,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "published",
+          "revision": 5,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "published",
+          "revision": 6,
+          "serverAction": "publish",
+          "error": null
+        },
+        {
+          "action": "admin",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "admin",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:14:18.152Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses."
+    }
+  ],
+  "lineage": [
+    {
+      "user": "ada",
+      "app": "projects",
+      "decision": "retain",
+      "status": "PASS",
+      "receiptTime": "2026-12-03T09:14:14.715Z",
+      "originalConfigHash": "b74a28ddf552179c25317c3ea5054c29f15ea290f5fbfb4ee91118363cc8c723"
+    },
+    {
+      "user": "ada",
+      "app": "reports",
+      "decision": "rerun",
+      "status": "PASS",
+      "receiptTime": "2026-12-03T09:14:15.649Z",
+      "originalConfigHash": "0d5d066a55e2eefdf483abf3dc121e965afc50b397d645c9a03cfb7fd8e1b785"
+    },
+    {
+      "user": "ben",
+      "app": "projects",
+      "decision": "retain",
+      "status": "PASS",
+      "receiptTime": "2026-12-03T09:14:15.139Z",
+      "originalConfigHash": "b74a28ddf552179c25317c3ea5054c29f15ea290f5fbfb4ee91118363cc8c723"
+    },
+    {
+      "user": "ben",
+      "app": "reports",
+      "decision": "rerun",
+      "status": "PASS",
+      "receiptTime": "2026-12-03T09:14:15.858Z",
+      "originalConfigHash": "0d5d066a55e2eefdf483abf3dc121e965afc50b397d645c9a03cfb7fd8e1b785"
+    }
+  ]
+}

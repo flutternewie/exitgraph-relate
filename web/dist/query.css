@@ -1,0 +1,168 @@
+#query-main {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 58px) var(--gutter) 5rem;
+}
+#back {
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+#query-main h1 {
+  font:
+    600 clamp(2.35rem, 5vw, 3.6rem)/1.05 'Barlow Semi Condensed',
+    system-ui;
+  color: var(--ink);
+  margin: 1rem 0 0.6rem;
+  letter-spacing: -0.025em;
+}
+.intro,
+#provenance p {
+  max-width: 68ch;
+  color: var(--muted);
+  margin: 0 0 1.4rem;
+}
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  background: #fff;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+#controls label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.27rem;
+  font-size: 0.82rem;
+  font-weight: 650;
+  min-width: 0;
+}
+#controls select,
+#run {
+  padding: 0.5rem 0.7rem;
+  min-height: 42px;
+  border: 1px solid #aaaec5;
+  border-radius: 0.3rem;
+  font-size: 0.94rem;
+  background-color: white;
+  max-width: 100%;
+}
+#run {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  font-weight: 650;
+}
+#controls select { padding-right: 1.7rem; }
+.scroll-hint { display: none; }
+#run:disabled {
+  opacity: 0.58;
+}
+#query-main h2 {
+  font:
+    600 1.5rem/1.2 'Barlow Semi Condensed',
+    system-ui;
+  margin: 1.6rem 0 0.65rem;
+}
+#statement {
+  background: #222338;
+  color: #eef0ff;
+  border-radius: 0.4rem;
+  margin: 0;
+  padding: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.77rem, 1.15vw, 0.88rem);
+  line-height: 1.65;
+}
+#status {
+  margin: 0.4rem 0 0.75rem;
+  color: var(--muted);
+}
+#status[data-state='verified'] {
+  color: var(--pass);
+  font-weight: 650;
+}
+#status[data-state='error'] {
+  color: var(--block);
+}
+#rows {
+  max-width: 100%;
+  overflow: auto;
+}
+#rows table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  background: white;
+  font-size: 0.88rem;
+}
+#rows th,
+#rows td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+#rows th {
+  font-weight: 700;
+  background: #ebeaf4;
+}
+#rows td:last-child {
+  font-variant-numeric: tabular-nums;
+  min-width: 60px;
+}
+#rows .hash {
+  font:
+    0.74rem/1.45 ui-monospace,
+    monospace;
+  max-width: 14rem;
+}
+#provenance {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+}
+#provenance summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 650;
+}
+#provenance p {
+  margin: 0.8rem 0;
+}
+#digest {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 575px) {
+  #controls select {
+    width: 100%;
+    min-width: 0;
+  }
+  #controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  #run {
+    justify-self: start;
+  }
+  #query-main {
+    padding-inline: 1rem;
+  }
+  #rows td,
+  #rows th {
+    padding: 0.45rem 0.4rem;
+  }
+  #rows table {
+    font-size: 0.8rem;
+    min-width: 29rem;
+  }
+  #rows .receipts { min-width: 43rem; }
+  #rows :is(td,th):not(.hash) { overflow-wrap:normal; white-space:nowrap; }
+  #rows .hash { min-width:10rem; }
+  #result-panel:has(table) .scroll-hint { display:block; font-size:.8rem; color:var(--muted); margin:.25rem 0 .5rem; }
+}

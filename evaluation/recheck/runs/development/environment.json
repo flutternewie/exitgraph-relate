@@ -1,0 +1,11 @@
+{
+  "runId": "recheck-ba60b4dd-16a",
+  "split": "development",
+  "started": "2026-12-03T09:13:42.175Z",
+  "sourceCommit": "626bf4ae935257273669c1dfd4bd89ce3e7c6a1a",
+  "implementationSHA256": "9f78934c5c9f60c5c754bf74613e47961d1b8463d179eaa1dd2c953cf8040cdf",
+  "inputSHA256": "ff75e3936489c323b4b899919577e1e652642c0bc0be2ec71bfeda779483e520",
+  "node": "v25.9.0",
+  "platform": "darwin",
+  "arch": "arm64"
+}

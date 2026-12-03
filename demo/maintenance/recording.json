@@ -1,0 +1,57 @@
+{
+  "source": "Original first held-out maintenance run, with the first 24.08 seconds of the original provider-cutover film.",
+  "originalRunId": "demo-96fb4bb5-eba",
+  "originalMovieSHA256": "697dd3d131ad664e9661281835bc3651cc28e55871f3f4f100a16c6ba99c315c",
+  "summary": "evaluation/recheck/runs/first/summary.json",
+  "summarySHA256": "c9016c7fcd67b35acec3102e6922ebcfa42c80418a387246590d9745a8f096ae",
+  "viewer": "web/dist/recheck.html",
+  "viewerSHA256": {
+    "recheck.html": "ebb489991b026ebcf420051f2415d7ef175499086d7be792fa3ad8ef0f4bee2b",
+    "recheck.js": "22bef3091f08c9feda6811967702663506a504c00de7326bc922011c1570da59",
+    "recheck.css": "4ad1d55eefa7c7a20f55443e7dd7dcf601e9a5446ef91796ecf90f22ff7deb0e"
+  },
+  "selectedCases": [
+    "h01",
+    "h08"
+  ],
+  "reopenedStore": "evaluation/recheck/runs/first/case-01/recheck.rl",
+  "reopenedPathCount": 2,
+  "previouslySeenCases": [
+    "h01",
+    "h04",
+    "h08"
+  ],
+  "newSequenceSubtotals": {
+    "newCases": 5,
+    "safe": 2,
+    "unsafe": 3,
+    "full": 13,
+    "scoped": 12,
+    "graph": 12
+  },
+  "browser": "158.0.8127.107",
+  "viewport": {
+    "width": 1120,
+    "height": 630
+  },
+  "recordedWebmSHA256": "5367b81cbe05911f55dc498fd7746ed0770120d8e9b83ed0794353fe32c68599",
+  "framesSHA256": {
+    "setup": "8033f7c5e8c416547d0c380b8136ec112fe1577a2dcca09dee721e9151d74874",
+    "plan": "854623ffd92bc5ffc035ee906aa65b069a6097e98a825eb97a9857fa44dfbc8c",
+    "path": "fb691a19db0dc05cfd81587ff43a5122df609955050e2568720180e18b98b7ce",
+    "retain": "57ebe67183e8c420ed8b2997b8faa7aed7f270b48425a30e3e151d2c665e2da6",
+    "proof": "186b16a2dcf3ee650a3bd2725627b476e42d08d78a5a53e46a2944d17defdc90",
+    "block": "557d796b78988fcabe91b7cda76c0aea7e56b9d68a1533c59f0dae5cc1ab905e",
+    "totals": "3ae4f47cdceeb49568f11c71a956160e2dcafdd2eb7e5826153f0c2afa56d54b",
+    "tie": "8f59d171a2d040d8f45946cd291269290a9e6e1bbe75739743fa20634b4c903d",
+    "overlap": "b48db0952fc32488566c90b20b73d05b1feec72d8c745f74bfbaed070501abe8",
+    "costs": "63e2134dd216ad31374327d12528d2f2b9dd36a555335a819d9f1b6769a82a53"
+  },
+  "encoder": "libopenh264",
+  "video": "1280×720 H.264, 25 fps",
+  "audio": "English, Piper en_US-ljspeech-high, mono AAC, 44.1 kHz",
+  "captions": "English burned into picture and supplied as SRT",
+  "cueCount": 13,
+  "durationSeconds": 107.56,
+  "outputSHA256": "04af4be157bb390ab774436e96e2c0678d418ff0548714caab4800cd36b89a24"
+}

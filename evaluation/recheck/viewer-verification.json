@@ -1,0 +1,116 @@
+{
+  "viewer": {
+    "browser": "158.0.8127.107",
+    "cases": 8,
+    "pairs": 32,
+    "viewportWidths": [
+      1280,
+      768,
+      390,
+      320
+    ],
+    "checks": [
+      "subdirectory navigation",
+      "three methods and observed outcome per case",
+      "keyboard pair selection",
+      "recorded dependency paths",
+      "redacted receipts",
+      "Cypher and parameters",
+      "deep link",
+      "aggregate costs",
+      "mobile disclosures",
+      "invalid JSON shape",
+      "no administration API calls"
+    ]
+  },
+  "query": {
+    "browser": "158.0.8127.107",
+    "nativeMatches": [
+      {
+        "case": "h01",
+        "paths": 2,
+        "receipts": 4
+      },
+      {
+        "case": "h02",
+        "paths": 8,
+        "receipts": 4
+      },
+      {
+        "case": "h03",
+        "paths": 4,
+        "receipts": 4
+      },
+      {
+        "case": "h04",
+        "paths": 2,
+        "receipts": 4
+      },
+      {
+        "case": "h05",
+        "paths": 6,
+        "receipts": 4
+      },
+      {
+        "case": "h06",
+        "paths": 4,
+        "receipts": 4
+      },
+      {
+        "case": "h07",
+        "paths": 8,
+        "receipts": 4
+      },
+      {
+        "case": "h08",
+        "paths": 2,
+        "receipts": 4
+      }
+    ],
+    "mobile": [
+      {
+        "width": 390,
+        "mode": "paths",
+        "docWidth": 390,
+        "tableWidth": 358,
+        "tableContent": 464,
+        "offenders": []
+      },
+      {
+        "width": 390,
+        "mode": "receipts",
+        "docWidth": 390,
+        "tableWidth": 358,
+        "tableContent": 688,
+        "offenders": []
+      },
+      {
+        "width": 320,
+        "mode": "paths",
+        "docWidth": 320,
+        "tableWidth": 288,
+        "tableContent": 464,
+        "offenders": []
+      },
+      {
+        "width": 320,
+        "mode": "receipts",
+        "docWidth": 320,
+        "tableWidth": 288,
+        "tableContent": 688,
+        "offenders": []
+      }
+    ],
+    "wasmSHA256": "2d09fe9dc67edec690f84bd8feb097b25ffeb94eb9fd92074f7df4e7a551e5ac",
+    "checks": [
+      "native file and both ordered result hashes",
+      "official WASM bytes",
+      "clean repeated and rapidly superseded workers",
+      "case deep links and return navigation",
+      "keyboard controls",
+      "hash mismatch blocked and recovered",
+      "missing engine blocked and recovered",
+      "only loopback network requests"
+    ]
+  }
+}

@@ -20,6 +20,14 @@ const publicFiles = new Set([
   'style.css',
   'viewer.js',
   'report.json',
+  'recheck.html',
+  'recheck.js',
+  'recheck.css',
+  'recheck-data.json',
+  'query.html', 'query.js', 'query-worker.js', 'query.css', 'recheck-graph.json',
+  'engine/relate.js', 'engine/relate_bg.wasm', 'engine/trap.js',
+  'engine/snippets/relate-wasm-a53e75858bb6d8c3/js/opfs.js',
+  'licenses/Relate-LICENSE.txt', 'licenses/Relate-THIRDPARTY.txt',
   'fonts/barlow-semi-condensed-600.woff2',
   'fonts/dm-sans.woff2',
   'fonts/Barlow-LICENSE.txt',
@@ -32,6 +40,7 @@ const types = {
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.woff2': 'font/woff2',
+  '.wasm': 'application/wasm',
   '.txt': 'text/plain; charset=utf-8',
 };
 const commonHeaders = {

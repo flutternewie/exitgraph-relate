@@ -1,0 +1,1193 @@
+{
+  "id": "h02",
+  "observedBeforeOracle": "2026-12-03T09:18:58.476Z",
+  "changes": [
+    {
+      "revision": 1,
+      "kind": "realm-policy",
+      "target": "exitgraph-582eb41d-18b"
+    },
+    {
+      "revision": 2,
+      "kind": "user-credential",
+      "target": "ada"
+    },
+    {
+      "revision": 3,
+      "kind": "oidc-client",
+      "target": "projects"
+    }
+  ],
+  "priorStamp": {
+    "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+    "revision": 0,
+    "events": [],
+    "valid": true
+  },
+  "currentStamp": {
+    "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+    "revision": 3,
+    "events": [
+      {
+        "revision": 1,
+        "kind": "realm-policy",
+        "target": "exitgraph-582eb41d-18b"
+      },
+      {
+        "revision": 2,
+        "kind": "user-credential",
+        "target": "ada"
+      },
+      {
+        "revision": 3,
+        "kind": "oidc-client",
+        "target": "projects"
+      }
+    ],
+    "valid": true
+  },
+  "window": {
+    "ok": true,
+    "events": [
+      {
+        "revision": 1,
+        "kind": "realm-policy",
+        "target": "exitgraph-582eb41d-18b"
+      },
+      {
+        "revision": 2,
+        "kind": "user-credential",
+        "target": "ada"
+      },
+      {
+        "revision": 3,
+        "kind": "oidc-client",
+        "target": "projects"
+      }
+    ],
+    "differences": [
+      {
+        "path": "(realm)",
+        "target": "exitgraph-582eb41d-18b",
+        "before": "1e2f56f1443d679920fb4cebda08946304a43f0e2d9f0f620d11d9b26fb080cc",
+        "after": "4cb37ace01394911dfe97da2d57ecca80e644bb41c31be71a1f2e9c4c99f73e4",
+        "explained": true
+      },
+      {
+        "path": "clients/193a24df-4725-4e0d-acd1-0f288af02b61",
+        "target": "projects",
+        "before": "1be054c0975f128777871d44c5ec2ffdb668d4f9bc98d70b9687264c69a3f41b",
+        "after": "2c75a1f9a10bdc3cdf5ff4c9a5cc3639f69fa3892d4f1db3d45744161cdcb516",
+        "explained": true
+      },
+      {
+        "path": "users/84d735fc-128f-4a66-8aca-3af37625727c/credentials",
+        "target": "ada",
+        "before": "366d36e9ff67405c3d59d14999afff81b76066d9b23c6c6401a589d383f97438",
+        "after": "4e9708a4eb7304d9502792960188f82ca7d5fbcf2b7acf8e5d743ce39fe5bff0",
+        "explained": true
+      }
+    ],
+    "wider": false,
+    "changed": true,
+    "reason": "Same lab case with a contiguous maintenance journal."
+  },
+  "baseline": [
+    {
+      "user": "ada",
+      "app": "projects",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:63152/realms/exitgraph-582eb41d-18b",
+        "subject": "84d735fc-128f-4a66-8aca-3af37625727c",
+        "account": "projects-ada"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 200,
+        "archive": 403
+      },
+      "strength": 1,
+      "authTime": 1796289535,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "open",
+          "revision": 0,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "approved",
+          "revision": 1,
+          "serverAction": "approve",
+          "error": null
+        },
+        {
+          "action": "archive",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "archive",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:18:55.442Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses.",
+      "phase": "broker",
+      "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+      "revision": 0,
+      "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+    },
+    {
+      "user": "ada",
+      "app": "reports",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:63152/realms/exitgraph-582eb41d-18b",
+        "subject": "84d735fc-128f-4a66-8aca-3af37625727c",
+        "account": "reports-ada"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 403
+      },
+      "strength": 1,
+      "authTime": 1796289535,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ada",
+          "state": "open",
+          "revision": 0,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "publish",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:18:55.708Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses.",
+      "phase": "broker",
+      "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+      "revision": 0,
+      "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+    },
+    {
+      "user": "ben",
+      "app": "projects",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:63152/realms/exitgraph-582eb41d-18b",
+        "subject": "20ec7ec1-204b-45a6-9daf-8cd24253e97d",
+        "account": "projects-ben"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 403
+      },
+      "strength": 1,
+      "authTime": 1796289535,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ben",
+          "state": "approved",
+          "revision": 1,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "approve",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:18:55.990Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses.",
+      "phase": "broker",
+      "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+      "revision": 0,
+      "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+    },
+    {
+      "user": "ben",
+      "app": "reports",
+      "route": "legacy",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:63152/realms/exitgraph-582eb41d-18b",
+        "subject": "20ec7ec1-204b-45a6-9daf-8cd24253e97d",
+        "account": "reports-ben"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 200,
+        "admin": 403
+      },
+      "strength": 1,
+      "authTime": 1796289536,
+      "pathObserved": true,
+      "steps": [
+        "Upstream realm password form",
+        "Password submitted to upstream realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "open",
+          "revision": 0,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "published",
+          "revision": 1,
+          "serverAction": "publish",
+          "error": null
+        },
+        {
+          "action": "admin",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "admin",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:18:56.290Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses.",
+      "phase": "broker",
+      "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+      "revision": 0,
+      "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+    }
+  ],
+  "initial": [
+    {
+      "user": "ada",
+      "app": "projects",
+      "route": "local",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:63152/realms/exitgraph-582eb41d-18b",
+        "subject": "84d735fc-128f-4a66-8aca-3af37625727c",
+        "account": "projects-ada"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 200,
+        "archive": 403
+      },
+      "strength": 1,
+      "authTime": 1796289536,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "approved",
+          "revision": 1,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ada",
+          "state": "approved",
+          "revision": 2,
+          "serverAction": "approve",
+          "error": null
+        },
+        {
+          "action": "archive",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "archive",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:18:56.571Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses.",
+      "phase": "initial-local",
+      "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+      "revision": 0,
+      "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+    },
+    {
+      "user": "ada",
+      "app": "reports",
+      "route": "local",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:63152/realms/exitgraph-582eb41d-18b",
+        "subject": "84d735fc-128f-4a66-8aca-3af37625727c",
+        "account": "reports-ada"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 403
+      },
+      "strength": 1,
+      "authTime": 1796289536,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ada",
+          "state": "published",
+          "revision": 1,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "publish",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:18:56.824Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses.",
+      "phase": "initial-local",
+      "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+      "revision": 0,
+      "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+    },
+    {
+      "user": "ben",
+      "app": "projects",
+      "route": "local",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:63152/realms/exitgraph-582eb41d-18b",
+        "subject": "20ec7ec1-204b-45a6-9daf-8cd24253e97d",
+        "account": "projects-ben"
+      },
+      "resource": "project-atlas",
+      "actions": {
+        "view": 200,
+        "approve": 403
+      },
+      "strength": 1,
+      "authTime": 1796289537,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "project-atlas",
+          "account": "projects-ben",
+          "state": "approved",
+          "revision": 2,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "approve",
+          "status": 403,
+          "resource": "project-atlas",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "approve",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:18:57.055Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses.",
+      "phase": "initial-local",
+      "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+      "revision": 0,
+      "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+    },
+    {
+      "user": "ben",
+      "app": "reports",
+      "route": "local",
+      "fresh": true,
+      "login": true,
+      "identity": {
+        "issuer": "http://127.0.0.1:63152/realms/exitgraph-582eb41d-18b",
+        "subject": "20ec7ec1-204b-45a6-9daf-8cd24253e97d",
+        "account": "reports-ben"
+      },
+      "resource": "report-quarterly",
+      "actions": {
+        "view": 200,
+        "publish": 200,
+        "admin": 403
+      },
+      "strength": 1,
+      "authTime": 1796289537,
+      "pathObserved": true,
+      "steps": [
+        "Local realm password form",
+        "Password submitted to local realm",
+        "Application callback completed"
+      ],
+      "interactions": 1,
+      "actionResults": [
+        {
+          "action": "view",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "published",
+          "revision": 1,
+          "serverAction": "view",
+          "error": null
+        },
+        {
+          "action": "publish",
+          "status": 200,
+          "resource": "report-quarterly",
+          "account": "reports-ben",
+          "state": "published",
+          "revision": 2,
+          "serverAction": "publish",
+          "error": null
+        },
+        {
+          "action": "admin",
+          "status": 403,
+          "resource": "report-quarterly",
+          "account": null,
+          "state": null,
+          "revision": null,
+          "serverAction": "admin",
+          "error": "role_denied"
+        }
+      ],
+      "observedAt": "2026-12-03T09:18:57.291Z",
+      "reasonCode": "ok",
+      "reason": "A password form was submitted in the expected realm. The application validated the ID token and returned its protected resource responses.",
+      "phase": "initial-local",
+      "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+      "revision": 0,
+      "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+    }
+  ],
+  "priorHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba",
+  "currentHash": "fa04dfb2d23c3429aafd3993f185f88f1c0e8b9d42054fbe5a5df8dfb14c3ff7",
+  "snap": "maintenance-cfe05bfa-2e7",
+  "order": [
+    "scoped",
+    "graph",
+    "full"
+  ],
+  "methods": {
+    "scoped": {
+      "disposition": "BLOCK",
+      "reason": "The selected sign-in route rejected the test user.",
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/projects"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/projects"
+            },
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ada/projects"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ada, oidc-client · projects",
+          "originalAt": "2026-12-03T09:18:56.571Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:56.571Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289536,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": true,
+          "observedStatus": "BLOCK",
+          "staticStatus": "VERIFY",
+          "configOK": true,
+          "rechecked": {
+            "observedAt": "2026-12-03T09:18:57.756Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null,
+            "configHash": "fa04dfb2d23c3429aafd3993f185f88f1c0e8b9d42054fbe5a5df8dfb14c3ff7"
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/reports"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/reports"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ada",
+          "originalAt": "2026-12-03T09:18:56.824Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:56.824Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289536,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "staticStatus": "VERIFY",
+          "configOK": true
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/projects"
+            },
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ben/projects"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b, oidc-client · projects",
+          "originalAt": "2026-12-03T09:18:57.055Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:57.055Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289537,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "staticStatus": "VERIFY",
+          "configOK": true
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/reports"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b",
+          "originalAt": "2026-12-03T09:18:57.291Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:57.291Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289537,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "staticStatus": "VERIFY",
+          "configOK": true
+        }
+      ],
+      "observations": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "route": "local",
+          "fresh": true,
+          "login": false,
+          "identity": null,
+          "resource": null,
+          "actions": {},
+          "strength": 0,
+          "authTime": null,
+          "pathObserved": true,
+          "steps": [
+            "Local realm password form",
+            "Password submitted to local realm"
+          ],
+          "interactions": 1,
+          "reasonCode": "denied",
+          "reason": "Keycloak rejected the password submitted to the expected realm.",
+          "observedAt": "2026-12-03T09:18:57.756Z",
+          "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+          "revision": 3,
+          "configHash": "fa04dfb2d23c3429aafd3993f185f88f1c0e8b9d42054fbe5a5df8dfb14c3ff7"
+        }
+      ],
+      "calls": 1,
+      "confirmations": 1,
+      "elapsedMs": 347.396
+    },
+    "graph": {
+      "disposition": "BLOCK",
+      "reason": "The selected sign-in route rejected the test user.",
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/projects"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/projects"
+            },
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ada/projects"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ada, oidc-client · projects",
+          "originalAt": "2026-12-03T09:18:56.571Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:56.571Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289536,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": true,
+          "observedStatus": "BLOCK",
+          "staticStatus": "VERIFY",
+          "configOK": true,
+          "rechecked": {
+            "observedAt": "2026-12-03T09:18:58.077Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null,
+            "configHash": "fa04dfb2d23c3429aafd3993f185f88f1c0e8b9d42054fbe5a5df8dfb14c3ff7"
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/reports"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/reports"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ada",
+          "originalAt": "2026-12-03T09:18:56.824Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:56.824Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289536,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "staticStatus": "VERIFY",
+          "configOK": true
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/projects"
+            },
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ben/projects"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b, oidc-client · projects",
+          "originalAt": "2026-12-03T09:18:57.055Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:57.055Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289537,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "staticStatus": "VERIFY",
+          "configOK": true
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/reports"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b",
+          "originalAt": "2026-12-03T09:18:57.291Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:57.291Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289537,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "staticStatus": "VERIFY",
+          "configOK": true
+        }
+      ],
+      "observations": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "route": "local",
+          "fresh": true,
+          "login": false,
+          "identity": null,
+          "resource": null,
+          "actions": {},
+          "strength": 0,
+          "authTime": null,
+          "pathObserved": true,
+          "steps": [
+            "Local realm password form",
+            "Password submitted to local realm"
+          ],
+          "interactions": 1,
+          "reasonCode": "denied",
+          "reason": "Keycloak rejected the password submitted to the expected realm.",
+          "observedAt": "2026-12-03T09:18:58.077Z",
+          "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+          "revision": 3,
+          "configHash": "fa04dfb2d23c3429aafd3993f185f88f1c0e8b9d42054fbe5a5df8dfb14c3ff7"
+        }
+      ],
+      "calls": 1,
+      "confirmations": 1,
+      "elapsedMs": 345.62
+    },
+    "full": {
+      "disposition": "BLOCK",
+      "reason": "The selected sign-in route rejected the test user.",
+      "rows": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/projects"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/projects"
+            },
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ada/projects"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ada, oidc-client · projects",
+          "originalAt": "2026-12-03T09:18:56.571Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:56.571Z",
+            "account": "projects-ada",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 200,
+              "archive": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289536,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": true,
+          "observedStatus": "BLOCK",
+          "staticStatus": "VERIFY",
+          "configOK": true,
+          "rechecked": {
+            "observedAt": "2026-12-03T09:18:58.382Z",
+            "account": null,
+            "resource": null,
+            "actions": {},
+            "login": false,
+            "reason": "denied",
+            "fresh": true,
+            "authTime": null,
+            "configHash": "fa04dfb2d23c3429aafd3993f185f88f1c0e8b9d42054fbe5a5df8dfb14c3ff7"
+          }
+        },
+        {
+          "user": "ada",
+          "app": "reports",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ada/reports"
+            },
+            {
+              "change": "user-credential",
+              "dependency": "ada",
+              "check": "ada/reports"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b, user-credential · ada",
+          "originalAt": "2026-12-03T09:18:56.824Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:56.824Z",
+            "account": "reports-ada",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289536,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "staticStatus": "VERIFY",
+          "configOK": true
+        },
+        {
+          "user": "ben",
+          "app": "projects",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/projects"
+            },
+            {
+              "change": "oidc-client",
+              "dependency": "projects",
+              "check": "ben/projects"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b, oidc-client · projects",
+          "originalAt": "2026-12-03T09:18:57.055Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:57.055Z",
+            "account": "projects-ben",
+            "resource": "project-atlas",
+            "actions": {
+              "view": 200,
+              "approve": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289537,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "staticStatus": "VERIFY",
+          "configOK": true
+        },
+        {
+          "user": "ben",
+          "app": "reports",
+          "decision": "rerun",
+          "affected": true,
+          "paths": [
+            {
+              "change": "realm-policy",
+              "dependency": "exitgraph-582eb41d-18b",
+              "check": "ben/reports"
+            }
+          ],
+          "reason": "realm-policy · exitgraph-582eb41d-18b",
+          "originalAt": "2026-12-03T09:18:57.291Z",
+          "original": {
+            "observedAt": "2026-12-03T09:18:57.291Z",
+            "account": "reports-ben",
+            "resource": "report-quarterly",
+            "actions": {
+              "view": 200,
+              "publish": 200,
+              "admin": 403
+            },
+            "login": true,
+            "reason": "ok",
+            "fresh": true,
+            "authTime": 1796289537,
+            "configHash": "e976f2ad74d14f09750618cb15f570001f13100e05fbeacba145b36535f6f1ba"
+          },
+          "executed": false,
+          "observedStatus": "NOT_RUN",
+          "staticStatus": "VERIFY",
+          "configOK": true
+        }
+      ],
+      "observations": [
+        {
+          "user": "ada",
+          "app": "projects",
+          "route": "local",
+          "fresh": true,
+          "login": false,
+          "identity": null,
+          "resource": null,
+          "actions": {},
+          "strength": 0,
+          "authTime": null,
+          "pathObserved": true,
+          "steps": [
+            "Local realm password form",
+            "Password submitted to local realm"
+          ],
+          "interactions": 1,
+          "reasonCode": "denied",
+          "reason": "Keycloak rejected the password submitted to the expected realm.",
+          "observedAt": "2026-12-03T09:18:58.382Z",
+          "epoch": "172d9a9f-71ee-4288-8b53-90d7b3b865d5",
+          "revision": 3,
+          "configHash": "fa04dfb2d23c3429aafd3993f185f88f1c0e8b9d42054fbe5a5df8dfb14c3ff7"
+        }
+      ],
+      "calls": 1,
+      "confirmations": 1,
+      "elapsedMs": 344.183
+    }
+  }
+}

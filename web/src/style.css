@@ -13,6 +13,15 @@ button svg,span svg{flex-shrink:0}
 .skip{position:absolute;top:-65px;left:15px;background:#fff;padding:8px 15px;z-index:5}
 .skip:focus{top:10px}
 .mast{background:#fff;border-bottom:1px solid var(--border)}
+.experiment-nav{background:#fff;border-bottom:1px solid var(--border)}
+.experiment-nav>div{max-width:1620px;margin:auto;padding:0 var(--gutter);display:flex;gap:clamp(15px,2.5vw,32px)}
+.experiment-nav a{padding:.55rem 0 .48rem;border-bottom:3px solid transparent;text-decoration:none;font-weight:650;color:var(--muted);font-size:.91rem}
+.experiment-nav a:hover,.experiment-nav a:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.experiment-nav a[aria-current=page]{border-color:var(--blue);color:var(--blue)}
+.experiment-nav .film-link{margin-left:auto;color:var(--blue);white-space:nowrap}
+.film-link::before{content:"";display:inline-block;width:0;height:0;border-block:4px solid transparent;border-left:6px solid currentColor;margin:0 .42rem .04rem 0}
+@media(max-width:520px){.experiment-nav>div{gap:10px}.film-link .film-verb{display:none}.film-link{text-transform:capitalize}}
+@media(max-width:365px){.experiment-nav>div{gap:7px}.experiment-nav a{font-size:.81rem}.film-link::before{margin-right:.2rem}}
 .mast-inner{max-width:1620px;margin:auto;min-height:74px;padding:12px var(--gutter);display:flex;align-items:center;gap:21px}
 .brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
 .brand span{font-weight:800;font-size:1.46rem;letter-spacing:-.075em;color:#202035}

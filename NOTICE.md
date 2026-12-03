@@ -7,6 +7,7 @@ Codex (GPT-6) assisted with design, implementation, test cases, internal indepen
 | Component | Version used | Use and licensing |
 | --- | --- | --- |
 | Relate / official Node client | 1.5.0 | Embedded persistent graph. Apache-2.0. Koffi uses MIT. |
+| Relate WebAssembly package | 1.5.0 | The offline browser inspector runs the official engine on a projection of the selected native graph. The distributed engine files are copied from the pinned npm package. [Apache license](web/src/licenses/Relate-LICENSE.txt) · [Upstream third-party notices](web/src/licenses/Relate-THIRDPARTY.txt) |
 | Keycloak | 26.8.2 | Standard distribution and two local OIDC realms. Apache-2.0. The verified release ZIP is downloaded separately. |
 | Node.js and built-in SQLite | 25.9.0 in evaluation | Lab apps, graph integration and launcher. Dependencies retain their respective licenses. |
 | jose | 6.2.19 | Signed token verification. MIT. |

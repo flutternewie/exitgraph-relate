@@ -1,0 +1,51 @@
+1
+00:00:00,004 --> 00:00:08,120
+Ada and Ben can reach both work apps through their old login provider. What happens when their team switches it off?
+
+2
+00:00:08,120 --> 00:00:16,252
+In this isolated rehearsal, Ada's open Project Desk session still approves work after the switch.
+
+3
+00:00:16,252 --> 00:00:24,080
+With an empty browser context, Keycloak rejects Ada’s local sign-in. She cannot reach the Atlas project.
+
+4
+00:00:24,080 --> 00:00:32,736
+Both users now have working local sign-ins. What if settings change before cutover? This viewer replays our Keycloak experiment.
+
+5
+00:00:32,736 --> 00:00:40,292
+Only the Reports client policy changed. Recheck both Reports sign-ins. Keep the two Projects receipts.
+
+6
+00:00:40,292 --> 00:00:47,195
+Select Ben and Reports. Relate traces the client change to Ben’s check. His fresh sign-in passed.
+
+7
+00:00:47,195 --> 00:00:52,366
+Ada’s earlier Projects receipt keeps its original timestamp.
+
+8
+00:00:52,366 --> 00:00:59,956
+After cutover, Ada’s original account approved the Atlas project. The server denied her request to archive it.
+
+9
+00:00:59,956 --> 00:01:10,398
+Ben’s password changed. His next sign-in failed. ExitGraph blocked cutover. The independent test then disabled the provider and verified the failure.
+
+10
+00:01:10,398 --> 00:01:20,543
+Across eight cases, the whole-scope checklist opened twenty-two new preflight browsers. ExitGraph and the change-aware checklist each opened seventeen.
+
+11
+00:01:20,543 --> 00:01:28,063
+All three completed four safe changes with zero unsafe approvals. The change-aware checklist matched the graph.
+
+12
+00:01:28,063 --> 00:01:38,647
+Three recipes repeated development cases. On the five new ones, the whole-scope checklist used thirteen sign-ins. The other two methods used twelve each.
+
+13
+00:01:38,647 --> 00:01:47,560
+Each case also took eight setup sign-ins and four independent post-cutover checks. The results cover two people and two applications.

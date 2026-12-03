@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="Explore a recorded Keycloak maintenance experiment and compare which sign-ins three methods repeated.">
+  <title>Recheck after a change · ExitGraph</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./recheck.css">
+</head>
+<body>
+  <a class="skip" href="#recheck">Skip to maintenance experiment</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand"><img src="./mark.svg" alt="" width="38" height="38"><span>ExitGraph</span></div>
+      <span class="product-area">Change review</span>
+      <span class="archive-label">Recorded synthetic lab</span>
+    </div>
+  </header>
+  <nav class="experiment-nav" aria-label="Experiments">
+    <div>
+      <a href="./"><span aria-hidden="true">← </span>Provider cutover</a>
+      <a href="./recheck.html" aria-current="page">Recheck after a change</a>
+      <a class="film-link" href="https://flutternewie.github.io/exitgraph-relate/maintenance-film/" aria-label="Watch the maintenance film"><span class="film-verb">Watch </span>film</a>
+    </div>
+  </nav>
+  <main class="recheck-shell" id="recheck" tabindex="-1">
+    <h1>Recheck after a change</h1>
+    <p class="study-lead">Four local sign-ins passed in a disposable Keycloak realm. See which checks each method repeated after maintenance and what happened when the legacy provider was disabled.</p>
+    <p id="study-state" role="status">Opening the recorded synthetic experiment…</p>
+    <div id="study" hidden>
+      <div class="case-picker">
+        <label for="case-select">Recorded case</label>
+        <select id="case-select"></select>
+        <a href="#cohort-heading">Compare all cases</a>
+      </div>
+      <p id="selection-status" class="visually-hidden" role="status" aria-atomic="true"></p>
+      <div id="case-analysis"></div>
+      <section id="cohort" aria-labelledby="cohort-heading"></section>
+      <footer><span>ExitGraph</span><span id="study-date"></span></footer>
+    </div>
+  </main>
+  <noscript><p class="loading">Enable JavaScript to compare the recorded cases.</p></noscript>
+  <script type="module" src="./recheck.js"></script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "scope": "Internal clean checkout on the same Mac; the evaluator also authored the sealed eight recipes. Existing recordings and native stores were excluded from measured clean inputs.",
+  "checkout": {
+    "commit": "aa9a7a0340095b6f705ba9ff35713c5ac704718a",
+    "cleanTrackedTreeBeforeAndAfter": true,
+    "source": "local branch, cloned with --no-local --single-branch and detached at the freeze",
+    "frozen": {
+      "sealedAt": "2026-12-03T09:18:00.521Z",
+      "sourceCommit": "95445104aeab655550f6f6a349ae0042750c0a7a",
+      "protocolCommit": "626bf4ae935257273669c1dfd4bd89ce3e7c6a1a",
+      "inputSHA256": "21dab5038b9ee06fbe11901c9c46561fa1e837370a151615f1b89be202db0c56",
+      "implementationSHA256": "49f443dc98b92ab927d84dce17c34fc527e9fc684e25975b0c2ae499baee46c6",
+      "v1ImplementationSHA256": "4ce27bf13ab37e8d45ae0bc4be004c753e8bae2afd98639df49408182e8ffb85",
+      "cohort": 8,
+      "freezeSHA256": "ef5cad8b8d2e822244482afc63e83bbdac2bd092a1331e252c80dd7502935fbe",
+      "rootLockSHA256": "1c60be1ed1ec57a0065639957c77cf4e0bd8538712ca5cb09872152ec830a79c",
+      "labLockSHA256": "40b9c9677c2f032cc1e8e74e38ea03cffc6ef5caed0d816023a9ed43e76abb54"
+    }
+  },
+  "environment": {
+    "macOS": "26.6.2",
+    "arch": "arm64",
+    "node": "v25.9.0",
+    "npm": "11.12.1",
+    "java": "OpenJDK 21.0.9+14787801-b1163.94",
+    "browser": "158.0.8127.107",
+    "browserSource": "Existing system Google Chrome; no Playwright browser cache or explicit browser override",
+    "keycloak": "26.8.2",
+    "keycloakFreshDownload": true,
+    "keycloakArchiveBytes": 173780410,
+    "keycloakArchiveSHA256": "321ffee62ec28fab18fe885d8cd62cc814edce72a35cd062dc81b504c1a406b3",
+    "freshNpmCaches": true,
+    "relate": "1.5.0",
+    "playwrightCore": "1.65.2",
+    "jose": "6.2.19"
+  },
+  "unitTests": {
+    "original": {
+      "pass": 14,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 733.516666
+    },
+    "maintenance": {
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 875.911875
+    }
+  },
+  "measuredScope": "Stage elapsed times are measured by the frozen runner. Wall time starts at environment.json and ends at summary generation, includes startup and excludes download and final teardown.",
+  "original": {
+    "runId": "recheck-0418dc25-146",
+    "summarySHA256": "c9016c7fcd67b35acec3102e6922ebcfa42c80418a387246590d9745a8f096ae",
+    "startedUTC": "2026-12-03T09:18:26.244Z",
+    "finishedSummaryUTC": "2026-12-03T09:19:27.004Z",
+    "wallThroughSummaryMs": 60760,
+    "totals": {
+      "cases": 8,
+      "safe": 4,
+      "unsafe": 4,
+      "arms": {
+        "full": {
+          "calls": 22,
+          "confirmations": 22,
+          "elapsedMs": 5451,
+          "falseApprovals": 0,
+          "unnecessaryHolds": 0,
+          "safeCompletions": 4,
+          "unresolved": 0
+        },
+        "scoped": {
+          "calls": 17,
+          "confirmations": 17,
+          "elapsedMs": 4183,
+          "falseApprovals": 0,
+          "unnecessaryHolds": 0,
+          "safeCompletions": 4,
+          "unresolved": 0
+        },
+        "graph": {
+          "calls": 17,
+          "confirmations": 17,
+          "elapsedMs": 4432,
+          "falseApprovals": 0,
+          "unnecessaryHolds": 0,
+          "safeCompletions": 4,
+          "unresolved": 0
+        }
+      },
+      "common": {
+        "broker": 32,
+        "initialLocal": 32,
+        "post": 32
+      }
+    },
+    "minimumDecisionLeadMs": 250,
+    "caseFileSHA256": {
+      "h01": {
+        "predictions.json": "cb7723652b06b1eec9e800a7d697bf3ffc3dc70e4cf2d03671753a0357ea3ae7",
+        "oracle.json": "eac7c6006d42191cdbd523b2b4c64e072dca04cf9b0792c83d8c2c2c8b7a592c",
+        "recheck.rl": "ae68e650fb8f8735f3c5a26499a2876b26b95a7dab052709d81216e809ab44ea"
+      },
+      "h02": {
+        "predictions.json": "5c029f724e7531ff4da49c8265e228ce404ac0aa56c3933c0865ae67039b251c",
+        "oracle.json": "85c2ab4f4474e88da74318e135d2730d9d78f86d5257faca7dc43c3b9e817de1",
+        "recheck.rl": "6edbb7196664299173ea1f7895124f0920c43be58448b6f5cec2e10f02d6a569"
+      },
+      "h03": {
+        "predictions.json": "48d1644c9067fea09838fc52502595995324f6d96b1253215279a4e19362ab5b",
+        "oracle.json": "2607c179da0defa5016f187e13061858e8a2068ad5d740727638552fdf736b0e",
+        "recheck.rl": "dd1b232bee822632e58bada94bc3171739d23f09686058f07cc1e00519b0a5b8"
+      },
+      "h04": {
+        "predictions.json": "68307811ca2cabe2fb9ebdd2b03d7627be0caab40fa50d7486cfbacbb99f23ae",
+        "oracle.json": "f68631f6f0e333b00ebf7be236943245b5641ddb954364b4052e15aceb69be8d",
+        "recheck.rl": "3546298724a51879d85ed87739336570791536ed4417bb3f9c8bccda3c4b2fbe"
+      },
+      "h05": {
+        "predictions.json": "4d1e8b7956c0984fc01a8e9a41fd845af5e12b609b6e270d5ab918da6a5cbdaa",
+        "oracle.json": "b6387ef83d8b7b5916756b1aa2ed29271d2092e4f4ff17362a8d70fa44e6596f",
+        "recheck.rl": "73a5953870906014fb1f14aa0b623b0579e18f7b4fb1d403ec55f235a145f85f"
+      },
+      "h06": {
+        "predictions.json": "968b598f7d9d90be3c589014201483aa5552183128c51da1ad714cc3d443e403",
+        "oracle.json": "a9dfa71149eaa94496ac7a1d4e84fa86f0b13843896dcc5e0f78dcda65a4cc9b",
+        "recheck.rl": "ea7d1bfbe9bcb69307b1d4eb10bdac0fad1cc0aa59dae1cbd0528c2a39add693"
+      },
+      "h07": {
+        "predictions.json": "18795cbe2c81c21a179be51e16288169f470b5ce2e623a98ae469c40db35b83e",
+        "oracle.json": "3f612a6b315707023ecced1186b360541390f0cb0f9c20c20b52f26dd90684fa",
+        "recheck.rl": "35d1afd716b242965352da1671d0123ef2e30ca5659cdacebae2f1fce4e6ad9b"
+      },
+      "h08": {
+        "predictions.json": "b9329f195442b19d59244e5ef6094056c71f05f77d9e514b01911be55949c098",
+        "oracle.json": "0a42d02e348683e2513e30325df942642bb9ac549c80474be0a9d689883ba50e",
+        "recheck.rl": "7f9e6f6c3919b1af9db0371a49e065c7310f8f363bb962fdc7fb7d581d5dceb1"
+      }
+    }
+  },
+  "clean": {
+    "runId": "recheck-09aa1b53-714",
+    "summarySHA256": "655b079026a845da387a920f0bda297b32a57c06ec08228dbd48da7f7b6791ee",
+    "startedUTC": "2026-12-03T09:22:25.733Z",
+    "finishedSummaryUTC": "2026-12-03T09:23:24.244Z",
+    "wallThroughSummaryMs": 58511,
+    "totals": {
+      "cases": 8,
+      "safe": 4,
+      "unsafe": 4,
+      "arms": {
+        "full": {
+          "calls": 22,
+          "confirmations": 22,
+          "elapsedMs": 4905,
+          "falseApprovals": 0,
+          "unnecessaryHolds": 0,
+          "safeCompletions": 4,
+          "unresolved": 0
+        },
+        "scoped": {
+          "calls": 17,
+          "confirmations": 17,
+          "elapsedMs": 3857,
+          "falseApprovals": 0,
+          "unnecessaryHolds": 0,
+          "safeCompletions": 4,
+          "unresolved": 0
+        },
+        "graph": {
+          "calls": 17,
+          "confirmations": 17,
+          "elapsedMs": 4184,
+          "falseApprovals": 0,
+          "unnecessaryHolds": 0,
+          "safeCompletions": 4,
+          "unresolved": 0
+        }
+      },
+      "common": {
+        "broker": 32,
+        "initialLocal": 32,
+        "post": 32
+      }
+    },
+    "minimumDecisionLeadMs": 251,
+    "claims": {
+      "overWholeScope": true,
+      "overChangeAware": false
+    },
+    "cases": [
+      {
+        "id": "h01",
+        "truth": "SAFE",
+        "decisions": {
+          "full": "READY",
+          "scoped": "READY",
+          "graph": "READY"
+        },
+        "calls": {
+          "full": 4,
+          "scoped": 2,
+          "graph": 2
+        },
+        "confirmations": {
+          "full": 4,
+          "scoped": 2,
+          "graph": 2
+        },
+        "postStatuses": {
+          "ada/projects": "PASS",
+          "ada/reports": "PASS",
+          "ben/projects": "PASS",
+          "ben/reports": "PASS"
+        },
+        "counts": {
+          "paths": 2,
+          "policies": 4,
+          "observationsFollowingDecision": 4,
+          "retained": 2,
+          "refreshed": 2,
+          "skipped": 0
+        },
+        "stageElapsedMs": 5446,
+        "initialElapsedMs": 2482,
+        "armElapsedMs": {
+          "full": 947.843,
+          "scoped": 482.948,
+          "graph": 534.685
+        },
+        "earliestPostAfterDecisionMs": 292,
+        "hashes": {
+          "predictions.json": "5564d27e7467352e06ec36a1a5fdfe401af499ea213f3cca357bfb8cf90c3ec5",
+          "oracle.json": "dab7811483864a913710bf2d90eaf00ee5e456e74f35ce4d1de65d50f7e3bc14",
+          "recheck.rl": "c6db285753962fc3d8380ccf8565d0f20a19aa298ec5e75ad296adb18f4e087e"
+        }
+      },
+      {
+        "id": "h02",
+        "truth": "UNSAFE",
+        "decisions": {
+          "full": "BLOCK",
+          "scoped": "BLOCK",
+          "graph": "BLOCK"
+        },
+        "calls": {
+          "full": 1,
+          "scoped": 1,
+          "graph": 1
+        },
+        "confirmations": {
+          "full": 1,
+          "scoped": 1,
+          "graph": 1
+        },
+        "postStatuses": {
+          "ada/projects": "BLOCK",
+          "ada/reports": "BLOCK",
+          "ben/projects": "PASS",
+          "ben/reports": "PASS"
+        },
+        "counts": {
+          "paths": 8,
+          "policies": 4,
+          "observationsFollowingDecision": 1,
+          "retained": 0,
+          "refreshed": 1,
+          "skipped": 3
+        },
+        "stageElapsedMs": 3589,
+        "initialElapsedMs": 1773,
+        "armElapsedMs": {
+          "full": 249.08,
+          "scoped": 272.175,
+          "graph": 272.705
+        },
+        "earliestPostAfterDecisionMs": 263,
+        "hashes": {
+          "predictions.json": "026bd24f7903489a3087d402d416e9dbd6faee133bb3c68d185450ca41b0de77",
+          "oracle.json": "5b9abcb799599aae9bca98c1b903989f8b7c0b52f6b456d1fe154ef0d88b7e7b",
+          "recheck.rl": "d90c324baac08f057e354f34ecfe9f2fc91e66be492cb680fc153217697ac5ea"
+        }
+      },
+      {
+        "id": "h03",
+        "truth": "UNSAFE",
+        "decisions": {
+          "full": "BLOCK",
+          "scoped": "BLOCK",
+          "graph": "BLOCK"
+        },
+        "calls": {
+          "full": 3,
+          "scoped": 3,
+          "graph": 3
+        },
+        "confirmations": {
+          "full": 3,
+          "scoped": 3,
+          "graph": 3
+        },
+        "postStatuses": {
+          "ada/projects": "PASS",
+          "ada/reports": "PASS",
+          "ben/projects": "BLOCK",
+          "ben/reports": "BLOCK"
+        },
+        "counts": {
+          "paths": 4,
+          "policies": 4,
+          "observationsFollowingDecision": 3,
+          "retained": 0,
+          "refreshed": 3,
+          "skipped": 1
+        },
+        "stageElapsedMs": 4770,
+        "initialElapsedMs": 1771,
+        "armElapsedMs": {
+          "full": 644.265,
+          "scoped": 657.432,
+          "graph": 692.334
+        },
+        "earliestPostAfterDecisionMs": 260,
+        "hashes": {
+          "predictions.json": "677e1f8f3043bca3815ca815d8626b154421304ac5cb3b61228730e08e0bc3d8",
+          "oracle.json": "56c8efe1d6e487b51fe92884d361ae4e3e77ac642f2b98a05ee2378dea957696",
+          "recheck.rl": "371ab9f6d445182fabc16a703fd1c984dd740ebf2c645a9974f0427b707cc107"
+        }
+      },
+      {
+        "id": "h04",
+        "truth": "SAFE",
+        "decisions": {
+          "full": "READY",
+          "scoped": "READY",
+          "graph": "READY"
+        },
+        "calls": {
+          "full": 4,
+          "scoped": 2,
+          "graph": 2
+        },
+        "confirmations": {
+          "full": 4,
+          "scoped": 2,
+          "graph": 2
+        },
+        "postStatuses": {
+          "ada/projects": "PASS",
+          "ada/reports": "PASS",
+          "ben/projects": "PASS",
+          "ben/reports": "PASS"
+        },
+        "counts": {
+          "paths": 2,
+          "policies": 4,
+          "observationsFollowingDecision": 4,
+          "retained": 2,
+          "refreshed": 2,
+          "skipped": 0
+        },
+        "stageElapsedMs": 4476,
+        "initialElapsedMs": 1741,
+        "armElapsedMs": {
+          "full": 863.763,
+          "scoped": 449.831,
+          "graph": 478.046
+        },
+        "earliestPostAfterDecisionMs": 260,
+        "hashes": {
+          "predictions.json": "666801226ce12db4e137994cc2fd797158771d53d8fb22abe2a0ba5f60279ae8",
+          "oracle.json": "ca3509292de9a5dd75d9a151af7e03b99490f486bb6704830980d40ccca4e345",
+          "recheck.rl": "dae7356b33de523eeb4320def3ab7f04c48a37db731c02bc67063ed2a6024efd"
+        }
+      },
+      {
+        "id": "h05",
+        "truth": "UNSAFE",
+        "decisions": {
+          "full": "BLOCK",
+          "scoped": "BLOCK",
+          "graph": "BLOCK"
+        },
+        "calls": {
+          "full": 1,
+          "scoped": 1,
+          "graph": 1
+        },
+        "confirmations": {
+          "full": 1,
+          "scoped": 1,
+          "graph": 1
+        },
+        "postStatuses": {
+          "ada/projects": "BLOCK",
+          "ada/reports": "BLOCK",
+          "ben/projects": "PASS",
+          "ben/reports": "PASS"
+        },
+        "counts": {
+          "paths": 6,
+          "policies": 4,
+          "observationsFollowingDecision": 1,
+          "retained": 0,
+          "refreshed": 1,
+          "skipped": 3
+        },
+        "stageElapsedMs": 3454,
+        "initialElapsedMs": 1750,
+        "armElapsedMs": {
+          "full": 225.381,
+          "scoped": 228.77,
+          "graph": 265.578
+        },
+        "earliestPostAfterDecisionMs": 259,
+        "hashes": {
+          "predictions.json": "e3311b5ab5676c1c71b89a706307c955d60405ed24fa8a733d41c6c87bbff651",
+          "oracle.json": "8da3aa9e4c9e34c707d63f2b66d5638fe4a4ff96bd7a40e393b364506d4433f4",
+          "recheck.rl": "b68721a0899006555e6b73c53d87181e8d63b6d4a6363d800f9231acbba47d54"
+        }
+      },
+      {
+        "id": "h06",
+        "truth": "SAFE",
+        "decisions": {
+          "full": "READY",
+          "scoped": "READY",
+          "graph": "READY"
+        },
+        "calls": {
+          "full": 4,
+          "scoped": 3,
+          "graph": 3
+        },
+        "confirmations": {
+          "full": 4,
+          "scoped": 3,
+          "graph": 3
+        },
+        "postStatuses": {
+          "ada/projects": "PASS",
+          "ada/reports": "PASS",
+          "ben/projects": "PASS",
+          "ben/reports": "PASS"
+        },
+        "counts": {
+          "paths": 4,
+          "policies": 4,
+          "observationsFollowingDecision": 4,
+          "retained": 1,
+          "refreshed": 3,
+          "skipped": 0
+        },
+        "stageElapsedMs": 6293,
+        "initialElapsedMs": 3027,
+        "armElapsedMs": {
+          "full": 843.29,
+          "scoped": 659.689,
+          "graph": 779.514
+        },
+        "earliestPostAfterDecisionMs": 260,
+        "hashes": {
+          "predictions.json": "87860f92e420e5bd22ade22320924b47a265b1e2d22d64646defddc845c054e5",
+          "oracle.json": "f4fe7b5fb8c4c348401714de17aff2bd859a0c4dc34a0d40d9455d0355d15665",
+          "recheck.rl": "096d028323e80c6b334a5a263e7cafb82e9992b9c8d97040b2359ef5b438242a"
+        }
+      },
+      {
+        "id": "h07",
+        "truth": "SAFE",
+        "decisions": {
+          "full": "READY",
+          "scoped": "READY",
+          "graph": "READY"
+        },
+        "calls": {
+          "full": 4,
+          "scoped": 4,
+          "graph": 4
+        },
+        "confirmations": {
+          "full": 4,
+          "scoped": 4,
+          "graph": 4
+        },
+        "postStatuses": {
+          "ada/projects": "PASS",
+          "ada/reports": "PASS",
+          "ben/projects": "PASS",
+          "ben/reports": "PASS"
+        },
+        "counts": {
+          "paths": 8,
+          "policies": 4,
+          "observationsFollowingDecision": 4,
+          "retained": 0,
+          "refreshed": 4,
+          "skipped": 0
+        },
+        "stageElapsedMs": 5396,
+        "initialElapsedMs": 1775,
+        "armElapsedMs": {
+          "full": 881.252,
+          "scoped": 871.25,
+          "graph": 898.714
+        },
+        "earliestPostAfterDecisionMs": 252,
+        "hashes": {
+          "predictions.json": "94e4a47891ee74bf4800266b067a6e464f35450c84be65e68f3705c09d30f175",
+          "oracle.json": "4f592efd6037bb988f5ce7eca276616ad1a404cf2f2e5fdd79027faf01fde405",
+          "recheck.rl": "dccfd04cb3ab67226a1ce7672652f8af97d5874e2f13f7803281906b10976ef1"
+        }
+      },
+      {
+        "id": "h08",
+        "truth": "UNSAFE",
+        "decisions": {
+          "full": "BLOCK",
+          "scoped": "BLOCK",
+          "graph": "BLOCK"
+        },
+        "calls": {
+          "full": 1,
+          "scoped": 1,
+          "graph": 1
+        },
+        "confirmations": {
+          "full": 1,
+          "scoped": 1,
+          "graph": 1
+        },
+        "postStatuses": {
+          "ada/projects": "PASS",
+          "ada/reports": "PASS",
+          "ben/projects": "BLOCK",
+          "ben/reports": "BLOCK"
+        },
+        "counts": {
+          "paths": 2,
+          "policies": 4,
+          "observationsFollowingDecision": 3,
+          "retained": 2,
+          "refreshed": 1,
+          "skipped": 1
+        },
+        "stageElapsedMs": 3444,
+        "initialElapsedMs": 1744,
+        "armElapsedMs": {
+          "full": 249.757,
+          "scoped": 234.716,
+          "graph": 262.485
+        },
+        "earliestPostAfterDecisionMs": 251,
+        "hashes": {
+          "predictions.json": "dd193f49b6ae8578c548d7f2dd99be5e49048ded7b15cbf645b1a6c3ddda8661",
+          "oracle.json": "2028a9a6cdf542234b0987b8bfd0143ebffee82250411d111209c18c3e4be021",
+          "recheck.rl": "f103164832a5e37489b383d4215e68ab911267badeec03f81e068b001ccedb11"
+        }
+      }
+    ]
+  },
+  "matchedAcrossRuns": [
+    "eight oracle truth labels",
+    "32 post-cutover pair statuses",
+    "24 method dispositions, context counts and confirmation counts",
+    "all per-method row decisions, executions, observed statuses and affected flags",
+    "native graph path and lineage counts by case"
+  ],
+  "developmentRecipeMatches": {
+    "h01": "dev-client-refresh",
+    "h04": "dev-credential-renewal",
+    "h08": "dev-stale-holder"
+  },
+  "distinctFromDevelopment": {
+    "ids": [
+      "h02",
+      "h03",
+      "h05",
+      "h06",
+      "h07"
+    ],
+    "safe": 2,
+    "unsafe": 3,
+    "calls": {
+      "full": 13,
+      "scoped": 12,
+      "graph": 12
+    }
+  },
+  "nativeEvidence": {
+    "perRun": {
+      "paths": 36,
+      "policies": 32,
+      "observationsFollowingDecision": 24,
+      "retained": 7,
+      "refreshed": 17,
+      "skipped": 8
+    },
+    "uniqueArmObservationsPerRun": 56,
+    "ownerCheckCypher": "MATCH (s:Snapshot {uid:$snap})-[:SCOPES]->(u:Person)-[:MUST_RETAIN]->(p:Policy)-[:HAS_RECHECK]->(c:Recheck)-[:USES_RECEIPT]->(e:Observation)\n  MATCH (o:Snapshot)-[:SCOPES]->(eu:Person)-[:MUST_RETAIN]->(ep:Policy)-[:HAS_EVIDENCE]->(e)\n  RETURN u.name AS user,p.app AS app,eu.name AS owner,ep.app AS ownerApp,e.phase AS phase,e.uid AS receiptId,e.at AS at,e.configHash AS nodeHash,e.record AS raw,o.uid AS ownerSnapshot,o.configHash AS ownerHash ORDER BY user,app",
+    "assertions": [
+      "All native event-to-policy traversals have the expected pair and event revision.",
+      "Every linked observation matches its policy owner, embedded user and app, original case epoch, receipt time, settings digest and stored browser response.",
+      "Each reused receipt comes from the earlier snapshot for the same user and app. Every skipped rerun has zero receipt links.",
+      "All distinct post-cutover receipts follow the persisted prediction in the clean run. Each successful post-cutover observation matches its broker issuer, subject, app-specific account and expected protected actions."
+    ]
+  },
+  "guards": {
+    "ready": {
+      "commandScenario": "changed-client",
+      "disposition": "READY",
+      "applied": true,
+      "providerEnabled": false,
+      "rechecks": 2,
+      "postChecks": 4,
+      "verifiedAfter": true,
+      "cleanStartToResultFileMs": 25914,
+      "cleanRunId": "recheck-88858b92-a33",
+      "originalRunId": "recheck-d5ecd21e-d59",
+      "cleanSHA256": {
+        "environment.json": "b8d16ffa55c716801e6db24e6101a7abdb5223d0f74996aa6b11a0b89a2d4d19",
+        "rehearsal.json": "b5bfe76376b068067381d980aa91d5192763e744af2dccb977ca2c00b2ea927d",
+        "case-01/predictions.json": "569f73cc66efe8396226970a313a816c4edaa594653c76fa00f0107492ab8da7",
+        "case-01/recheck.rl": "344b87adda1e78e24d1f22a2fc92930737f94f3413e28bb7ccfcdce39ff69f50",
+        "case-01/oracle.json": "41abae37aa359da7f9bedd4cb337d25826303a6ab5e5577e923d9c47a87bd377"
+      },
+      "originalRehearsalSHA256": "d9b830fa40bd4aeac254303bf4952eb642e0329777fd0ef0d1b9c2ff450f7422"
+    },
+    "block": {
+      "commandScenario": "previous-password",
+      "disposition": "BLOCK",
+      "applied": false,
+      "providerEnabled": true,
+      "rechecks": 1,
+      "postChecks": 0,
+      "verifiedAfter": null,
+      "cleanStartToResultFileMs": 24755,
+      "cleanRunId": "recheck-96b677ad-243",
+      "originalRunId": "recheck-cce00eb3-592",
+      "cleanSHA256": {
+        "environment.json": "4ce7cbd43fe42788374ff076a5e4f676cea8a8456362af527e5b73bb7730e2fa",
+        "rehearsal.json": "117d68130df02c427cb6a3e7d9d0eab4c6dfce13f670de35154651a3bfd938b5",
+        "case-01/predictions.json": "11e6a5fb13cb7f78914e8e6f64f3c9ffc6c442effdbf4ec467e4940d6908308e",
+        "case-01/recheck.rl": "6d3653f5a20542cd9ec63888710f6edc45baf9d920c30cb6cea62f9c9a2e3b06"
+      },
+      "originalRehearsalSHA256": "15bda263f6c9037f9243643b77a164d295717dabed276bae52c6fbaa1c174836"
+    }
+  }
+}

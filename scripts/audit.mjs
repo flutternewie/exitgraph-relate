@@ -25,7 +25,7 @@ function walk(path){
   return readdirSync(path).flatMap(f=>{const p=join(path,f);return statSync(p).isDirectory()?walk(p):[p];});
 }
 const ledger=[];
-for(const path of walk(join(root,'evaluation/runs')).concat(walk(join(root,'evidence')))){
+for(const path of [...walk(join(root,'evaluation/runs')),...walk(join(root,'evaluation/recheck/runs')),...walk(join(root,'evidence'))]){
   const file=relative(root,path);
   if(file==='evaluation/runs/release-audit.json')continue;
   if(file.endsWith('.json'))scan(JSON.parse(readFileSync(path,'utf8')),file);
@@ -40,6 +40,10 @@ for(const path of walk(join(root,'evaluation/runs')).concat(walk(join(root,'evid
   ledger.push({file,sha256:sum(path),sources:facts.length,mismatches,status:history?'development archive':'reviewed'});
 }
 scan(JSON.parse(readFileSync(join(root,'web/dist/report.json'))),'web/dist/report.json');
+scan(JSON.parse(readFileSync(join(root,'web/dist/recheck-data.json'))),'web/dist/recheck-data.json');
+scan(JSON.parse(readFileSync(join(root,'web/dist/recheck-graph.json'))),'web/dist/recheck-graph.json');
+scan(JSON.parse(readFileSync(join(root,'evaluation/recheck/clean.json'))),'evaluation/recheck/clean.json');
+if(sum(join(root,'web/dist/recheck-data.json'))!==sum(join(root,'evaluation/recheck/runs/first/summary.json')))findings.push('Public maintenance report and first result differ');
 if(sum(join(root,'evidence/exitgraph.rl'))!==sum(join(root,'evaluation/runs/demo/exitgraph.rl')))findings.push('Public graph and release demo differ');
 if(sum(join(root,'web/dist/report.json'))!==sum(join(root,'evaluation/runs/demo/report.json')))findings.push('Public report and release demo differ');
 console.log(JSON.stringify({ok:findings.length===0,findings:[...new Set(findings)],graphs:ledger},null,2));

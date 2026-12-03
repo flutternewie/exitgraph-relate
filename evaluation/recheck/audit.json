@@ -1,0 +1,223 @@
+{
+  "ok": true,
+  "findings": [],
+  "graphs": [
+    {
+      "file": "evaluation/runs/demo/exitgraph.rl",
+      "sha256": "837202237400c86d5711067a2346dfe7e5d058d9477677a3704bdde64eaf7871",
+      "sources": 152,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-01/case.rl",
+      "sha256": "d06b5fd1c922ac76241a1c4898cccb50b0b5198ea5c828146dd3bd081b1c154e",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-02/case.rl",
+      "sha256": "26e7ad9662bb286fd57db3e226885f667c85330c3974775e60b6cc7933df9201",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-03/case.rl",
+      "sha256": "976371ef5f118de9809879e53cdde015aa9a785b06a96a32f55d004879ac48aa",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-04/case.rl",
+      "sha256": "293183ec264ef1169abe60a826c14e027e6e6de11dc7508a11cc14adce322c7d",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-first/case-05/case.rl",
+      "sha256": "49ca431404c2a7245c21089c40a5683af10d7345217afea443daed1fe742b97c",
+      "sources": 62,
+      "mismatches": 4,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-01/case.rl",
+      "sha256": "13cb3f2b6011d4acdd0b62156b67794bbac07d364195e79a6036088ca166fc3e",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-02/case.rl",
+      "sha256": "24d5342d5c7ad578be492fdf451adc46bd9671e57c342d72cdd6d6708e735af8",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-03/case.rl",
+      "sha256": "7a9a07c60d0bd5cd999f4f60e26c0e08809ebbef810c437a8ea55bdd1d0a3094",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-04/case.rl",
+      "sha256": "863d76418ed98940a475c77f0c1acad2840ec1c3600057a045a2fd7e4a24560d",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/development-regression/case-05/case.rl",
+      "sha256": "fcbbdea89b887e90b416f40b18ecb75b5270a1529e9bdf1f06fb0ebdec51e9fa",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-01/case.rl",
+      "sha256": "2b45bafa8494406bdce1a2a192f51d850614a5ea0b1f6699d42d384010c70acd",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-02/case.rl",
+      "sha256": "05556c239a8e551ae4b4c54314abf1dab42a89fe880eafcd7e3e75ea8ad4c3a0",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-03/case.rl",
+      "sha256": "12f652413bbbb71b36e7c8d64c47ca404e722fa6b94ffd5c408bd37fbe6b637f",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-04/case.rl",
+      "sha256": "b7cc65274bfc985734e7fd9abbd9f415b7c025b4af1f21ef4086d6f69d862477",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/holdout-first/case-05/case.rl",
+      "sha256": "2d52c05bfd16e9267a3e12d2aa9a5414c14f517e92ec1ab7a096c960fd4d045b",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/runs/pre-review-demo/exitgraph.rl",
+      "sha256": "0e9133bbe72b152cb83dfaf899ae3d6e637e4f93028fb9be114a67b1c68ca291",
+      "sources": 120,
+      "mismatches": 8,
+      "status": "development archive"
+    },
+    {
+      "file": "evaluation/recheck/runs/development/case-01/recheck.rl",
+      "sha256": "dfad7121036670e7fd57ac2d45cac4cd81319af0945140eb192fa2e5f983b419",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/development/case-02/recheck.rl",
+      "sha256": "0f66add08356814d330e0f38f446422b0781f73b1b59557ac06d71ad6a9a3fa6",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/development/case-03/recheck.rl",
+      "sha256": "365dc587d819b82268e364579eb68ca3d551e63e37251b52d8c886ea26f7d5ab",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/first/case-01/recheck.rl",
+      "sha256": "ae68e650fb8f8735f3c5a26499a2876b26b95a7dab052709d81216e809ab44ea",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/first/case-02/recheck.rl",
+      "sha256": "6edbb7196664299173ea1f7895124f0920c43be58448b6f5cec2e10f02d6a569",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/first/case-03/recheck.rl",
+      "sha256": "dd1b232bee822632e58bada94bc3171739d23f09686058f07cc1e00519b0a5b8",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/first/case-04/recheck.rl",
+      "sha256": "3546298724a51879d85ed87739336570791536ed4417bb3f9c8bccda3c4b2fbe",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/first/case-05/recheck.rl",
+      "sha256": "73a5953870906014fb1f14aa0b623b0579e18f7b4fb1d403ec55f235a145f85f",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/first/case-06/recheck.rl",
+      "sha256": "ea7d1bfbe9bcb69307b1d4eb10bdac0fad1cc0aa59dae1cbd0528c2a39add693",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/first/case-07/recheck.rl",
+      "sha256": "35d1afd716b242965352da1671d0123ef2e30ca5659cdacebae2f1fce4e6ad9b",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/first/case-08/recheck.rl",
+      "sha256": "7f9e6f6c3919b1af9db0371a49e065c7310f8f363bb962fdc7fb7d581d5dceb1",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/guarded-change/case-01/recheck.rl",
+      "sha256": "5ff9bcc627aef2dfe1494e9f4a9ced4d643372460f835d08c448c385b10beda5",
+      "sources": 114,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evaluation/recheck/runs/guarded-hold/case-01/recheck.rl",
+      "sha256": "df4f3e793cdd1a0498c9bf123afea554a5a80d83d98a367ed81edec4b8b47985",
+      "sources": 76,
+      "mismatches": 0,
+      "status": "reviewed"
+    },
+    {
+      "file": "evidence/exitgraph.rl",
+      "sha256": "837202237400c86d5711067a2346dfe7e5d058d9477677a3704bdde64eaf7871",
+      "sources": 152,
+      "mismatches": 0,
+      "status": "reviewed"
+    }
+  ]
+}

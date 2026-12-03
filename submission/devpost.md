@@ -2,9 +2,11 @@
 
 **Tagline.** Before retiring a login provider, verify that each person keeps the same app account, the actions they need and the restrictions they had.
 
-**Repository and setup.** [Source and judge instructions](https://github.com/flutternewie/exitgraph-relate)  
-**Working demo.** [Interactive evidence viewer](https://flutternewie.github.io/exitgraph-relate/)  
-**Demo video.** [Watch the 95-second English demonstration](https://flutternewie.github.io/exitgraph-relate/film/)
+**Repository and setup.** [Source and judge instructions](https://github.com/flutternewie/exitgraph-relate)
+
+**Working demo.** [Follow two overlapping changes](https://flutternewie.github.io/exitgraph-relate/recheck.html?case=h06) · [Run the actual Cypher](https://flutternewie.github.io/exitgraph-relate/query.html?case=h06) · [First provider cutover](https://flutternewie.github.io/exitgraph-relate/)
+
+**Demo video.** [Watch the 108-second English demonstration](https://flutternewie.github.io/exitgraph-relate/maintenance-film/)
 
 ## What inspired us
 
@@ -14,13 +16,19 @@ When Planapple lost its Twitter sign-in method, customers who already had a loca
 
 Open the recorded legacy-provider cutover and follow Ada through Projects and Reports. In our first rehearsal her open session could approve the Atlas project, but fresh sign-ins failed in both apps. ExitGraph caught her missing replacement before the switch. Once her local password was enrolled, four fresh sign-ins verified the original accounts, resources and actions. The application servers still rejected every forbidden action. The local launcher runs this whole experiment in a new disposable environment.
 
+If something changes between rehearsal and cutover, the operator can see exactly who must sign in again. In one case the Projects client changed and Ben received a new password. Three checks covered both changes. Ada’s Reports receipt retained its original timestamp. In a separate guarded run, Ben still held his previous password and the legacy provider stayed enabled.
+
 ## How we built it
 
 We use official Keycloak Admin REST reads to collect the switch, federation links, credential metadata, effective roles and active authentication settings. The applications provide their own account maps and business policies. Relate’s native Node client writes these facts, their sources, and later browser observations into a portable single-file database. Cypher follows the retiring provider back to affected people, joins them to their app accounts and policies, and orders pending checks. A deterministic evaluator uses the query results to decide whether the change is eligible. The actual change is guarded by a second settings read.
 
 The two business apps implement signed OIDC code flow with PKCE, server-side accounts, and SQLite-backed project/report operations. A new Chromium context per person and app signs in and calls protected endpoints. We validate both successful work and explicit role denials. The TypeScript viewer exposes the graph path, real query, sources, receipts, and change sequence. Judges can open a real saved graph offline or rerun the laboratory.
 
+Maintenance events in the persistent Relate file point to the changed person, app or realm. Cypher follows those edges back to the exact business checks. Each check links to the original or fresh authentication observation it uses. The public inspector also runs those two queries locally using Relate WebAssembly and checks the results against the native case file.
+
 ## What the experiments showed
+
+In a prospectively frozen maintenance study, all three methods approved four safe changes and blocked four unsafe ones. Whole-scope rechecking opened 22 new preflight browser contexts. A change-aware table and ExitGraph each opened 17. Three of the eight sealed recipes also appeared in development. The five new sequences used 13, 12 and 12 checks respectively. A fresh installation on the same Mac reproduced every decision and count. The graph’s demonstrated contribution is an inspectable path from the changed setting to its actual receipt. We have yet to measure an efficiency advantage over a well-maintained table or an outside operator’s time. [Maintenance measurements and native evidence](https://github.com/flutternewie/exitgraph-relate/blob/main/evaluation/recheck/results.md)
 
 The independent operator-case holdout had five dangerous configurations. ExitGraph and a conventional documented checklist both blocked all five from identical inputs. Twenty shared broker baselines and twenty real post-change checks determined ground truth. The additional preflight login count tied at zero. The held-out set contained no safe configuration, so it cannot establish the safe-change completion rate. Both methods completed a safe development case, and a clean installation independently reproduced the failed rehearsal and repaired cutover. No human time-savings claim is made. [First measurements and limitations](https://github.com/flutternewie/exitgraph-relate/blob/main/evaluation/results.md)
 

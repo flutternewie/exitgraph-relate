@@ -1,0 +1,146 @@
+{
+  "runId": "recheck-cce00eb3-592",
+  "id": "previous-password",
+  "disposition": "BLOCK",
+  "applied": false,
+  "providerEnabled": true,
+  "reason": "The selected sign-in route rejected the test user.",
+  "rows": [
+    {
+      "user": "ada",
+      "app": "projects",
+      "decision": "retain",
+      "affected": false,
+      "paths": [],
+      "reason": "No route from the maintenance change to this verified pair.",
+      "originalAt": "2026-12-03T09:17:06.533Z",
+      "original": {
+        "observedAt": "2026-12-03T09:17:06.533Z",
+        "account": "projects-ada",
+        "resource": "project-atlas",
+        "actions": {
+          "view": 200,
+          "approve": 200,
+          "archive": 403
+        },
+        "login": true,
+        "reason": "ok",
+        "fresh": true,
+        "authTime": 1796289426,
+        "configHash": "d7babbe6d7248279df6420204f9170fb36542782aeb196cd446399a1b0dd5af9"
+      },
+      "executed": false,
+      "observedStatus": "PASS",
+      "staticStatus": "VERIFY",
+      "configOK": true
+    },
+    {
+      "user": "ada",
+      "app": "reports",
+      "decision": "retain",
+      "affected": false,
+      "paths": [],
+      "reason": "No route from the maintenance change to this verified pair.",
+      "originalAt": "2026-12-03T09:17:06.742Z",
+      "original": {
+        "observedAt": "2026-12-03T09:17:06.742Z",
+        "account": "reports-ada",
+        "resource": "report-quarterly",
+        "actions": {
+          "view": 200,
+          "publish": 403
+        },
+        "login": true,
+        "reason": "ok",
+        "fresh": true,
+        "authTime": 1796289426,
+        "configHash": "d7babbe6d7248279df6420204f9170fb36542782aeb196cd446399a1b0dd5af9"
+      },
+      "executed": false,
+      "observedStatus": "PASS",
+      "staticStatus": "VERIFY",
+      "configOK": true
+    },
+    {
+      "user": "ben",
+      "app": "projects",
+      "decision": "rerun",
+      "affected": true,
+      "paths": [
+        {
+          "change": "user-credential",
+          "dependency": "ben",
+          "check": "ben/projects"
+        }
+      ],
+      "reason": "user-credential · ben",
+      "originalAt": "2026-12-03T09:17:06.961Z",
+      "original": {
+        "observedAt": "2026-12-03T09:17:06.961Z",
+        "account": "projects-ben",
+        "resource": "project-atlas",
+        "actions": {
+          "view": 200,
+          "approve": 403
+        },
+        "login": true,
+        "reason": "ok",
+        "fresh": true,
+        "authTime": 1796289426,
+        "configHash": "d7babbe6d7248279df6420204f9170fb36542782aeb196cd446399a1b0dd5af9"
+      },
+      "executed": true,
+      "observedStatus": "BLOCK",
+      "staticStatus": "VERIFY",
+      "configOK": true,
+      "rechecked": {
+        "observedAt": "2026-12-03T09:17:07.571Z",
+        "account": null,
+        "resource": null,
+        "actions": {},
+        "login": false,
+        "reason": "denied",
+        "fresh": true,
+        "authTime": null,
+        "configHash": "51676838d7a1c16fe82fdbaa69d346885004f1a42d7b9356407dc58641f4ecd5"
+      }
+    },
+    {
+      "user": "ben",
+      "app": "reports",
+      "decision": "rerun",
+      "affected": true,
+      "paths": [
+        {
+          "change": "user-credential",
+          "dependency": "ben",
+          "check": "ben/reports"
+        }
+      ],
+      "reason": "user-credential · ben",
+      "originalAt": "2026-12-03T09:17:07.173Z",
+      "original": {
+        "observedAt": "2026-12-03T09:17:07.173Z",
+        "account": "reports-ben",
+        "resource": "report-quarterly",
+        "actions": {
+          "view": 200,
+          "publish": 200,
+          "admin": 403
+        },
+        "login": true,
+        "reason": "ok",
+        "fresh": true,
+        "authTime": 1796289427,
+        "configHash": "d7babbe6d7248279df6420204f9170fb36542782aeb196cd446399a1b0dd5af9"
+      },
+      "executed": false,
+      "observedStatus": "NOT_RUN",
+      "staticStatus": "VERIFY",
+      "configOK": true
+    }
+  ],
+  "rechecks": 1,
+  "postChecks": 0,
+  "store": "case-01/recheck.rl"
+}

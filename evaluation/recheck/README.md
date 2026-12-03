@@ -28,6 +28,16 @@ node recheck/run.mjs heldout local-runs/maintenance-replication
 
 The inspector opens the selected native database read-only in a new process. The first command traverses `MaintenanceEvent → changed object ← Policy`. The second follows each recheck decision to the actual observation it uses. A retained receipt belongs to the earlier snapshot. An affected check skipped after another pair already blocked has no observation. Each case has its own database.
 
+The browser inspector runs the two queries in a dedicated worker using the official Relate WebAssembly engine. Its input contains nodes and edges exported from each native file with only the fields required for these queries. For each case and query the browser compares its ordered result with a SHA-256 recorded directly from the native database. Open `query.html` in the replay server or use the hosted page. [Browser query](https://flutternewie.github.io/exitgraph-relate/query.html?case=h06) · [Published results](results.md) · [Official browser API](https://relatedb.ai/docs/guides/embed/browser/)
+
+To rebuild the prebuilt viewer, install the root dependencies above, then run these commands. The build exports the archived databases again and copies the pinned engine and its license notices beside the worker.
+
+```sh
+npm ci --prefix web
+npm run build --prefix web
+npm run replay
+```
+
 The evaluation runner verifies the implementation and case hashes, gives three methods the same facts and browser capability, and persists their independent decisions. After that, the evaluation fixture disables the provider even for predicted failures to establish ground truth in four new browsers. The guarded command above stops on a failed or unresolved preflight. Read the exact comparison conditions in the [prospective protocol](protocol.md). Previous first-time cutover results are in the [original evaluation](../results.md).
 
 Reuse requires a single uninterrupted, exclusively owned laboratory session, a complete change journal, matching supported source projections, and positive evidence younger than 15 minutes. These assumptions restrict reuse to this rehearsal. A real operator has yet to validate the workflow against an independently managed staging service.

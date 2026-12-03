@@ -6,7 +6,9 @@ The recorded rehearsal starts with Ada approving a project through the existing 
 
 [Open the public replay](https://flutternewie.github.io/exitgraph-relate/) · [Watch the 95-second film](https://flutternewie.github.io/exitgraph-relate/film/) · [Read the evidence](evaluation/results.md)
 
-**Something changed after the rehearsal. Who needs to sign in again?** The maintenance viewer lets you follow a changed credential, OIDC client, or realm setting to the affected person and app. Open a retained receipt to see its original observation time. Select the post-change column to see what actually happened after disabling the provider. [Explore the maintenance cases](https://flutternewie.github.io/exitgraph-relate/recheck.html) · [Reproduce the comparison](evaluation/recheck/README.md)
+**Something changed after the rehearsal. Who needs to sign in again?** The maintenance viewer lets you follow a changed credential, OIDC client, or realm setting to the affected person and app. Select a person and app, then open **Inspect browser evidence** to see the original and post-change observations. Run the actual Cypher in your browser and compare the result with the native case file. [Explore the maintenance cases](https://flutternewie.github.io/exitgraph-relate/recheck.html) · [Run a query](https://flutternewie.github.io/exitgraph-relate/query.html?case=h06) · [Reproduce the comparison](evaluation/recheck/README.md)
+
+Across the eight sealed maintenance cases, the full runbook needed 22 new preflight sign-ins, the change-aware table 17 and ExitGraph 17. All three blocked four unsafe changes and approved four safe ones. Three scenarios repeated development recipes. The counts for the five new combinations were 13, 12 and 12. [Watch the 108-second maintenance film](https://flutternewie.github.io/exitgraph-relate/maintenance-film/) · [Read the measurements and limitations](evaluation/recheck/results.md) · [Independent clean reproduction](evaluation/recheck/independent.md)
 
 ## Try the saved run
 

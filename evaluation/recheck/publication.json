@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-03T09:41:56.336Z",
+  "pagesCommit": "cfbb71a0b992c0f7702d948f615d55fc555c1e0e",
+  "publicHomepage": "https://flutternewie.github.io/exitgraph-relate/",
+  "caseUrl": "https://flutternewie.github.io/exitgraph-relate/recheck.html?case=h06",
+  "queryUrl": "https://flutternewie.github.io/exitgraph-relate/query.html?case=h06",
+  "filmUrl": "https://flutternewie.github.io/exitgraph-relate/maintenance-film/",
+  "authenticated": false,
+  "checkedCase": "h06",
+  "dependencyRows": 4,
+  "receiptRows": 4,
+  "retainedPair": "ada/reports",
+  "matchingNativeBrowserResults": true,
+  "verifiedRemoteBytes": {
+    "recheck-data.json": {
+      "sha256": "c9016c7fcd67b35acec3102e6922ebcfa42c80418a387246590d9745a8f096ae",
+      "bytes": 65611
+    },
+    "recheck-graph.json": {
+      "sha256": "93bfbd4a164312515c22d79f548f3b5d47ce59fb5d2e3d8b2bb5cf8dddb329d8",
+      "bytes": 55883
+    },
+    "engine/relate_bg.wasm": {
+      "sha256": "2d09fe9dc67edec690f84bd8feb097b25ffeb94eb9fd92074f7df4e7a551e5ac",
+      "bytes": 7337548
+    },
+    "maintenance-film/exitgraph-maintenance.mp4": {
+      "sha256": "04af4be157bb390ab774436e96e2c0678d418ff0548714caab4800cd36b89a24",
+      "bytes": 9954598
+    },
+    "maintenance-film/english.srt": {
+      "sha256": "aaa8694b9f4c43550adce7ff9011877bd01f13c671e53ad1c6c68d9f6df1f80e",
+      "bytes": 1966
+    },
+    "report.json": {
+      "sha256": "e44a94119e0613cb93af30c86410650abb46feaa7be05ea1eb0d6b719186c6ec",
+      "bytes": 289504
+    }
+  },
+  "film": {
+    "seconds": 107.56,
+    "width": 1280,
+    "height": 720,
+    "captions": 1,
+    "cues": 13
+  },
+  "pageErrors": []
+}
