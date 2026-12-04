@@ -2,7 +2,7 @@
 
 Ada can still approve a project in her open browser after her old login provider is turned off. When she opens a fresh browser, she cannot sign in. ExitGraph lets a Keycloak operator catch that failure before cutover, verify a replacement, and trace any later configuration change to the business actions that need another check.
 
-[Watch the 79-second English demonstration](https://flutternewie.github.io/exitgraph-relate/demo/) · [Run its Relate query](https://flutternewie.github.io/exitgraph-relate/query.html?case=h06) · [Inspect the case receipts](https://flutternewie.github.io/exitgraph-relate/recheck.html?case=h06)
+[Watch the 79-second English demonstration](https://flutternewie.github.io/exitgraph-relate/demo/) · [Run its Relate query](https://flutternewie.github.io/exitgraph-relate/query.html?case=h06) · [Inspect the case receipts](https://flutternewie.github.io/exitgraph-relate/recheck.html?case=h06) · [Devpost entry](https://devpost.com/software/exitgraph)
 
 In the film’s maintenance case, the Projects app changes and Ben receives a new password. Four dependency paths lead to three distinct sign-ins. Ada’s Reports receipt can be retained. The browser runs the same Cypher against a projection exported from the native file, then checks the output against the native query. Judges can open it on desktop or mobile with no account or installation. The original and post-change login observations come from disposable Keycloak realms and two real applications. [Original cutover replay](https://flutternewie.github.io/exitgraph-relate/) · [Reproduce the maintenance experiment](evaluation/recheck/README.md)
 

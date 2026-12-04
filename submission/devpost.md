@@ -1,5 +1,7 @@
 # ExitGraph
 
+Submitted as an individual entry on December 4, 2026. Devpost confirmed all five steps complete. The published page contains the final story and embeds the English-captioned judges’ film. [Submitted project](https://devpost.com/software/exitgraph) · [YouTube film](https://youtu.be/yLQf-63FOrY)
+
 **Tagline.** Before switching off a login provider, prove each person can still sign in to the right account and do their job.
 
 **Repository and setup.** [Source and judge instructions](https://github.com/flutternewie/exitgraph-relate)
@@ -42,6 +44,6 @@ This individual entry began in December 2026. It uses Relate 1.5.0, Keycloak 26.
 
 - Public GitHub repository with required `relate` topic and recommended `relate-neo4j-hackathon` topic. Keep it public and tagged through the announced winner date.
 - Working public replay and a video under two minutes, both accessible without login.
-- Use the public watch page and interactive demo in the story and Try it out links. Devpost's dedicated video field accepts supported hosts such as YouTube or Vimeo. If the form requires an embedded video, use an entrant-authorized upload of the [final MP4](../demo/judges/exitgraph-judges.mp4) with the [English captions](../demo/judges/english.srt). A provider-hosted embed is pending. [Devpost video instructions](https://help.devpost.com/article/85-uploading-a-demo-video)
+- The project story and Try it out links lead to the watch page and interactive demo. The dedicated Devpost video field embeds the unlisted upload on SLIME CEO! The film played there with the uploaded English track enabled. [YouTube film](https://youtu.be/yLQf-63FOrY) · [English subtitles](../demo/judges/english.srt)
 - Pinned smoke test, fresh-run instructions, real persistent graph, source inventory, comparisons and independent reproduction.
-- The entrant has selected an individual entry. At the official form the entrant confirms personal eligibility, accepts the rules and authorizes submission. The deadline is December 11, 2026 at 6 p.m. PST, December 12 at 11 a.m. in Seoul. [Contest entry](https://relate.devpost.com/) · [Official rules](https://relate.devpost.com/rules)
+- The authorized individual entry was registered and submitted on December 4. The public repository URL, single-file mode and path `evidence/exitgraph.rl` were recorded in the judges’ form. [Submitted project](https://devpost.com/software/exitgraph) · [Official rules](https://relate.devpost.com/rules)
