@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExitGraph gallery cover</title>
+<style>
+  @font-face { font-family: DM; src: url("../web/dist/fonts/dm-sans.woff2"); font-weight: 100 1000; }
+  @font-face { font-family: Barlow; src: url("../web/dist/fonts/barlow-semi-condensed-600.woff2"); font-weight: 600; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #202137; color: #fbfaf3; font: 550 27px/1.15 DM, sans-serif; }
+  main { width: 900px; height: 600px; padding: 42px 48px; }
+  header, .brand, .observations { display: flex; align-items: center; }
+  header { justify-content: space-between; border-bottom: 1px solid #55566b; padding-bottom: 22px; }
+  .brand { gap: 13px; font-weight: 800; font-size: 40px; letter-spacing: -.04em; }
+  .brand img { width: 42px; height: 42px; }
+  .context { color: #c5c7e0; }
+  h1 { font: 600 100px/.96 Barlow, sans-serif; letter-spacing: -.036em; margin: 35px 0 16px; }
+  p { color: #d4d5e7; margin: 0; font-size: 28px; }
+  .observations { align-items: stretch; margin-top: 30px; border-top: 1px solid #55566b; padding-top: 23px; }
+  .observation { width: 50%; }
+  .observation + .observation { border-left: 1px solid #55566b; padding-left: 30px; }
+  .result { display: block; margin-top: 5px; font: 600 61px/1.02 Barlow, sans-serif; letter-spacing: -.035em; }
+  .positive { color: #a3edc0; }
+  .negative { color: #ffabc0; }
+</style>
+<main>
+  <header>
+    <span class="brand"><img src="../web/dist/mark.svg" alt="">ExitGraph</span>
+    <span class="context">Keycloak cutover</span>
+  </header>
+  <h1>Will the next<br>sign-in work?</h1>
+  <p>Ada’s old login provider is off.</p>
+  <div class="observations">
+    <div class="observation">Open session<strong class="result positive">Approved · 200</strong></div>
+    <div class="observation">Fresh browser<strong class="result negative">Sign-in denied</strong></div>
+  </div>
+</main>
+</html>

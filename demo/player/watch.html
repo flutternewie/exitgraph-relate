@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f5fa" />
+    <meta
+      name="description"
+      content="See what happens to a real project approval when a Keycloak login provider is disabled, then run the evidence query."
+    />
+    <title>Will the next sign-in work? · ExitGraph</title>
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="watch.css" />
+  </head>
+  <body>
+    <a class="skip" href="#film">Skip to the film</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="brand" href="../"
+          ><img src="../mark.svg" alt="" width="38" height="38" /><span>ExitGraph</span></a
+        ><span class="product-area">Keycloak change review</span>
+      </div>
+    </header>
+    <main id="film" tabindex="-1">
+      <h1>Will the next sign-in work?</h1>
+      <p class="lead">
+        Ada’s open session can approve a project. Watch what happens when she has to sign in again, then
+        follow the evidence in Relate.
+      </p>
+      <video
+        id="player"
+        tabindex="0"
+        controls
+        playsinline
+        preload="metadata"
+        poster="poster.jpg"
+        aria-label="ExitGraph demonstration in English"
+      >
+        <source src="exitgraph-judges.mp4" type="video/mp4" />
+        <track kind="captions" label="English" srclang="en" src="english.vtt" default />
+        <a href="exitgraph-judges.mp4">Download the demonstration</a>
+      </video>
+      <nav class="chapters" aria-label="Film chapters">
+        <ol>
+          <!-- CHAPTERS -->
+        </ol>
+      </nav>
+      <div class="watch-links">
+        <a class="primary-link" href="../query.html?case=h06"
+          >Run the query from the film <span aria-hidden="true">→</span></a
+        >
+        <a href="../recheck.html?case=h06">Inspect the four app checks</a>
+      </div>
+      <details id="transcript">
+        <summary>English transcript</summary>
+        <ol>
+          <!-- CAPTIONS -->
+        </ol>
+      </details>
+      <footer>
+        <a href="exitgraph-judges.mp4" download>Download film (MP4)</a>
+        <a href="english.srt" download>Download English captions</a>
+        <a href="https://github.com/flutternewie/exitgraph-relate">Source and local setup</a>
+      </footer>
+    </main>
+    <script src="watch.js" defer></script>
+  </body>
+</html>

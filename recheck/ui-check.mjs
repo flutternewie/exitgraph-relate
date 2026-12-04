@@ -86,8 +86,8 @@ try {
   page.on('request', (req) => requests.push(req.url()));
   await page.goto(home);
   assert.equal(
-    await page.getByRole('link', { name: 'Watch the provider cutover film' }).getAttribute('href'),
-    'https://flutternewie.github.io/exitgraph-relate/film/',
+    await page.getByRole('link', { name: 'Watch the ExitGraph demonstration' }).getAttribute('href'),
+    'https://flutternewie.github.io/exitgraph-relate/demo/',
   );
   const entry = page.getByRole('link', { name: 'Recheck after a change', exact: true });
   const box = await entry.boundingBox();
@@ -99,8 +99,8 @@ try {
   assert.equal(await selector.locator('option').count(), report.cases.length);
   assert.equal(await page.locator('nav [aria-current="page"]').innerText(), 'Recheck after a change');
   assert.equal(
-    await page.getByRole('link', { name: 'Watch the maintenance film' }).getAttribute('href'),
-    'https://flutternewie.github.io/exitgraph-relate/maintenance-film/',
+    await page.getByRole('link', { name: 'Watch the ExitGraph demonstration' }).getAttribute('href'),
+    'https://flutternewie.github.io/exitgraph-relate/demo/',
   );
   const firstMixed = report.cases.findIndex((c) => new Set(c.rows.map((r) => r.decision)).size > 1);
   const defaultCase = Math.max(firstMixed, 0);

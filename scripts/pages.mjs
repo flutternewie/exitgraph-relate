@@ -1,6 +1,7 @@
 import { copyFile, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildJudgePage } from './judge-page.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const destination = resolve(process.argv[2] || join(root, 'local-runs/site'));
@@ -65,5 +66,6 @@ for (const film of films) {
     `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${film.title} · ExitGraph</title><style>${videoStyle}</style><main><a href="${film.back}">${film.backText}</a><h1>${film.title}</h1><video controls playsinline preload="metadata" aria-label="English demonstration of a Keycloak provider cutover"><source src="${film.filename}" type="video/mp4"><track kind="captions" srclang="en" label="English" src="english.vtt"></video><p>${film.description}</p><p><a href="english.srt" download>Download English captions</a> · <a href="https://github.com/flutternewie/exitgraph-relate">Source and local setup</a></p></main></html>`,
   );
 }
+await buildJudgePage(root, destination);
 await writeFile(join(destination, '.nojekyll'), '');
 console.log(destination);

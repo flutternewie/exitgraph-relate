@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-04T01:56:07.326Z",
+  "url": "https://flutternewie.github.io/exitgraph-relate/demo/",
+  "signedIn": false,
+  "browser": "158.0.8127.107",
+  "files": {
+    "exitgraph-judges.mp4": {
+      "bytes": 6597073,
+      "sha256": "8078663674b0d5cb3b94f15bd80e3325dec9924be24af8afd4e2ff911e92ef21"
+    },
+    "english.srt": {
+      "bytes": 1956,
+      "sha256": "7b7743f06325a7112a1db990a48bf4247d6fd8978423ab7fabb326968f12cf72"
+    },
+    "poster.jpg": {
+      "bytes": 138969,
+      "sha256": "2bdc5e88a570af25ed75c73c1b959b5b447a33bc1b6e5a442fddec4917fccfd6"
+    }
+  },
+  "checks": [
+    {
+      "viewportWidth": 1280,
+      "durationSeconds": 79.32,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "captionCues": 23,
+      "defaultCaptions": "showing",
+      "captionPlacement": "auto",
+      "chapterAndTranscriptSeek": true,
+      "h06DependencyRows": 4,
+      "h06ReceiptRows": 4,
+      "pageErrors": []
+    },
+    {
+      "viewportWidth": 360,
+      "durationSeconds": 79.32,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "captionCues": 23,
+      "defaultCaptions": "showing",
+      "captionPlacement": 1,
+      "chapterAndTranscriptSeek": true,
+      "h06DependencyRows": 4,
+      "h06ReceiptRows": 4,
+      "pageErrors": []
+    }
+  ],
+  "pagesCommit": "dea66d007ab5f1547ea9a0614546556c2d233fbd"
+}

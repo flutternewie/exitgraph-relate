@@ -1,5 +1,7 @@
 # Can ExitGraph win Relate?
 
+The [follow-up judges’ review](judges-review.md) checks additional public entries, the project’s strongest first-place argument and its largest evidence gap.
+
 **Assessment on 3 December 2026, before the second evaluation.** ExitGraph has a working identity cutover rehearsal and a failure a judge can see. The released evidence falls short of a first-place case. Its closest benchmark produced exactly the same decisions and required exactly the same number of new sign-ins as a checklist. The contest was still accepting entries. The comparisons below use selected official submissions and their authors’ published records. We inspected those records without rerunning the entrants’ software. [ExitGraph v0.1 results](../results.md) · [Relate gallery](https://relate.devpost.com/project-gallery) · [Contest dates](https://relate.devpost.com/details/dates)
 
 ## What a judge can compare

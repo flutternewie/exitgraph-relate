@@ -1,10 +1,20 @@
 # ExitGraph status
 
+## Individual entry
+
+The entrant confirmed individual participation. Testing by an outside Keycloak operator is unavailable for the current entry. All reported product results come from the synthetic lab and the internal clean reproduction. The public demo and entry text are ready for review. The entrant still needs to confirm eligibility, rights to enter the materials, registration, agreement to the terms and final Devpost submission. [Entry draft](submission/devpost.md) · [Judges’ review](evaluation/recheck/judges-review.md)
+
+## Current judges’ film
+
+The 79.32-second English film opens with Ada’s existing session approving a project while her next sign-in fails. It runs the h06 query in Chrome and shows the four dependency paths that lead to three distinct sign-ins. A separate run shows a failed recheck stopping the switch. The comparison includes the five cases distinct from development. [Watch the film](https://flutternewie.github.io/exitgraph-relate/demo/) · [Inspect h06](https://flutternewie.github.io/exitgraph-relate/query.html?case=h06)
+
+The published MP4, SRT and poster matched the reviewed files byte for byte. Fresh signed-out Chrome sessions at 360 and 1280 pixels loaded 23 default-on caption cues, sought to chapters and transcript lines, and verified both h06 queries. An independent internal review decoded all 1,983 frames. A fresh recording in an empty output folder reproduced all ten chapter boundaries and the duration. The public watch page can go in the project story and Try it out links. A video embed on Devpost would use a supported video host authorized by the entrant. [Public playback check](evaluation/recheck/judges-player.json) · [Recording and measurements](demo/judges/recording.json) · [Reproduction command](demo/judges/README.md) · [Devpost video instructions](https://help.devpost.com/article/85-uploading-a-demo-video)
+
 ## Maintenance release
 
 - Implemented change-scoped rechecks, a last-read guarded switch and receipt lineage in native Relate. The approved recording switched the provider off and passed four fresh post-change checks. The blocked example read back the enabled provider.
 - Sealed the protocol, source and inputs before the first run. Eight cases gave 22/17/17 preflight contexts for full-scope, change-aware table and ExitGraph. All methods approved four safe changes and blocked four unsafe ones. Five sequences differed from development and gave 13/12/12. The clean installation reproduced each case and both normal commands. [Measurements](evaluation/recheck/results.md) · [Independent review](evaluation/recheck/independent.md)
-- The judge-facing materials include case-by-case evidence, a browser-executed Relate query inspector and a 107.56-second film with English audio and captions. External operator validation is outstanding. Devpost registration, eligibility declarations, rule acceptance and final submission require entrant authorization. [Current entry text](submission/devpost.md)
+- The v0.2.0 materials included case-by-case evidence, a browser-executed Relate query inspector and a 107.56-second film with English audio and captions. [Earlier maintenance film](https://flutternewie.github.io/exitgraph-relate/maintenance-film/)
 - Published and verified the recorded site in a signed-out Chrome session. All 16 local WebAssembly queries matched the corresponding native results. The public h06 page reproduced both queries and the film loaded all 13 caption cues. [Public check](evaluation/recheck/publication.json) · [Browser verification](evaluation/recheck/viewer-verification.json)
 
 ## Original cutover release

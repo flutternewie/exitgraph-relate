@@ -1,0 +1,548 @@
+{
+  "durationSeconds": 79.32,
+  "browser": "158.0.8127.107",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "captions": "Optional English SRT. No narration text in the picture.",
+  "originalExcerpt": "Simultaneous crops from the original cutover film at 8.86 and 17.47 seconds.",
+  "originalFilmSHA256": "697dd3d131ad664e9661281835bc3651cc28e55871f3f4f100a16c6ba99c315c",
+  "sources": {
+    "web/dist/report.json": "e44a94119e0613cb93af30c86410650abb46feaa7be05ea1eb0d6b719186c6ec",
+    "web/dist/recheck-data.json": "c9016c7fcd67b35acec3102e6922ebcfa42c80418a387246590d9745a8f096ae",
+    "web/dist/recheck-graph.json": "93bfbd4a164312515c22d79f548f3b5d47ce59fb5d2e3d8b2bb5cf8dddb329d8",
+    "web/dist/query.html": "e6ad2ecb6c27de6c6284458274890e89de40c49f2c6f4cf630f8c9c74910c340",
+    "web/dist/query-worker.js": "5f8f00d2dbf287c5d2fbf59d27925a2044e2181a5b2aac6db695b2652be6153a",
+    "evaluation/recheck/runs/first/case-06/recheck.rl": "ea7d1bfbe9bcb69307b1d4eb10bdac0fad1cc0aa59dae1cbd0528c2a39add693",
+    "evaluation/recheck/runs/guarded-hold/rehearsal.json": "15bda263f6c9037f9243643b77a164d295717dabed276bae52c6fbaa1c174836",
+    "demo/captures/projects-approve.png": "f2a6bfebeae44ce3cf7a02a0da51e43408749a747f9fd60dd95f8c1bf767fb9a"
+  },
+  "engineSHA256": "2d09fe9dc67edec690f84bd8feb097b25ffeb94eb9fd92074f7df4e7a551e5ac",
+  "recordedQuery": {
+    "status": "4 rows verified against the native case file.",
+    "rows": [
+      [
+        "ada",
+        "projects",
+        "oidc-client",
+        "projects",
+        "1"
+      ],
+      [
+        "ben",
+        "projects",
+        "oidc-client",
+        "projects",
+        "1"
+      ],
+      [
+        "ben",
+        "projects",
+        "user-credential",
+        "ben",
+        "2"
+      ],
+      [
+        "ben",
+        "reports",
+        "user-credential",
+        "ben",
+        "2"
+      ]
+    ]
+  },
+  "verifiedRequestsForWasm": 2,
+  "chapters": [
+    {
+      "id": "hook",
+      "title": "Ada’s two sign-in outcomes",
+      "start": 0
+    },
+    {
+      "id": "repair",
+      "title": "Repair the missing local credential",
+      "start": 6.76
+    },
+    {
+      "id": "change",
+      "title": "Two changes after rehearsal",
+      "start": 12.88
+    },
+    {
+      "id": "run",
+      "title": "Run the official Relate browser query",
+      "start": 19.56
+    },
+    {
+      "id": "overlap",
+      "title": "Four paths reach three pairs",
+      "start": 26.72
+    },
+    {
+      "id": "retain",
+      "title": "Ada / Reports before and after cutover",
+      "start": 34.76
+    },
+    {
+      "id": "guard",
+      "title": "A failed sign-in keeps the provider on",
+      "start": 43.32
+    },
+    {
+      "id": "results",
+      "title": "Results for all eight cases",
+      "start": 50.36
+    },
+    {
+      "id": "new",
+      "title": "Five sequences new to development",
+      "start": 63.44
+    },
+    {
+      "id": "next",
+      "title": "Try the query",
+      "start": 72.72
+    }
+  ],
+  "captionsCount": 23,
+  "captionMaxLine": 42,
+  "audio": "Local Piper en_US-ljspeech-high, mono AAC 44.1 kHz",
+  "rawCaptureSHA256": "7270620bb2f8467bbab2a7a914925dcb07e4f6a5a79d2afbafd2bccfd0213098",
+  "movieSHA256": "8078663674b0d5cb3b94f15bd80e3325dec9924be24af8afd4e2ff911e92ef21",
+  "posterSHA256": "3ba25d64590c6edc8afc360a42be0e8b4d5bcaa83422b0a2de5057565a0f1c6b",
+  "pictureAlignment": {
+    "method": "Decoded 25 fps headline region matched to each original scene capture. The first, third, middle and near-final frame of every encoded chapter are independently tested.",
+    "sourceRanges": [
+      {
+        "id": "hook",
+        "sourceStartFrame": 28,
+        "sourceIntervalFrames": 171,
+        "targetFrames": 169
+      },
+      {
+        "id": "repair",
+        "sourceStartFrame": 200,
+        "sourceIntervalFrames": 165,
+        "targetFrames": 153
+      },
+      {
+        "id": "change",
+        "sourceStartFrame": 366,
+        "sourceIntervalFrames": 167,
+        "targetFrames": 167
+      },
+      {
+        "id": "run",
+        "sourceStartFrame": 534,
+        "sourceIntervalFrames": 180,
+        "targetFrames": 179
+      },
+      {
+        "id": "overlap",
+        "sourceStartFrame": 715,
+        "sourceIntervalFrames": 202,
+        "targetFrames": 201
+      },
+      {
+        "id": "retain",
+        "sourceStartFrame": 918,
+        "sourceIntervalFrames": 215,
+        "targetFrames": 214
+      },
+      {
+        "id": "guard",
+        "sourceStartFrame": 1134,
+        "sourceIntervalFrames": 177,
+        "targetFrames": 176
+      },
+      {
+        "id": "results",
+        "sourceStartFrame": 1312,
+        "sourceIntervalFrames": 327,
+        "targetFrames": 327
+      },
+      {
+        "id": "new",
+        "sourceStartFrame": 1640,
+        "sourceIntervalFrames": 236,
+        "targetFrames": 232
+      },
+      {
+        "id": "next",
+        "sourceStartFrame": 1877,
+        "sourceIntervalFrames": 351,
+        "targetFrames": 165
+      }
+    ],
+    "intermediate": [
+      {
+        "id": "hook",
+        "checkedAtSeconds": [
+          0,
+          0.08,
+          3.36,
+          6.64
+        ],
+        "titleMeanSquareErrors": [
+          164.11,
+          163.83,
+          163.79,
+          163.84
+        ]
+      },
+      {
+        "id": "repair",
+        "checkedAtSeconds": [
+          6.76,
+          6.84,
+          9.8,
+          12.76
+        ],
+        "titleMeanSquareErrors": [
+          150.29,
+          150.35,
+          150.21,
+          150.25
+        ]
+      },
+      {
+        "id": "change",
+        "checkedAtSeconds": [
+          12.88,
+          12.96,
+          16.2,
+          19.44
+        ],
+        "titleMeanSquareErrors": [
+          144.19,
+          144.18,
+          144.21,
+          144.25
+        ]
+      },
+      {
+        "id": "run",
+        "checkedAtSeconds": [
+          19.56,
+          19.64,
+          23.12,
+          26.6
+        ],
+        "titleMeanSquareErrors": [
+          110.47,
+          109.99,
+          110.41,
+          110.44
+        ]
+      },
+      {
+        "id": "overlap",
+        "checkedAtSeconds": [
+          26.72,
+          26.8,
+          30.72,
+          34.64
+        ],
+        "titleMeanSquareErrors": [
+          144.25,
+          144.23,
+          144.91,
+          144.95
+        ]
+      },
+      {
+        "id": "retain",
+        "checkedAtSeconds": [
+          34.76,
+          34.84,
+          39.04,
+          43.2
+        ],
+        "titleMeanSquareErrors": [
+          110.14,
+          110.12,
+          110.59,
+          110.33
+        ]
+      },
+      {
+        "id": "guard",
+        "checkedAtSeconds": [
+          43.32,
+          43.4,
+          46.84,
+          50.24
+        ],
+        "titleMeanSquareErrors": [
+          119.77,
+          119.8,
+          120.02,
+          120.05
+        ]
+      },
+      {
+        "id": "results",
+        "checkedAtSeconds": [
+          50.36,
+          50.44,
+          56.88,
+          63.32
+        ],
+        "titleMeanSquareErrors": [
+          130.59,
+          130.62,
+          130.37,
+          130.58
+        ]
+      },
+      {
+        "id": "new",
+        "checkedAtSeconds": [
+          63.44,
+          63.52,
+          68.08,
+          72.6
+        ],
+        "titleMeanSquareErrors": [
+          148.29,
+          147.88,
+          147.73,
+          147.83
+        ]
+      },
+      {
+        "id": "next",
+        "checkedAtSeconds": [
+          72.72,
+          72.8,
+          76,
+          79.2
+        ],
+        "titleMeanSquareErrors": [
+          109,
+          109,
+          109,
+          109
+        ]
+      }
+    ],
+    "finalMp4": [
+      {
+        "id": "hook",
+        "checkedAtSeconds": [
+          0,
+          0.08,
+          3.36,
+          6.64
+        ],
+        "titleMeanSquareErrors": [
+          166.49,
+          165.31,
+          164.41,
+          164.83
+        ]
+      },
+      {
+        "id": "repair",
+        "checkedAtSeconds": [
+          6.76,
+          6.84,
+          9.8,
+          12.76
+        ],
+        "titleMeanSquareErrors": [
+          150.87,
+          150.52,
+          151.03,
+          151.03
+        ]
+      },
+      {
+        "id": "change",
+        "checkedAtSeconds": [
+          12.88,
+          12.96,
+          16.2,
+          19.44
+        ],
+        "titleMeanSquareErrors": [
+          144.61,
+          144.42,
+          145.2,
+          145.05
+        ]
+      },
+      {
+        "id": "run",
+        "checkedAtSeconds": [
+          19.56,
+          19.64,
+          23.12,
+          26.6
+        ],
+        "titleMeanSquareErrors": [
+          110.72,
+          110.61,
+          110.87,
+          110.76
+        ]
+      },
+      {
+        "id": "overlap",
+        "checkedAtSeconds": [
+          26.72,
+          26.8,
+          30.72,
+          34.64
+        ],
+        "titleMeanSquareErrors": [
+          144.1,
+          145.09,
+          145.1,
+          145.43
+        ]
+      },
+      {
+        "id": "retain",
+        "checkedAtSeconds": [
+          34.76,
+          34.84,
+          39.04,
+          43.2
+        ],
+        "titleMeanSquareErrors": [
+          111.49,
+          110.94,
+          111.01,
+          111.45
+        ]
+      },
+      {
+        "id": "guard",
+        "checkedAtSeconds": [
+          43.32,
+          43.4,
+          46.84,
+          50.24
+        ],
+        "titleMeanSquareErrors": [
+          119.7,
+          119.66,
+          120.43,
+          120.04
+        ]
+      },
+      {
+        "id": "results",
+        "checkedAtSeconds": [
+          50.36,
+          50.44,
+          56.88,
+          63.32
+        ],
+        "titleMeanSquareErrors": [
+          130.95,
+          130.56,
+          131.21,
+          131.22
+        ]
+      },
+      {
+        "id": "new",
+        "checkedAtSeconds": [
+          63.44,
+          63.52,
+          68.08,
+          72.6
+        ],
+        "titleMeanSquareErrors": [
+          147.8,
+          147.6,
+          148.38,
+          148.47
+        ]
+      },
+      {
+        "id": "next",
+        "checkedAtSeconds": [
+          72.72,
+          72.8,
+          76,
+          79.2
+        ],
+        "titleMeanSquareErrors": [
+          109.64,
+          109.3,
+          109.28,
+          109.28
+        ]
+      }
+    ]
+  },
+  "masteredAtTargetLUFS": -16,
+  "quality": {
+    "runtimeSeconds": 79.32,
+    "videoSeconds": 79.32,
+    "audioSeconds": 79.32,
+    "display": [
+      1280,
+      720
+    ],
+    "frameRate": "25/1",
+    "audioSampleHz": 44100,
+    "subtitleCueCount": 23,
+    "maximumCaptionLines": 2,
+    "longestCaptionLine": 42,
+    "averageCaptionCharactersPerSecond": 14.88,
+    "peakCaptionCharactersPerSecond": 17.83,
+    "integratedLUFS": -16.35,
+    "truePeakDbTP": -1.31,
+    "loudnessRangeLU": 2.5,
+    "quietestCueRmsDbFS": -20.03,
+    "loudestCueRmsDbFS": -16.53,
+    "posterJpegSHA256": "2bdc5e88a570af25ed75c73c1b959b5b447a33bc1b6e5a442fddec4917fccfd6",
+    "mobilePlayback": {
+      "viewportCssPx": [
+        390,
+        844
+      ],
+      "displayedVideoCssPx": [
+        390,
+        219.375
+      ],
+      "captionTrack": "English showing",
+      "visuallyChecked": [
+        {
+          "chapter": "hook",
+          "atSeconds": 1
+        },
+        {
+          "chapter": "run",
+          "atSeconds": 20.51
+        },
+        {
+          "chapter": "run",
+          "atSeconds": 23.76
+        },
+        {
+          "chapter": "overlap",
+          "atSeconds": 30.52
+        },
+        {
+          "chapter": "results",
+          "atSeconds": 55.36
+        },
+        {
+          "chapter": "next",
+          "atSeconds": 75.12
+        }
+      ],
+      "querySequence": "The actual Run query button was visible during the instruction, then all four verified rows appeared during the source-validation cue. The two overlapping rows were magnified in the next chapter."
+    },
+    "independentChapterCrosscheck": {
+      "decodedSamples": 30,
+      "mismatches": 0
+    }
+  }
+}

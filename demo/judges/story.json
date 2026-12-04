@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hook",
+    "title": "Ada’s two sign-in outcomes",
+    "frames": 169,
+    "narration": "Ada’s open session approved the Atlas project.|In a fresh browser, the same person could not sign in."
+  },
+  {
+    "id": "repair",
+    "title": "Repair the missing local credential",
+    "frames": 153,
+    "narration": "Preflight flagged the cutover.|Once Ada had a local password, all four fresh checks passed."
+  },
+  {
+    "id": "change",
+    "title": "Two changes after rehearsal",
+    "frames": 167,
+    "narration": "Now the Projects app policy changes. Ben’s password rotates too.|Which sign-ins need repeating?"
+  },
+  {
+    "id": "run",
+    "title": "Run the official Relate browser query",
+    "frames": 179,
+    "narration": "Run the planner’s Cypher for case H06 in your browser.|The result is verified against the saved Relate file."
+  },
+  {
+    "id": "overlap",
+    "title": "Four paths reach three pairs",
+    "frames": 201,
+    "narration": "Four paths reach three user and app pairs.|Ben in Projects appears twice because both changes affect his sign-in."
+  },
+  {
+    "id": "retain",
+    "title": "Ada / Reports before and after cutover",
+    "frames": 214,
+    "narration": "Ada in Reports keeps her original receipt.|After cutover, a fresh browser could view the report.|The server denied permission to publish."
+  },
+  {
+    "id": "guard",
+    "title": "A failed sign-in keeps the provider on",
+    "frames": 176,
+    "narration": "In a separate guarded run, Ben’s sign-in failed.|ExitGraph stopped. The old provider stayed enabled."
+  },
+  {
+    "id": "results",
+    "title": "Results for all eight cases",
+    "frames": 327,
+    "narration": "Across eight cases, the full checklist used twenty-two new sign-ins.|The change-aware checklist and the graph each used seventeen.|All three passed four safe changes with zero unsafe approvals."
+  },
+  {
+    "id": "new",
+    "title": "Five sequences new to development",
+    "frames": 232,
+    "narration": "Three recipes repeated development cases.|On the five new ones, the counts were thirteen, twelve, and twelve.|The change-aware checklist tied the graph."
+  },
+  {
+    "id": "next",
+    "title": "Try the query",
+    "frames": 165,
+    "narration": "Two people, two apps, one isolated lab.|Open H06 and run the query yourself."
+  }
+]
