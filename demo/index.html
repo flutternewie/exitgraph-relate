@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f5fa" />
+    <meta
+      name="description"
+      content="See what happens to a real project approval when a Keycloak login provider is disabled, then run the evidence query."
+    />
+    <title>Will the next sign-in work? · ExitGraph</title>
+    <link rel="icon" href="../mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="watch.css" />
+  </head>
+  <body>
+    <a class="skip" href="#film">Skip to the film</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="brand" href="../"
+          ><img src="../mark.svg" alt="" width="38" height="38" /><span>ExitGraph</span></a
+        ><span class="product-area">Keycloak change review</span>
+      </div>
+    </header>
+    <main id="film" tabindex="-1">
+      <h1>Will the next sign-in work?</h1>
+      <p class="lead">
+        Ada’s open session can approve a project. Watch what happens when she has to sign in again, then
+        follow the evidence in Relate.
+      </p>
+      <video
+        id="player"
+        controls
+        playsinline
+        preload="metadata"
+        poster="poster.jpg"
+        aria-label="ExitGraph demonstration in English"
+      >
+        <source src="exitgraph-judges.mp4" type="video/mp4" />
+        <track kind="captions" label="English" srclang="en" src="english.vtt" default />
+        <a href="exitgraph-judges.mp4">Download the demonstration</a>
+      </video>
+      <nav class="chapters" aria-label="Film chapters">
+        <ol>
+          <li><button type="button" data-start="0" aria-label="Play at 0:00. Access failure"><time>0:00</time><span>Access failure</span></button></li>
+<li><button type="button" data-start="19.56" aria-label="Play at 0:19. Run the Cypher query"><time>0:19</time><span>Run the Cypher query</span></button></li>
+<li><button type="button" data-start="43.32" aria-label="Play at 0:43. Stop an unsafe switch"><time>0:43</time><span>Stop an unsafe switch</span></button></li>
+<li><button type="button" data-start="50.36" aria-label="Play at 0:50. Compare the methods"><time>0:50</time><span>Compare the methods</span></button></li>
+        </ol>
+      </nav>
+      <div class="watch-links">
+        <a class="primary-link" href="../query.html?case=h06"
+          >Run the query from the film <span aria-hidden="true">→</span></a
+        >
+        <a href="../recheck.html?case=h06">Inspect the four app checks</a>
+      </div>
+      <details id="transcript">
+        <summary>English transcript</summary>
+        <ol>
+          <li><button type="button" data-start="0.1" aria-label="Play at 0:00. Ada’s open session approved the Atlas project."><time>0:00</time><span>Ada’s open session approved the Atlas project.</span></button></li>
+<li><button type="button" data-start="3.126" aria-label="Play at 0:03. In a fresh browser, the same person could not sign in."><time>0:03</time><span>In a fresh browser, the same person could not sign in.</span></button></li>
+<li><button type="button" data-start="6.86" aria-label="Play at 0:06. Preflight flagged the cutover."><time>0:06</time><span>Preflight flagged the cutover.</span></button></li>
+<li><button type="button" data-start="8.597" aria-label="Play at 0:08. Once Ada had a local password, all four fresh checks passed."><time>0:08</time><span>Once Ada had a local password, all four fresh checks passed.</span></button></li>
+<li><button type="button" data-start="12.98" aria-label="Play at 0:12. Now the Projects app policy changes. Ben’s password rotates too."><time>0:12</time><span>Now the Projects app policy changes. Ben’s password rotates too.</span></button></li>
+<li><button type="button" data-start="17.585" aria-label="Play at 0:17. Which sign-ins need repeating?"><time>0:17</time><span>Which sign-ins need repeating?</span></button></li>
+<li><button type="button" data-start="19.66" aria-label="Play at 0:19. Run the planner’s Cypher for case H06 in your browser."><time>0:19</time><span>Run the planner’s Cypher for case H06 in your browser.</span></button></li>
+<li><button type="button" data-start="23.51" aria-label="Play at 0:23. The result is verified against the saved Relate file."><time>0:23</time><span>The result is verified against the saved Relate file.</span></button></li>
+<li><button type="button" data-start="26.82" aria-label="Play at 0:26. Four paths reach three user and app pairs."><time>0:26</time><span>Four paths reach three user and app pairs.</span></button></li>
+<li><button type="button" data-start="30.345" aria-label="Play at 0:30. Ben in Projects appears twice because both changes affect his sign-in."><time>0:30</time><span>Ben in Projects appears twice because both changes affect his sign-in.</span></button></li>
+<li><button type="button" data-start="34.86" aria-label="Play at 0:34. Ada in Reports keeps her original receipt."><time>0:34</time><span>Ada in Reports keeps her original receipt.</span></button></li>
+<li><button type="button" data-start="37.561" aria-label="Play at 0:37. After cutover, a fresh browser could view the report."><time>0:37</time><span>After cutover, a fresh browser could view the report.</span></button></li>
+<li><button type="button" data-start="40.9" aria-label="Play at 0:40. The server denied permission to publish."><time>0:40</time><span>The server denied permission to publish.</span></button></li>
+<li><button type="button" data-start="43.42" aria-label="Play at 0:43. In a separate guarded run, Ben’s sign-in failed."><time>0:43</time><span>In a separate guarded run, Ben’s sign-in failed.</span></button></li>
+<li><button type="button" data-start="46.759" aria-label="Play at 0:46. ExitGraph stopped. The old provider stayed enabled."><time>0:46</time><span>ExitGraph stopped. The old provider stayed enabled.</span></button></li>
+<li><button type="button" data-start="50.46" aria-label="Play at 0:50. Across eight cases, the full checklist used twenty-two new sign-ins."><time>0:50</time><span>Across eight cases, the full checklist used twenty-two new sign-ins.</span></button></li>
+<li><button type="button" data-start="55.076" aria-label="Play at 0:55. The change-aware checklist and the graph each used seventeen."><time>0:55</time><span>The change-aware checklist and the graph each used seventeen.</span></button></li>
+<li><button type="button" data-start="58.764" aria-label="Play at 0:58. All three passed four safe changes with zero unsafe approvals."><time>0:58</time><span>All three passed four safe changes with zero unsafe approvals.</span></button></li>
+<li><button type="button" data-start="63.54" aria-label="Play at 1:03. Three recipes repeated development cases."><time>1:03</time><span>Three recipes repeated development cases.</span></button></li>
+<li><button type="button" data-start="66.229" aria-label="Play at 1:06. On the five new ones, the counts were thirteen, twelve, and twelve."><time>1:06</time><span>On the five new ones, the counts were thirteen, twelve, and twelve.</span></button></li>
+<li><button type="button" data-start="70.334" aria-label="Play at 1:10. The change-aware checklist tied the graph."><time>1:10</time><span>The change-aware checklist tied the graph.</span></button></li>
+<li><button type="button" data-start="72.82" aria-label="Play at 1:12. Two people, two apps, one isolated lab."><time>1:12</time><span>Two people, two apps, one isolated lab.</span></button></li>
+<li><button type="button" data-start="76.031" aria-label="Play at 1:16. Open H06 and run the query yourself."><time>1:16</time><span>Open H06 and run the query yourself.</span></button></li>
+        </ol>
+      </details>
+      <footer>
+        <a href="exitgraph-judges.mp4" download>Download film (MP4)</a>
+        <a href="english.srt" download>Download English captions</a>
+        <a href="https://github.com/flutternewie/exitgraph-relate">Source and local setup</a>
+      </footer>
+    </main>
+    <script src="watch.js" defer></script>
+  </body>
+</html>
